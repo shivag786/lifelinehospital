@@ -1,0 +1,13 @@
+node_modules/
+dist/
+server/.env
+server/uploads/*
+!server/uploads/.gitkeep
+
+
+# Deployment bundles and local files
+*.zip
+.env
+*.log
+.DS_Store
+Thumbs.db

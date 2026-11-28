@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Doctors | Lifeline Superspeciality Hospital, Jhansi</title>
+  <meta name="description" content="Meet the cardiologists, cardiac surgeons and specialists at Lifeline Hospital Jhansi and book an appointment on WhatsApp.">
+  <meta name="theme-color" content="#0a5c50">
+  <link rel="icon" href="assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="topbar d-none d-md-block">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div class="d-flex gap-4 py-2">
+      <span><i class="bi bi-geo-alt me-1"></i>Kanpur Road, Jhansi (U.P.)</span>
+      <a href="mailto:lifeline_hospitaljhs@rediffmail.com"><i class="bi bi-envelope me-1"></i>lifeline_hospitaljhs@rediffmail.com</a>
+      <span><i class="bi bi-clock me-1"></i>Open 24x7</span>
+    </div>
+    <a class="emergency" href="tel:+917860026571"><i class="bi bi-telephone-fill me-1"></i>Emergency: +91 7860026571</a>
+  </div>
+</div>
+
+<nav class="navbar navbar-expand-xl navbar-ll sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><img src="assets/images/logo.png" alt="Lifeline Superspeciality Hospital &amp; Heart Centre" width="205" height="52"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto mb-3 mb-xl-0">
+<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+<li class="nav-item"><a class="nav-link" href="departments.html">Departments</a></li>
+<li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+<li class="nav-item"><a class="nav-link active" aria-current="page" href="doctors.html">Our Doctors</a></li>
+<li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <a class="btn btn-wa ms-xl-3 text-nowrap" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book Appointment</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="page-header" style="background-image:url('assets/images/team.jpg')">
+  <div class="container">
+    <h1 class="mb-2">Our Doctors</h1>
+    <p class="lead mb-3" style="color:#d8ece8;max-width:640px">36 experienced consultants across every major speciality.</p>
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Our Doctors</li></ol></nav>
+  </div>
+</section>
+
+<section class="section bg-soft">
+  <div class="container">
+    <div class="row g-3 mb-4 align-items-center">
+      <div class="col-md-6 col-lg-5"><div class="input-group"><span class="input-group-text bg-white"><i class="bi bi-search"></i></span><input type="search" id="docSearch" class="form-control" placeholder="Search doctor by name" aria-label="Search doctor by name"></div></div>
+      <div class="col-md-6 col-lg-4"><select id="docSpec" class="form-select" aria-label="Filter by speciality"><option value="">All specialities</option><option value="Anaesthesia &amp; Critical Care">Anaesthesia &amp; Critical Care</option><option value="Cardiology">Cardiology</option><option value="Cardiothoracic &amp; Vascular Surgery">Cardiothoracic &amp; Vascular Surgery</option><option value="Chief Cardiologist">Chief Cardiologist</option><option value="Dermatology">Dermatology</option><option value="Dietetics">Dietetics</option><option value="E.N.T.">E.N.T.</option><option value="Gastroenterology">Gastroenterology</option><option value="General &amp; Laparoscopic Surgery">General &amp; Laparoscopic Surgery</option><option value="General Medicine">General Medicine</option><option value="General Surgery">General Surgery</option><option value="Gynaecology &amp; Obstetrics">Gynaecology &amp; Obstetrics</option><option value="Interventional Cardiology">Interventional Cardiology</option><option value="Neurology">Neurology</option><option value="Neurosurgery">Neurosurgery</option><option value="Ophthalmology">Ophthalmology</option><option value="Orthopaedics">Orthopaedics</option><option value="Paediatrics">Paediatrics</option><option value="Pathology">Pathology</option><option value="Physiotherapy">Physiotherapy</option><option value="Plastic Surgery">Plastic Surgery</option><option value="Psychiatry">Psychiatry</option><option value="Psychology">Psychology</option><option value="Radiology">Radiology</option><option value="Urology">Urology</option></select></div>
+      <div class="col-lg-3 text-lg-end small text-muted-ll" id="docCount" aria-live="polite"></div>
+    </div>
+    <div class="row g-4" id="docGrid"><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. praveen jain" data-spec="Chief Cardiologist"><div class="doc-card">
+  <div class="photo"><img src="assets/images/doctors/praveen-jain.jpg" alt="Dr. Praveen Jain, Chief Cardiologist" loading="lazy"></div>
+  <div class="body">
+    <h3>Dr. Praveen Jain</h3>
+    <div class="spec">Chief Cardiologist</div>
+    <div class="qual">MD, DM, FRCP (Edin), FACC (USA). Commonwealth Fellowship in Cardiology (UK). Formerly Emeritus Professor of Cardiology, MLB Medical College, Jhansi. Executive Director.</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Praveen%20Jain%2A%20%28Chief%20Cardiologist%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. shailesh yadav" data-spec="Cardiothoracic &amp; Vascular Surgery"><div class="doc-card">
+  <div class="photo"><img src="assets/images/doctors/shailesh-yadav.jpg" alt="Dr. Shailesh Yadav, Cardiothoracic &amp; Vascular Surgery" loading="lazy"></div>
+  <div class="body">
+    <h3>Dr. Shailesh Yadav</h3>
+    <div class="spec">Cardiothoracic &amp; Vascular Surgery</div>
+    <div class="qual">MBBS (Gold Medalist), DrNB, MCh (CTVS). Head, Cardiothoracic &amp; Vascular Surgery. Ex-Consultant Fortis Escorts, New Delhi &amp; Apollo, Gwalior.</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Shailesh%20Yadav%2A%20%28Cardiothoracic%20%26%20Vascular%20Surgery%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. yogesh dwivedi" data-spec="Interventional Cardiology"><div class="doc-card">
+  <div class="photo"><img src="assets/images/doctors/yogesh-dwivedi.jpg" alt="Dr. Yogesh Dwivedi, Interventional Cardiology" loading="lazy"></div>
+  <div class="body">
+    <h3>Dr. Yogesh Dwivedi</h3>
+    <div class="spec">Interventional Cardiology</div>
+    <div class="qual">MD, DM (Interventional Cardiology)</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Yogesh%20Dwivedi%2A%20%28Interventional%20Cardiology%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. sanjay choubey" data-spec="General &amp; Laparoscopic Surgery"><div class="doc-card">
+  <div class="photo"><img src="assets/images/doctors/sanjay-choubey.jpg" alt="Dr. Sanjay Choubey, General &amp; Laparoscopic Surgery" loading="lazy"></div>
+  <div class="body">
+    <h3>Dr. Sanjay Choubey</h3>
+    <div class="spec">General &amp; Laparoscopic Surgery</div>
+    <div class="qual">MBBS, MS (Surgery), YIA (Gastroenterology, Japan). Fellow Therapeutic Endoscopy, Showa University, Japan. Dip. Advanced Laparoscopic Surgery.</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Sanjay%20Choubey%2A%20%28General%20%26%20Laparoscopic%20Surgery%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. akash tamrakar" data-spec="General Medicine"><div class="doc-card">
+  <div class="photo"><img src="assets/images/doctors/akash-tamrakar.jpg" alt="Dr. Akash Tamrakar, General Medicine" loading="lazy"></div>
+  <div class="body">
+    <h3>Dr. Akash Tamrakar</h3>
+    <div class="spec">General Medicine</div>
+    <div class="qual">MBBS, MD</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Akash%20Tamrakar%2A%20%28General%20Medicine%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. r.b. singh" data-spec="Cardiology"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">RS</div></div>
+  <div class="body">
+    <h3>Dr. R.B. Singh</h3>
+    <div class="spec">Cardiology</div>
+    <div class="qual">MD</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20R.B.%20Singh%2A%20%28Cardiology%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. neeraj kheda" data-spec="Neurosurgery"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">NK</div></div>
+  <div class="body">
+    <h3>Dr. Neeraj Kheda</h3>
+    <div class="spec">Neurosurgery</div>
+    <div class="qual">MS, MCh (Neuro Surgery). Former Neurosurgeon, G.R. Medical College, Gwalior. Brain &amp; Spine Specialist, Endoscopic Spine Surgeon.</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Neeraj%20Kheda%2A%20%28Neurosurgery%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. atul kumar" data-spec="Neurology"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">AK</div></div>
+  <div class="body">
+    <h3>Dr. Atul Kumar</h3>
+    <div class="spec">Neurology</div>
+    <div class="qual">MD, DM</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Atul%20Kumar%2A%20%28Neurology%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. saurabh srivastava" data-spec="Gastroenterology"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">SS</div></div>
+  <div class="body">
+    <h3>Dr. Saurabh Srivastava</h3>
+    <div class="spec">Gastroenterology</div>
+    <div class="qual">MD, DM</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Saurabh%20Srivastava%2A%20%28Gastroenterology%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. rakesh sahay" data-spec="General Surgery"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">RS</div></div>
+  <div class="body">
+    <h3>Dr. Rakesh Sahay</h3>
+    <div class="spec">General Surgery</div>
+    <div class="qual">MS</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Rakesh%20Sahay%2A%20%28General%20Surgery%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. a.k. sanwal" data-spec="Urology"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">AS</div></div>
+  <div class="body">
+    <h3>Dr. A.K. Sanwal</h3>
+    <div class="spec">Urology</div>
+    <div class="qual">M.H.M.C.H</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20A.K.%20Sanwal%2A%20%28Urology%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. niket jain" data-spec="Urology"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">NJ</div></div>
+  <div class="body">
+    <h3>Dr. Niket Jain</h3>
+    <div class="spec">Urology</div>
+    <div class="qual">MS, DNB</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Niket%20Jain%2A%20%28Urology%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. akansh jain" data-spec="Plastic Surgery"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">AJ</div></div>
+  <div class="body">
+    <h3>Dr. Akansh Jain</h3>
+    <div class="spec">Plastic Surgery</div>
+    <div class="qual">MS, MCh</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Akansh%20Jain%2A%20%28Plastic%20Surgery%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. r.s. sethi" data-spec="Paediatrics"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">RS</div></div>
+  <div class="body">
+    <h3>Dr. R.S. Sethi</h3>
+    <div class="spec">Paediatrics</div>
+    <div class="qual">MD, DCH, FIAP</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20R.S.%20Sethi%2A%20%28Paediatrics%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. anil kaushik" data-spec="Paediatrics"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">AK</div></div>
+  <div class="body">
+    <h3>Dr. Anil Kaushik</h3>
+    <div class="spec">Paediatrics</div>
+    <div class="qual">MD</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Anil%20Kaushik%2A%20%28Paediatrics%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. tara nigam" data-spec="Paediatrics"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">TN</div></div>
+  <div class="body">
+    <h3>Dr. Tara Nigam</h3>
+    <div class="spec">Paediatrics</div>
+    <div class="qual">MBBS, DCH</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Tara%20Nigam%2A%20%28Paediatrics%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. mrigendra rajput" data-spec="Gynaecology &amp; Obstetrics"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">MR</div></div>
+  <div class="body">
+    <h3>Dr. Mrigendra Rajput</h3>
+    <div class="spec">Gynaecology &amp; Obstetrics</div>
+    <div class="qual">DNB</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Mrigendra%20Rajput%2A%20%28Gynaecology%20%26%20Obstetrics%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. savita mishra" data-spec="Gynaecology &amp; Obstetrics"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">SM</div></div>
+  <div class="body">
+    <h3>Dr. Savita Mishra</h3>
+    <div class="spec">Gynaecology &amp; Obstetrics</div>
+    <div class="qual">DNB</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Savita%20Mishra%2A%20%28Gynaecology%20%26%20Obstetrics%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. chandni sethi" data-spec="E.N.T."><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">CS</div></div>
+  <div class="body">
+    <h3>Dr. Chandni Sethi</h3>
+    <div class="spec">E.N.T.</div>
+    <div class="qual">MS</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Chandni%20Sethi%2A%20%28E.N.T.%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. anchal jain" data-spec="E.N.T."><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">AJ</div></div>
+  <div class="body">
+    <h3>Dr. Anchal Jain</h3>
+    <div class="spec">E.N.T.</div>
+    <div class="qual">MS</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Anchal%20Jain%2A%20%28E.N.T.%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. anil kumar gupta" data-spec="Orthopaedics"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">AG</div></div>
+  <div class="body">
+    <h3>Dr. Anil Kumar Gupta</h3>
+    <div class="spec">Orthopaedics</div>
+    <div class="qual">MS</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Anil%20Kumar%20Gupta%2A%20%28Orthopaedics%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. mahipat singh" data-spec="Orthopaedics"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">MS</div></div>
+  <div class="body">
+    <h3>Dr. Mahipat Singh</h3>
+    <div class="spec">Orthopaedics</div>
+    <div class="qual">MS</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Mahipat%20Singh%2A%20%28Orthopaedics%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. mahesh navadaya" data-spec="Orthopaedics"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">MN</div></div>
+  <div class="body">
+    <h3>Dr. Mahesh Navadaya</h3>
+    <div class="spec">Orthopaedics</div>
+    <div class="qual">MS</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Mahesh%20Navadaya%2A%20%28Orthopaedics%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. b.k. dixit" data-spec="Anaesthesia &amp; Critical Care"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">BD</div></div>
+  <div class="body">
+    <h3>Dr. B.K. Dixit</h3>
+    <div class="spec">Anaesthesia &amp; Critical Care</div>
+    <div class="qual">MD</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20B.K.%20Dixit%2A%20%28Anaesthesia%20%26%20Critical%20Care%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. amit niranjan" data-spec="Anaesthesia &amp; Critical Care"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">AN</div></div>
+  <div class="body">
+    <h3>Dr. Amit Niranjan</h3>
+    <div class="spec">Anaesthesia &amp; Critical Care</div>
+    <div class="qual">MD</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Amit%20Niranjan%2A%20%28Anaesthesia%20%26%20Critical%20Care%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. ravneet bhusari" data-spec="Anaesthesia &amp; Critical Care"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">RB</div></div>
+  <div class="body">
+    <h3>Dr. Ravneet Bhusari</h3>
+    <div class="spec">Anaesthesia &amp; Critical Care</div>
+    <div class="qual">MD</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Ravneet%20Bhusari%2A%20%28Anaesthesia%20%26%20Critical%20Care%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. jitendra pal" data-spec="Anaesthesia &amp; Critical Care"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">JP</div></div>
+  <div class="body">
+    <h3>Dr. Jitendra Pal</h3>
+    <div class="spec">Anaesthesia &amp; Critical Care</div>
+    <div class="qual">DA</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Jitendra%20Pal%2A%20%28Anaesthesia%20%26%20Critical%20Care%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. ashish uxa" data-spec="Radiology"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">AU</div></div>
+  <div class="body">
+    <h3>Dr. Ashish Uxa</h3>
+    <div class="spec">Radiology</div>
+    <div class="qual">D.M.R.I</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Ashish%20Uxa%2A%20%28Radiology%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. gyanendra neekhra" data-spec="Radiology"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">GN</div></div>
+  <div class="body">
+    <h3>Dr. Gyanendra Neekhra</h3>
+    <div class="spec">Radiology</div>
+    <div class="qual">D.M.R.I</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Gyanendra%20Neekhra%2A%20%28Radiology%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. a.k. vyas" data-spec="Pathology"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">AV</div></div>
+  <div class="body">
+    <h3>Dr. A.K. Vyas</h3>
+    <div class="spec">Pathology</div>
+    <div class="qual">DCP</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20A.K.%20Vyas%2A%20%28Pathology%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. ajit gaurav" data-spec="Psychiatry"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">AG</div></div>
+  <div class="body">
+    <h3>Dr. Ajit Gaurav</h3>
+    <div class="spec">Psychiatry</div>
+    <div class="qual">DPM</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Ajit%20Gaurav%2A%20%28Psychiatry%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. aanchal aggarwal" data-spec="Psychology"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">AA</div></div>
+  <div class="body">
+    <h3>Dr. Aanchal Aggarwal</h3>
+    <div class="spec">Psychology</div>
+    <div class="qual">Psychologist</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Aanchal%20Aggarwal%2A%20%28Psychology%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. suvash sahu" data-spec="Dermatology"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">SS</div></div>
+  <div class="body">
+    <h3>Dr. Suvash Sahu</h3>
+    <div class="spec">Dermatology</div>
+    <div class="qual">MD</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Suvash%20Sahu%2A%20%28Dermatology%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. shubharat missouri" data-spec="Ophthalmology"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">SM</div></div>
+  <div class="body">
+    <h3>Dr. Shubharat Missouri</h3>
+    <div class="spec">Ophthalmology</div>
+    <div class="qual">DOMS</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Shubharat%20Missouri%2A%20%28Ophthalmology%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. satendra singh" data-spec="Physiotherapy"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">SS</div></div>
+  <div class="body">
+    <h3>Dr. Satendra Singh</h3>
+    <div class="spec">Physiotherapy</div>
+    <div class="qual">Physiotherapist</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Satendra%20Singh%2A%20%28Physiotherapy%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div><div class="col-sm-6 col-lg-4 col-xl-3 doc-col" data-name="dr. rashmi vaswani" data-spec="Dietetics"><div class="doc-card">
+  <div class="photo"><div class="avatar" aria-hidden="true">RV</div></div>
+  <div class="body">
+    <h3>Dr. Rashmi Vaswani</h3>
+    <div class="spec">Dietetics</div>
+    <div class="qual">Diet Counselling</div>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20%2ADr.%20Rashmi%20Vaswani%2A%20%28Dietetics%29." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Book on WhatsApp</a>
+  </div>
+</div></div></div>
+    <p class="text-center text-muted-ll mt-4 d-none" id="docEmpty">No doctor found. <a href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20am%20looking%20for%20a%20specialist." target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>
+  </div>
+</section>
+<section class="section pt-0">
+  <div class="container">
+    <div class="cta-band">
+      <div class="row align-items-center g-4 position-relative" style="z-index:1">
+        <div class="col-lg-7">
+          <h2 class="mb-2">Want to know a doctor's OPD timing?</h2>
+          <p class="mb-0">Message us on WhatsApp with the doctor's name and we will share the schedule and book your slot.</p>
+        </div>
+        <div class="col-lg-5 d-flex flex-wrap gap-2 justify-content-lg-end">
+          <a class="btn btn-wa btn-lg" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20need%20help%20choosing%20the%20right%20specialist." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Chat on WhatsApp</a>
+          <a class="btn btn-light btn-lg" href="tel:+917309055947"><i class="bi bi-telephone"></i>+91 7309055947</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer pt-5">
+  <div class="container pb-4">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a href="index.html" class="footer-logo mb-3"><img src="assets/images/logo.png" alt="Lifeline Hospital"></a>
+        <p>Your heart's home for advanced care. Compassionate experts, cutting-edge treatments. Serving Bundelkhand since 2001.</p>
+        <div class="social">
+          <a href="https://www.facebook.com/jhansilifeline/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/lifeline_hospital_/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Quick Links</h5>
+        <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="departments.html">Departments</a></li><li><a href="services.html">Services</a></li><li><a href="doctors.html">Our Doctors</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h5>Services</h5>
+        <ul><li><a href="service-open-heart-bypass-surgery.html">Open Heart Bypass Surgery</a></li>
+<li><a href="service-angioplasty.html">Angioplasty</a></li>
+<li><a href="service-angiography.html">Angiography</a></li>
+<li><a href="service-pacemaker.html">Pacemaker</a></li>
+<li><a href="service-2d-echo-color-doppler.html">2D Echo Color Doppler</a></li>
+<li><a href="service-treadmill-test.html">Treadmill Test (TMT)</a></li>
+<li><a href="service-holter-monitoring.html">Holter Monitoring</a></li></ul>
+      </div>
+      <div class="col-lg-3">
+        <h5>Contact</h5>
+        <ul>
+          <li class="d-flex gap-2"><i class="bi bi-geo-alt"></i><span>Kanpur Road, Bundelkhand University, Jhansi, Uttar Pradesh 284128</span></li>
+          <li class="d-flex gap-2"><i class="bi bi-telephone"></i><a href="tel:+917309055947">+91 7309055947</a></li>
+          <li class="d-flex gap-2"><i class="bi bi-heart-pulse"></i><a href="tel:+917860026571">Emergency: +91 7860026571</a></li>
+          <li class="d-flex gap-2"><i class="bi bi-envelope"></i><a href="mailto:lifeline_hospitaljhs@rediffmail.com" class="text-break">lifeline_hospitaljhs@rediffmail.com</a></li>
+          <li class="d-flex gap-2"><i class="bi bi-clock"></i><span>Open 24x7, all days</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom py-3">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>&copy; <span id="year">2026</span> Lifeline Superspeciality Hospital &amp; Heart Centre. All rights reserved.</span>
+      <span>Developed &amp; Marketing by Shammtech IT Solution</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-call" href="tel:+917860026571" aria-label="Call emergency"><i class="bi bi-telephone-fill"></i></a>
+<a class="float-wa" href="https://wa.me/917309055947?text=Hello%20Lifeline%20Hospital%2C%20I%20need%20some%20help." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>
+<button class="back-top" type="button" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/engage.js"></script>
+<script src="assets/js/chatbot.js"></script>
+</body>
+</html>

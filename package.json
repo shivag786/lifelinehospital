@@ -1,0 +1,26 @@
+{
+  "name": "lifeline-hospital",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lifeline Hospital website (React) + admin panel (React) + API (Node.js/Express, MySQL)",
+  "scripts": {
+    "postinstall": "npm --prefix server install --omit=dev --no-audit --no-fund",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install && npm --prefix admin install",
+    "setup": "npm run install:all && npm --prefix server run db:setup",
+    "db:setup": "npm --prefix server run db:setup",
+    "db:reset": "npm --prefix server run db:reset",
+    "db:demo": "npm --prefix server run db:demo",
+    "db:seo": "npm --prefix server run db:seo",
+    "db:blogs": "npm --prefix server run db:blogs",
+    "db:check": "npm --prefix server run db:check",
+    "dev": "concurrently -k -n api,site,admin -c cyan,green,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\" \"npm --prefix admin run dev\"",
+    "build": "npm --prefix client install --include=dev --no-audit --no-fund && npm --prefix admin install --include=dev --no-audit --no-fund && npm --prefix client run build && npm --prefix admin run build",
+    "start": "node server/src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}

@@ -1,0 +1,2066 @@
+{
+  "departments": [
+    {
+      "name": "Cardiology",
+      "icon": "/assets/images/icons/heart.png",
+      "description": "Complete heart care led by senior cardiologists: diagnosis, ICCU care, angiography, angioplasty and pacemaker implantation.",
+      "show_on_home": true
+    },
+    {
+      "name": "Cardiothoracic & Vascular Surgery",
+      "icon": "/assets/images/icons/surgery.png",
+      "description": "Open heart bypass (CABG), valve replacement (AVR/MVR/DVR) and vascular surgery by an experienced CTVS team.",
+      "show_on_home": true
+    },
+    {
+      "name": "Child Disease (Paediatrics)",
+      "icon": "/assets/images/icons/immunization.png",
+      "description": "Care for newborns, infants and children, including vaccination, NICU support and childhood illnesses.",
+      "show_on_home": true
+    },
+    {
+      "name": "Gastroenterology",
+      "icon": "/assets/images/icons/gastroenterology.png",
+      "description": "Treatment for stomach, liver, pancreas and bowel disorders, with endoscopy and colonoscopy on site.",
+      "show_on_home": true
+    },
+    {
+      "name": "Nephrology",
+      "icon": "/assets/images/icons/stone.png",
+      "description": "Kidney disease management, dialysis and long-term care for chronic kidney conditions.",
+      "show_on_home": true
+    },
+    {
+      "name": "Urology",
+      "icon": "/assets/images/icons/urology.png",
+      "description": "Kidney stones, prostate, bladder and urinary tract problems treated with modern endo-urology.",
+      "show_on_home": true
+    },
+    {
+      "name": "E.N.T.",
+      "icon": "/assets/images/icons/head.png",
+      "description": "Ear, nose and throat care: sinus, hearing, tonsils, voice disorders and ENT surgery.",
+      "show_on_home": true
+    },
+    {
+      "name": "Neurology",
+      "icon": "/assets/images/icons/brain.png",
+      "description": "Diagnosis and treatment of stroke, epilepsy, headache, nerve and movement disorders.",
+      "show_on_home": true
+    },
+    {
+      "name": "Neurosurgery",
+      "icon": "/assets/images/icons/mis.png",
+      "description": "Brain and spine surgery, including endoscopic spine surgery, by a specialist neurosurgeon.",
+      "show_on_home": false
+    },
+    {
+      "name": "Orthopaedics",
+      "icon": "/assets/images/icons/shin.png",
+      "description": "Fractures, joint pain, arthritis, sports injuries and joint-related surgery.",
+      "show_on_home": false
+    },
+    {
+      "name": "General & Laparoscopic Surgery",
+      "icon": "/assets/images/icons/surgical.png",
+      "description": "Keyhole (laparoscopic) and open surgery for gall bladder, hernia, appendix and more, with faster recovery.",
+      "show_on_home": false
+    },
+    {
+      "name": "Endoscopic Surgery",
+      "icon": "/assets/images/icons/esophagus.png",
+      "description": "Minimally invasive diagnostic and therapeutic endoscopy for the digestive tract.",
+      "show_on_home": false
+    },
+    {
+      "name": "General Medicine",
+      "icon": "/assets/images/icons/medical.png",
+      "description": "Physician consultation for fever, diabetes, blood pressure, infections and general health problems.",
+      "show_on_home": false
+    },
+    {
+      "name": "Gynaecology & Obstetrics",
+      "icon": null,
+      "description": "Women's health, pregnancy care and gynaecological treatment.",
+      "show_on_home": false
+    },
+    {
+      "name": "Physiotherapy",
+      "icon": "/assets/images/icons/people.png",
+      "description": "Rehabilitation after surgery, stroke or injury, plus therapy for back, neck and joint pain.",
+      "show_on_home": false
+    },
+    {
+      "name": "Psychology & Psychiatry",
+      "icon": "/assets/images/icons/autism.png",
+      "description": "Counselling and treatment for stress, anxiety, depression and other mental health conditions.",
+      "show_on_home": false
+    },
+    {
+      "name": "Anaesthesia & Critical Care",
+      "icon": "/assets/images/icons/heartbeat.png",
+      "description": "Round-the-clock ICU, MICU, SICU and safe anaesthesia for every surgery.",
+      "show_on_home": false
+    }
+  ],
+  "services": [
+    {
+      "slug": "open-heart-bypass-surgery",
+      "name": "Open Heart Bypass Surgery",
+      "category": "Heart Care",
+      "short_desc": "CABG and valve surgery performed in a dedicated cardiac operation theatre with post-operative ICU care.",
+      "icon": "/assets/images/icons/surgery.png",
+      "image": "/assets/images/surgery.jpg",
+      "header_image": "/assets/images/surgery.jpg",
+      "about_title": "About Open Heart Bypass Surgery",
+      "about": "Coronary Artery Bypass Grafting (CABG) creates a new route for blood to reach the heart muscle when coronary arteries are severely blocked. Our cardiothoracic team also performs valve repair and replacement (AVR, MVR, DVR). Surgery is done in a dedicated cardiac operation theatre with a post-operative cardiac ICU.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Multiple or complex blockages in the heart arteries",
+        "Blockages not suitable for angioplasty",
+        "Damaged or leaking heart valves",
+        "Recurring chest pain despite medicines"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Detailed evaluation: angiography, 2D echo and blood tests",
+        "Surgery under general anaesthesia in the cardiac OT",
+        "Close monitoring in the cardiac ICU for the first few days",
+        "Discharge usually in about 5–7 days, followed by cardiac rehabilitation"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How long does it take to recover after bypass surgery?",
+          "a": "Most patients go home within about a week and return to light daily activity in 4–6 weeks, depending on their condition."
+        },
+        {
+          "q": "Is bypass surgery covered under Ayushman Card?",
+          "a": "Eligible patients can get cashless treatment under Ayushman Bharat. Contact our TPA desk to check coverage."
+        }
+      ],
+      "doctors": [
+        "Dr. Praveen Jain",
+        "Dr. Shailesh Yadav"
+      ],
+      "is_featured": true,
+      "show_on_home": true,
+      "meta_title": "Open Heart Bypass Surgery in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "Open Heart Bypass Surgery at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. CABG and valve surgery performed in a dedicated cardiac operation theatre with post-operative ICU care. Enquire on WhatsApp."
+    },
+    {
+      "slug": "angioplasty",
+      "name": "Angioplasty",
+      "category": "Heart Care",
+      "short_desc": "Opening blocked heart arteries with balloon and stent in our modern cath lab, including emergency angioplasty.",
+      "icon": "/assets/images/icons/angiography.png",
+      "image": "/assets/images/cath-lab-procedure.jpg",
+      "header_image": "/assets/images/cath-lab-procedure.jpg",
+      "about_title": "About Angioplasty",
+      "about": "Angioplasty (PTCA) opens narrowed or blocked heart arteries using a small balloon, usually followed by a stent to keep the artery open. It is done through a small puncture in the wrist or groin, without open surgery, in our cath lab.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Heart attack (emergency / primary angioplasty)",
+        "Chest pain or breathlessness due to blocked arteries",
+        "Significant blockage found on angiography",
+        "Abnormal stress test (TMT) results"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Angiography to locate the blockage",
+        "Balloon and stent placed through a thin catheter under local anaesthesia",
+        "Observation in the ICCU for about 24 hours",
+        "Most patients are discharged in 1–3 days"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is angioplasty painful?",
+          "a": "It is done under local anaesthesia, so most patients feel only mild pressure at the puncture site."
+        },
+        {
+          "q": "How soon can I return to work?",
+          "a": "Many patients resume light work within a week, as advised by the cardiologist."
+        }
+      ],
+      "doctors": [
+        "Dr. Praveen Jain",
+        "Dr. Yogesh Dwivedi",
+        "Dr. R.B. Singh"
+      ],
+      "is_featured": true,
+      "show_on_home": true,
+      "meta_title": "Angioplasty in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "Angioplasty at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Opening blocked heart arteries with balloon and stent in our modern cath lab, including emergency angioplasty. Enquire on WhatsApp."
+    },
+    {
+      "slug": "angiography",
+      "name": "Angiography",
+      "category": "Heart Care",
+      "short_desc": "Imaging of heart blood vessels to detect blockages accurately and plan the right treatment.",
+      "icon": "/assets/images/icons/angiography.png",
+      "image": "/assets/images/cath-lab.jpg",
+      "header_image": "/assets/images/cath-lab.jpg",
+      "about_title": "About Angiography",
+      "about": "Coronary angiography is an X-ray test that uses contrast dye to show the heart's blood vessels. It is the most accurate way to find blockages and decide whether medicines, angioplasty or bypass surgery is the right treatment.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Chest pain or suspected heart attack",
+        "Abnormal ECG, echo or TMT",
+        "Before planning angioplasty or heart surgery",
+        "Unexplained breathlessness on exertion"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Blood tests and fasting for a few hours before the test",
+        "A thin catheter is passed from the wrist or groin under local anaesthesia",
+        "Dye is injected and X-ray images are recorded (about 20–30 minutes)",
+        "Short observation and same-day or next-day discharge"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is angiography safe?",
+          "a": "It is a routine, low-risk procedure in experienced hands. Your doctor will review kidney function and allergies beforehand."
+        },
+        {
+          "q": "Can angioplasty be done in the same sitting?",
+          "a": "Yes, if a significant blockage is found and you consent, angioplasty can often be done immediately."
+        }
+      ],
+      "doctors": [
+        "Dr. Praveen Jain",
+        "Dr. Yogesh Dwivedi",
+        "Dr. R.B. Singh"
+      ],
+      "is_featured": true,
+      "show_on_home": true,
+      "meta_title": "Angiography in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "Angiography at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Imaging of heart blood vessels to detect blockages accurately and plan the right treatment. Enquire on WhatsApp."
+    },
+    {
+      "slug": "pacemaker",
+      "name": "Pacemaker",
+      "category": "Heart Care",
+      "short_desc": "Implantation and follow-up of pacemakers for slow or irregular heart rhythm.",
+      "icon": "/assets/images/icons/heartbeat.png",
+      "image": "/assets/images/pacemaker.jpg",
+      "header_image": "/assets/images/pacemaker.jpg",
+      "about_title": "About Pacemaker",
+      "about": "A pacemaker is a small device placed under the skin of the chest that keeps the heart beating at a proper rate. It is used when the heart beats too slowly or has electrical conduction problems.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Very slow heart rate (bradycardia)",
+        "Heart block seen on ECG or Holter",
+        "Fainting or dizziness due to rhythm problems",
+        "Certain types of heart failure"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "ECG, Holter monitoring and echo to confirm the need",
+        "Implantation under local anaesthesia in the cath lab (about 1 hour)",
+        "Overnight monitoring and device check",
+        "Regular pacemaker follow-up checks"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I use a mobile phone with a pacemaker?",
+          "a": "Yes. Keep the phone about 15 cm away from the device and avoid keeping it in a chest pocket."
+        },
+        {
+          "q": "How long does a pacemaker battery last?",
+          "a": "Typically several years; the doctor monitors it during routine checks."
+        }
+      ],
+      "doctors": [
+        "Dr. Praveen Jain",
+        "Dr. Yogesh Dwivedi",
+        "Dr. R.B. Singh"
+      ],
+      "is_featured": true,
+      "show_on_home": true,
+      "meta_title": "Pacemaker in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "Pacemaker at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Implantation and follow-up of pacemakers for slow or irregular heart rhythm. Enquire on WhatsApp."
+    },
+    {
+      "slug": "x-ray",
+      "name": "X-Ray",
+      "category": "Imaging",
+      "short_desc": "Digital X-ray available round the clock for quick diagnosis.",
+      "icon": "/assets/images/icons/x-rays.png",
+      "image": "/assets/images/xray-room.jpg",
+      "header_image": "/assets/images/xray-room.jpg",
+      "about_title": "About X-Ray",
+      "about": "Digital X-ray gives quick images of bones, chest and other body parts. Our X-ray facility is available round the clock for emergency and routine needs.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Fractures and bone injuries",
+        "Chest infections, cough and breathlessness",
+        "Joint pain and arthritis",
+        "Pre-operative check-ups"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "No special preparation for most X-rays",
+        "Remove metal items from the area being examined",
+        "The X-ray takes just a few seconds",
+        "Images are reviewed and reported"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is X-ray available at night?",
+          "a": "Yes, X-ray is available 24x7."
+        },
+        {
+          "q": "Is it safe during pregnancy?",
+          "a": "Tell staff if you are or may be pregnant; the doctor will decide."
+        }
+      ],
+      "doctors": [
+        "Dr. Ashish Uxa",
+        "Dr. Gyanendra Neekhra"
+      ],
+      "is_featured": true,
+      "show_on_home": false,
+      "meta_title": "X-Ray in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "X-Ray at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Digital X-ray available round the clock for quick diagnosis. Enquire on WhatsApp."
+    },
+    {
+      "slug": "2d-echo-color-doppler",
+      "name": "2D Echo Color Doppler",
+      "category": "Heart Care",
+      "short_desc": "Ultrasound of the heart to check its pumping, valves and blood flow.",
+      "icon": "/assets/images/icons/heart.png",
+      "image": null,
+      "header_image": "/assets/images/cath-lab-procedure.jpg",
+      "about_title": "About 2D Echo Color Doppler",
+      "about": "2D Echo is an ultrasound of the heart. It shows how well the heart pumps, the condition of the valves and the flow of blood through the heart. It is painless, safe and uses no radiation.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Breathlessness, swelling of feet or fatigue",
+        "Heart murmur or suspected valve disease",
+        "After a heart attack to assess pumping function",
+        "Before major surgery or during heart treatment follow-up"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "No special preparation needed",
+        "Gel is applied on the chest and a probe moves over it",
+        "The test takes about 15–30 minutes",
+        "The cardiologist reviews and reports the findings"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do I need to fast for 2D Echo?",
+          "a": "No fasting is required."
+        },
+        {
+          "q": "Is the test safe for children and pregnant women?",
+          "a": "Yes, it uses ultrasound waves and has no radiation."
+        }
+      ],
+      "doctors": [
+        "Dr. Praveen Jain",
+        "Dr. Yogesh Dwivedi",
+        "Dr. R.B. Singh"
+      ],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "2D Echo Color Doppler in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "2D Echo Color Doppler at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Ultrasound of the heart to check its pumping, valves and blood flow. Enquire on WhatsApp."
+    },
+    {
+      "slug": "treadmill-test",
+      "name": "Treadmill Test (TMT)",
+      "category": "Heart Care",
+      "short_desc": "Stress test that checks how your heart performs during exercise.",
+      "icon": "/assets/images/icons/stress-test.png",
+      "image": null,
+      "header_image": "/assets/images/cath-lab-procedure.jpg",
+      "about_title": "About Treadmill Test (TMT)",
+      "about": "The Treadmill Test (stress test) records your ECG, heart rate and blood pressure while you walk on a treadmill at increasing speed. It shows how your heart performs under exertion and helps detect hidden blockages.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Chest discomfort during walking or exercise",
+        "Screening for heart disease in people with risk factors",
+        "Checking fitness before starting exercise",
+        "Follow-up after heart treatment"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Wear comfortable clothes and shoes; have a light meal 2 hours before",
+        "ECG electrodes are placed on the chest",
+        "Walk on the treadmill as speed and slope increase gradually",
+        "Monitoring continues for a few minutes after stopping"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Should I take my regular medicines before TMT?",
+          "a": "Ask your doctor; some heart medicines may need to be paused before the test."
+        },
+        {
+          "q": "How long does the test take?",
+          "a": "About 30–45 minutes including preparation."
+        }
+      ],
+      "doctors": [
+        "Dr. Praveen Jain",
+        "Dr. Yogesh Dwivedi",
+        "Dr. R.B. Singh"
+      ],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "Treadmill Test (TMT) in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "Treadmill Test (TMT) at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Stress test that checks how your heart performs during exercise. Enquire on WhatsApp."
+    },
+    {
+      "slug": "holter-monitoring",
+      "name": "Holter Monitoring",
+      "category": "Heart Care",
+      "short_desc": "24-hour ECG recording to catch irregular heartbeats that come and go.",
+      "icon": "/assets/images/icons/heartbeat.png",
+      "image": null,
+      "header_image": "/assets/images/cath-lab-procedure.jpg",
+      "about_title": "About Holter Monitoring",
+      "about": "A Holter monitor is a small portable ECG device that records your heart rhythm continuously for 24 hours or more while you go about your normal routine. It helps detect irregular heartbeats that a short ECG may miss.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Palpitations or a racing heartbeat",
+        "Unexplained dizziness or fainting",
+        "Checking rhythm after a heart attack or pacemaker",
+        "Assessing response to rhythm medicines"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Electrodes are attached to the chest and connected to the recorder",
+        "Continue normal daily activities and note symptoms in a diary",
+        "Return the device after 24 hours",
+        "The cardiologist analyses the recording and gives a report"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I bathe while wearing a Holter?",
+          "a": "No, the device must stay dry. Bathe before the test."
+        },
+        {
+          "q": "Will it affect my daily routine?",
+          "a": "No, it is small and lightweight; continue your routine as usual."
+        }
+      ],
+      "doctors": [
+        "Dr. Praveen Jain",
+        "Dr. Yogesh Dwivedi",
+        "Dr. R.B. Singh"
+      ],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "Holter Monitoring in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "Holter Monitoring at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. 24-hour ECG recording to catch irregular heartbeats that come and go. Enquire on WhatsApp."
+    },
+    {
+      "slug": "ct-scan",
+      "name": "CT Scan",
+      "category": "Imaging",
+      "short_desc": "High-speed CT imaging for the head, chest, abdomen and more.",
+      "icon": "/assets/images/icons/x-rays.png",
+      "image": null,
+      "header_image": "/assets/images/xray-room.jpg",
+      "about_title": "About CT Scan",
+      "about": "A CT scan uses X-rays and computer processing to produce detailed cross-section images of the body. It is fast and very useful in emergencies such as head injury, stroke and abdominal pain.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Head injury, stroke or severe headache",
+        "Chest or abdominal problems",
+        "Detecting stones, infections or tumours",
+        "Planning surgery and other procedures"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Some scans need fasting or contrast dye; our team will advise",
+        "You lie on the table as it moves through the scanner",
+        "The scan takes only a few minutes",
+        "The radiologist reports the images"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is a CT scan safe?",
+          "a": "It uses a controlled dose of radiation. Tell staff if you may be pregnant."
+        },
+        {
+          "q": "Do I need a doctor's prescription?",
+          "a": "Yes, a CT scan is done on a doctor's advice."
+        }
+      ],
+      "doctors": [
+        "Dr. Ashish Uxa",
+        "Dr. Gyanendra Neekhra"
+      ],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "CT Scan in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "CT Scan at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. High-speed CT imaging for the head, chest, abdomen and more. Enquire on WhatsApp."
+    },
+    {
+      "slug": "mri",
+      "name": "MRI",
+      "category": "Imaging",
+      "short_desc": "Detailed MRI imaging of the brain, spine, joints and soft tissues.",
+      "icon": "/assets/images/icons/brain.png",
+      "image": null,
+      "header_image": "/assets/images/xray-room.jpg",
+      "about_title": "About MRI",
+      "about": "MRI uses a strong magnet and radio waves to create highly detailed images of the brain, spine, joints and soft tissues. It uses no X-ray radiation.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Brain and spine problems",
+        "Joint, ligament and sports injuries",
+        "Nerve-related pain and numbness",
+        "Detailed soft tissue evaluation"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Remove all metal objects; inform staff about any implants or pacemaker",
+        "You lie still inside the scanner; it makes knocking sounds",
+        "The scan takes about 20–45 minutes",
+        "The radiologist reports the images"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can patients with a pacemaker have an MRI?",
+          "a": "Not all pacemakers are MRI-safe. Always inform staff before the scan."
+        },
+        {
+          "q": "Is MRI painful?",
+          "a": "No, it is painless. You only need to lie still."
+        }
+      ],
+      "doctors": [
+        "Dr. Ashish Uxa",
+        "Dr. Gyanendra Neekhra"
+      ],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "MRI in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "MRI at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Detailed MRI imaging of the brain, spine, joints and soft tissues. Enquire on WhatsApp."
+    },
+    {
+      "slug": "ultrasound",
+      "name": "Ultrasound",
+      "category": "Imaging",
+      "short_desc": "Ultrasound of the abdomen, pelvis and pregnancy scans by experienced radiologists.",
+      "icon": "bi-soundwave",
+      "image": null,
+      "header_image": "/assets/images/xray-room.jpg",
+      "about_title": "About Ultrasound",
+      "about": "Ultrasound uses sound waves to produce images of internal organs. It is safe, painless and radiation-free, and is used for abdominal, pelvic and pregnancy scans.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Abdominal pain, liver, gall bladder or kidney problems",
+        "Pregnancy scans",
+        "Pelvic and urinary complaints",
+        "Guiding certain procedures"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Some scans need fasting or a full bladder; staff will guide you",
+        "Gel is applied and a probe moved over the skin",
+        "The scan takes about 15–30 minutes",
+        "The radiologist gives a report"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do I need to fast for an abdominal ultrasound?",
+          "a": "Usually yes, for about 6 hours. Our team will confirm when you book."
+        },
+        {
+          "q": "Is ultrasound safe in pregnancy?",
+          "a": "Yes, it uses no radiation."
+        }
+      ],
+      "doctors": [
+        "Dr. Ashish Uxa",
+        "Dr. Gyanendra Neekhra"
+      ],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "Ultrasound in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "Ultrasound at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Ultrasound of the abdomen, pelvis and pregnancy scans by experienced radiologists. Enquire on WhatsApp."
+    },
+    {
+      "slug": "endoscopy",
+      "name": "Endoscopy",
+      "category": "Procedures",
+      "short_desc": "Camera examination of the food pipe, stomach and duodenum, diagnostic and therapeutic.",
+      "icon": "/assets/images/icons/esophagus.png",
+      "image": null,
+      "header_image": "/assets/images/operation-theatre.jpg",
+      "about_title": "About Endoscopy",
+      "about": "Upper GI endoscopy uses a thin flexible tube with a camera to examine the food pipe, stomach and first part of the small intestine. It can diagnose problems and treat some of them, such as bleeding.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Persistent acidity, heartburn or indigestion",
+        "Difficulty in swallowing",
+        "Vomiting blood or black stools",
+        "Unexplained weight loss or anaemia"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Fast for about 6–8 hours before the procedure",
+        "Throat is numbed; mild sedation may be given",
+        "The procedure takes about 10–20 minutes",
+        "Rest briefly and go home the same day"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is endoscopy painful?",
+          "a": "It is usually comfortable with throat spray and mild sedation."
+        },
+        {
+          "q": "Can I eat after endoscopy?",
+          "a": "You can usually eat after about an hour, once the numbness wears off."
+        }
+      ],
+      "doctors": [
+        "Dr. Sanjay Choubey",
+        "Dr. Saurabh Srivastava"
+      ],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "Endoscopy in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "Endoscopy at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Camera examination of the food pipe, stomach and duodenum, diagnostic and therapeutic. Enquire on WhatsApp."
+    },
+    {
+      "slug": "colonoscopy",
+      "name": "Colonoscopy",
+      "category": "Procedures",
+      "short_desc": "Examination of the large intestine for bleeding, polyps and other bowel problems.",
+      "icon": "/assets/images/icons/gastroenterology.png",
+      "image": null,
+      "header_image": "/assets/images/operation-theatre.jpg",
+      "about_title": "About Colonoscopy",
+      "about": "Colonoscopy examines the large intestine (colon) with a flexible camera. It helps find the cause of bleeding and bowel changes, and detect polyps, which can often be removed during the same procedure.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Blood in stools",
+        "Long-standing change in bowel habits",
+        "Chronic abdominal pain or diarrhoea",
+        "Screening for colon polyps"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Bowel preparation the day before as advised",
+        "Sedation for comfort",
+        "The procedure takes about 20–40 minutes",
+        "Rest briefly and go home the same day"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Why is bowel preparation needed?",
+          "a": "A clean bowel lets the doctor see the lining clearly."
+        },
+        {
+          "q": "Can polyps be removed during colonoscopy?",
+          "a": "Yes, most polyps can be removed in the same procedure."
+        }
+      ],
+      "doctors": [
+        "Dr. Sanjay Choubey",
+        "Dr. Saurabh Srivastava"
+      ],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "Colonoscopy in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "Colonoscopy at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Examination of the large intestine for bleeding, polyps and other bowel problems. Enquire on WhatsApp."
+    },
+    {
+      "slug": "dialysis",
+      "name": "Dialysis",
+      "category": "Procedures",
+      "short_desc": "Haemodialysis unit with trained staff for kidney patients.",
+      "icon": "/assets/images/icons/stone.png",
+      "image": null,
+      "header_image": "/assets/images/icu-ward.jpg",
+      "about_title": "About Dialysis",
+      "about": "Haemodialysis cleans the blood when the kidneys cannot. Our dialysis unit has trained staff and monitoring to provide safe, regular sessions for kidney patients.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Kidney failure (chronic or acute)",
+        "High levels of waste products in the blood",
+        "Fluid overload not controlled by medicines",
+        "Dangerous electrolyte imbalance"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Assessment by the doctor and vascular access planning",
+        "Each session lasts about 4 hours",
+        "Vital signs are monitored throughout",
+        "Regular schedule, usually 2–3 sessions a week"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is dialysis available under Ayushman Card?",
+          "a": "Eligible patients may be covered. Contact our TPA desk for details."
+        },
+        {
+          "q": "Can I book a regular dialysis slot?",
+          "a": "Yes, message us on WhatsApp to book your sessions."
+        }
+      ],
+      "doctors": [
+        "Dr. Akash Tamrakar",
+        "Dr. A.K. Sanwal",
+        "Dr. Niket Jain"
+      ],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "Dialysis in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "Dialysis at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Haemodialysis unit with trained staff for kidney patients. Enquire on WhatsApp."
+    },
+    {
+      "slug": "pulmonary-function-test",
+      "name": "Pulmonary Function Test",
+      "category": "Diagnostics",
+      "short_desc": "Breathing tests to diagnose asthma, COPD and other lung conditions.",
+      "icon": "bi-lungs",
+      "image": null,
+      "header_image": "/assets/images/icu-care.jpg",
+      "about_title": "About Pulmonary Function Test",
+      "about": "Pulmonary Function Tests (PFT) measure how well your lungs work: how much air they hold and how quickly you can breathe in and out. They help diagnose and monitor asthma, COPD and other lung conditions.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Chronic cough or breathlessness",
+        "Suspected asthma or COPD",
+        "Before major surgery",
+        "Monitoring known lung disease"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Avoid smoking and heavy meals before the test",
+        "You breathe into a mouthpiece as instructed",
+        "The test takes about 20–30 minutes",
+        "The doctor interprets the results"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Should I stop my inhalers before PFT?",
+          "a": "Your doctor may ask you to pause some inhalers; follow their advice."
+        },
+        {
+          "q": "Is the test tiring?",
+          "a": "It needs some effort, but it is short and safe."
+        }
+      ],
+      "doctors": [
+        "Dr. Akash Tamrakar"
+      ],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "Pulmonary Function Test in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "Pulmonary Function Test at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Breathing tests to diagnose asthma, COPD and other lung conditions. Enquire on WhatsApp."
+    },
+    {
+      "slug": "24-hour-pathology",
+      "name": "24-Hour Pathology",
+      "category": "Diagnostics",
+      "short_desc": "Fully equipped lab for blood and other tests, open 24x7.",
+      "icon": "bi-droplet-half",
+      "image": null,
+      "header_image": "/assets/images/patient-support.jpg",
+      "about_title": "About 24-Hour Pathology",
+      "about": "Our fully equipped pathology lab works 24x7 for routine and emergency blood, urine and other tests, with quality-controlled processes for reliable reports.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Routine health check-ups",
+        "Diabetes, thyroid, liver and kidney tests",
+        "Emergency and ICU investigations",
+        "Pre-operative testing"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Some tests need fasting; our team will advise",
+        "Sample collection by trained staff",
+        "Processing in our in-house lab",
+        "Reports shared as soon as they are ready"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is the lab open at night?",
+          "a": "Yes, the lab is open 24 hours."
+        },
+        {
+          "q": "Which tests need fasting?",
+          "a": "Tests like fasting blood sugar and lipid profile need 8–12 hours of fasting."
+        }
+      ],
+      "doctors": [
+        "Dr. A.K. Vyas"
+      ],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "24-Hour Pathology in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "24-Hour Pathology at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Fully equipped lab for blood and other tests, open 24x7. Enquire on WhatsApp."
+    },
+    {
+      "slug": "24-hour-pharmacy",
+      "name": "24-Hour Pharmacy",
+      "category": "Support",
+      "short_desc": "In-house pharmacy open day and night so medicines are always available.",
+      "icon": "bi-capsule",
+      "image": null,
+      "header_image": "/assets/images/patient-support.jpg",
+      "about_title": "About 24-Hour Pharmacy",
+      "about": "Our in-house pharmacy is open day and night, so patients and families can get prescribed medicines and surgical items at any hour without leaving the hospital.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Medicines for admitted patients",
+        "Prescriptions after OPD consultation",
+        "Emergency medicines at night",
+        "Surgical and medical consumables"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Bring the doctor's prescription",
+        "The pharmacist checks and dispenses the medicines",
+        "Guidance on dosage and timing",
+        "Bills available for insurance claims"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is the pharmacy open on Sundays and holidays?",
+          "a": "Yes, it is open 24x7."
+        },
+        {
+          "q": "Can I get medicines without a prescription?",
+          "a": "Prescription medicines are given only with a valid prescription."
+        }
+      ],
+      "doctors": [],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "24-Hour Pharmacy in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "24-Hour Pharmacy at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. In-house pharmacy open day and night so medicines are always available. Enquire on WhatsApp."
+    },
+    {
+      "slug": "ambulance",
+      "name": "Ambulance",
+      "category": "Support",
+      "short_desc": "24x7 ambulance service for emergencies and patient transfers.",
+      "icon": "/assets/images/icons/ambulance.png",
+      "image": null,
+      "header_image": "/assets/images/building.jpg",
+      "about_title": "About Ambulance",
+      "about": "Our 24x7 ambulance service handles emergencies and patient transfers across Jhansi and the Bundelkhand region, with trained staff to support patients on the way.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Heart attack, stroke or accident",
+        "Critical patient transfers between hospitals",
+        "Patients unable to travel on their own",
+        "Discharge transport when needed"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Call the ambulance number: +91 8765301018",
+        "Share the exact location and the patient's condition",
+        "The ambulance is dispatched with trained staff",
+        "The emergency team is alerted before arrival"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is the ambulance available at night?",
+          "a": "Yes, round the clock."
+        },
+        {
+          "q": "What should I do while waiting for the ambulance?",
+          "a": "Keep the patient calm and lying comfortably, and keep previous medical records ready."
+        }
+      ],
+      "doctors": [],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "Ambulance in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "Ambulance at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. 24x7 ambulance service for emergencies and patient transfers. Enquire on WhatsApp."
+    },
+    {
+      "slug": "anaesthesia",
+      "name": "Anaesthesia",
+      "category": "Support",
+      "short_desc": "Safe anaesthesia and pain management by experienced anaesthesiologists.",
+      "icon": "/assets/images/icons/heartbeat.png",
+      "image": null,
+      "header_image": "/assets/images/operation-theatre.jpg",
+      "about_title": "About Anaesthesia",
+      "about": "Our anaesthesiologists provide safe general, spinal and regional anaesthesia for all surgeries, along with pain management and critical care support.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Any planned or emergency surgery",
+        "Painless procedures and endoscopies",
+        "Post-operative pain control",
+        "Critical care in the ICU"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Pre-anaesthesia check-up and tests",
+        "Anaesthesia plan explained to the patient",
+        "Continuous monitoring during surgery",
+        "Recovery and pain management after surgery"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Why is a pre-anaesthesia check-up needed?",
+          "a": "It helps the team choose the safest type of anaesthesia for you."
+        },
+        {
+          "q": "When should I stop eating before surgery?",
+          "a": "Usually 6–8 hours before; follow the instructions given to you."
+        }
+      ],
+      "doctors": [
+        "Dr. B.K. Dixit",
+        "Dr. Amit Niranjan",
+        "Dr. Ravneet Bhusari"
+      ],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "Anaesthesia in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "Anaesthesia at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Safe anaesthesia and pain management by experienced anaesthesiologists. Enquire on WhatsApp."
+    },
+    {
+      "slug": "dietitian",
+      "name": "Dietitian",
+      "category": "Support",
+      "short_desc": "Personalised diet plans for heart, diabetes, kidney and weight management.",
+      "icon": "bi-egg-fried",
+      "image": null,
+      "header_image": "/assets/images/patient-care.jpg",
+      "about_title": "About Dietitian",
+      "about": "Our dietitian prepares personalised diet plans for heart disease, diabetes, kidney disease, weight management and recovery after surgery.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Heart disease or high cholesterol",
+        "Diabetes and blood sugar control",
+        "Kidney disease and dialysis",
+        "Weight loss or recovery after surgery"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Review of medical history and reports",
+        "Discussion of eating habits and lifestyle",
+        "Personalised diet plan",
+        "Follow-up to adjust the plan"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I get a diet plan for my heart condition?",
+          "a": "Yes, plans are made according to your condition and medicines."
+        },
+        {
+          "q": "Do I need to be admitted to see the dietitian?",
+          "a": "No, OPD consultation is available."
+        }
+      ],
+      "doctors": [
+        "Dr. Rashmi Vaswani"
+      ],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "Dietitian in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "Dietitian at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Personalised diet plans for heart, diabetes, kidney and weight management. Enquire on WhatsApp."
+    },
+    {
+      "slug": "psychology",
+      "name": "Psychology",
+      "category": "Support",
+      "short_desc": "Professional counselling and psychological assessment.",
+      "icon": "/assets/images/icons/autism.png",
+      "image": null,
+      "header_image": "/assets/images/patient-care.jpg",
+      "about_title": "About Psychology",
+      "about": "Our psychologist and psychiatrist offer counselling and treatment for stress, anxiety, depression and other emotional difficulties, in a private and supportive setting.",
+      "indications_title": "When is it recommended?",
+      "indications": [
+        "Persistent stress, anxiety or low mood",
+        "Sleep problems",
+        "Difficulty coping after illness or loss",
+        "Behavioural concerns in children or adults"
+      ],
+      "steps_title": "What to expect",
+      "steps": [
+        "Initial consultation and assessment",
+        "Personalised counselling or treatment plan",
+        "Regular follow-up sessions",
+        "Medication if advised by the psychiatrist"
+      ],
+      "why": [
+        {
+          "icon": "bi-person-badge",
+          "title": "Experienced specialists",
+          "text": "Senior consultants with years of experience."
+        },
+        {
+          "icon": "bi-clock-history",
+          "title": "Available 24x7",
+          "text": "Emergency, ICU, lab and pharmacy round the clock."
+        },
+        {
+          "icon": "bi-hospital",
+          "title": "All under one roof",
+          "text": "Tests, treatment and recovery in one hospital."
+        },
+        {
+          "icon": "bi-shield-check",
+          "title": "Ayushman & cashless",
+          "text": "Ayushman Card and TPA cashless claims accepted."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is my consultation confidential?",
+          "a": "Yes, all consultations are private and confidential."
+        },
+        {
+          "q": "Do I need a referral?",
+          "a": "No, you can book an appointment directly."
+        }
+      ],
+      "doctors": [
+        "Dr. Ajit Gaurav",
+        "Dr. Aanchal Aggarwal"
+      ],
+      "is_featured": false,
+      "show_on_home": false,
+      "meta_title": "Psychology in Jhansi | Lifeline Superspeciality Hospital",
+      "meta_description": "Psychology at Lifeline Superspeciality Hospital & Heart Centre, Jhansi. Professional counselling and psychological assessment. Enquire on WhatsApp."
+    }
+  ],
+  "doctors": [
+    {
+      "name": "Dr. Praveen Jain",
+      "specialization": "Chief Cardiologist",
+      "qualification": "MD, DM, FRCP (Edin), FACC (USA). Commonwealth Fellowship in Cardiology (UK). Formerly Emeritus Professor of Cardiology, MLB Medical College, Jhansi. Executive Director.",
+      "photo": "/assets/images/doctors/praveen-jain.jpg",
+      "is_featured": true
+    },
+    {
+      "name": "Dr. Shailesh Yadav",
+      "specialization": "Cardiothoracic & Vascular Surgery",
+      "qualification": "MBBS (Gold Medalist), DrNB, MCh (CTVS). Head, Cardiothoracic & Vascular Surgery. Ex-Consultant Fortis Escorts, New Delhi & Apollo, Gwalior.",
+      "photo": "/assets/images/doctors/shailesh-yadav.jpg",
+      "is_featured": true
+    },
+    {
+      "name": "Dr. Yogesh Dwivedi",
+      "specialization": "Interventional Cardiology",
+      "qualification": "MD, DM (Interventional Cardiology)",
+      "photo": "/assets/images/doctors/yogesh-dwivedi.jpg",
+      "is_featured": true
+    },
+    {
+      "name": "Dr. Sanjay Choubey",
+      "specialization": "General & Laparoscopic Surgery",
+      "qualification": "MBBS, MS (Surgery), YIA (Gastroenterology, Japan). Fellow Therapeutic Endoscopy, Showa University, Japan. Dip. Advanced Laparoscopic Surgery.",
+      "photo": "/assets/images/doctors/sanjay-choubey.jpg",
+      "is_featured": true
+    },
+    {
+      "name": "Dr. Akash Tamrakar",
+      "specialization": "General Medicine",
+      "qualification": "MBBS, MD",
+      "photo": "/assets/images/doctors/akash-tamrakar.jpg",
+      "is_featured": false
+    },
+    {
+      "name": "Dr. R.B. Singh",
+      "specialization": "Cardiology",
+      "qualification": "MD",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Neeraj Kheda",
+      "specialization": "Neurosurgery",
+      "qualification": "MS, MCh (Neuro Surgery). Former Neurosurgeon, G.R. Medical College, Gwalior. Brain & Spine Specialist, Endoscopic Spine Surgeon.",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Atul Kumar",
+      "specialization": "Neurology",
+      "qualification": "MD, DM",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Saurabh Srivastava",
+      "specialization": "Gastroenterology",
+      "qualification": "MD, DM",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Rakesh Sahay",
+      "specialization": "General Surgery",
+      "qualification": "MS",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. A.K. Sanwal",
+      "specialization": "Urology",
+      "qualification": "M.H.M.C.H",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Niket Jain",
+      "specialization": "Urology",
+      "qualification": "MS, DNB",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Akansh Jain",
+      "specialization": "Plastic Surgery",
+      "qualification": "MS, MCh",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. R.S. Sethi",
+      "specialization": "Paediatrics",
+      "qualification": "MD, DCH, FIAP",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Anil Kaushik",
+      "specialization": "Paediatrics",
+      "qualification": "MD",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Tara Nigam",
+      "specialization": "Paediatrics",
+      "qualification": "MBBS, DCH",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Mrigendra Rajput",
+      "specialization": "Gynaecology & Obstetrics",
+      "qualification": "DNB",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Savita Mishra",
+      "specialization": "Gynaecology & Obstetrics",
+      "qualification": "DNB",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Chandni Sethi",
+      "specialization": "E.N.T.",
+      "qualification": "MS",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Anchal Jain",
+      "specialization": "E.N.T.",
+      "qualification": "MS",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Anil Kumar Gupta",
+      "specialization": "Orthopaedics",
+      "qualification": "MS",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Mahipat Singh",
+      "specialization": "Orthopaedics",
+      "qualification": "MS",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Mahesh Navadaya",
+      "specialization": "Orthopaedics",
+      "qualification": "MS",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. B.K. Dixit",
+      "specialization": "Anaesthesia & Critical Care",
+      "qualification": "MD",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Amit Niranjan",
+      "specialization": "Anaesthesia & Critical Care",
+      "qualification": "MD",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Ravneet Bhusari",
+      "specialization": "Anaesthesia & Critical Care",
+      "qualification": "MD",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Jitendra Pal",
+      "specialization": "Anaesthesia & Critical Care",
+      "qualification": "DA",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Ashish Uxa",
+      "specialization": "Radiology",
+      "qualification": "D.M.R.I",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Gyanendra Neekhra",
+      "specialization": "Radiology",
+      "qualification": "D.M.R.I",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. A.K. Vyas",
+      "specialization": "Pathology",
+      "qualification": "DCP",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Ajit Gaurav",
+      "specialization": "Psychiatry",
+      "qualification": "DPM",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Aanchal Aggarwal",
+      "specialization": "Psychology",
+      "qualification": "Psychologist",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Suvash Sahu",
+      "specialization": "Dermatology",
+      "qualification": "MD",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Shubharat Missouri",
+      "specialization": "Ophthalmology",
+      "qualification": "DOMS",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Satendra Singh",
+      "specialization": "Physiotherapy",
+      "qualification": "Physiotherapist",
+      "photo": null,
+      "is_featured": false
+    },
+    {
+      "name": "Dr. Rashmi Vaswani",
+      "specialization": "Dietetics",
+      "qualification": "Diet Counselling",
+      "photo": null,
+      "is_featured": false
+    }
+  ],
+  "posts": [
+    {
+      "slug": "poor-sleep-heart-brain-immune-system",
+      "title": "How Poor Sleep Affects Your Heart, Brain, and Immune System",
+      "category": "Heart Health",
+      "excerpt": "How Poor Sleep Affects Your Heart, Brain, and Immune System Sleep is not a luxury—it is a biological necessity. In today’s fast-paced lifestyle, poor sleep has become extremely common due to stress, long working hours, excessive screen time, and irregular routines. Chronic sleep deprivation silently",
+      "cover_image": "/assets/images/blog/poor-sleep-heart-brain-immune-system.jpg",
+      "cover_alt": "How Poor Sleep Affects Your Heart, Brain, and Immune System",
+      "published": "2 Feb 2026",
+      "published_at": "2026-02-02 07:42:47",
+      "updated_at": "2026-02-02 07:48:43",
+      "read_time": 4,
+      "language": "English",
+      "content": "<div class=\"intro-box\">\nSleep is not a luxury—it is a biological necessity. In today’s fast-paced lifestyle,\npoor sleep has become extremely common due to stress, long working hours,\nexcessive screen time, and irregular routines. Chronic sleep deprivation silently\ndamages vital organs, especially the heart, brain, and immune system.\n</div>\n<h2>Understanding Sleep and Its Role in the Body</h2>\n<p>\nSleep is an active and complex biological process during which the body repairs tissues,\nbalances hormones, strengthens immunity, and consolidates memory.\nAdults generally require 7–9 hours of quality sleep every night for optimal health.\n</p>\n<p>\nSleep occurs in cycles consisting of non-REM sleep and REM sleep.\nEach stage has a critical role in physical restoration, emotional balance,\nlearning, and overall well-being.\n</p>\n<h2>How Poor Sleep Affects Heart Health</h2>\n<h3>1. Increased Risk of Heart Disease</h3>\n<p>\nDuring healthy sleep, heart rate and blood pressure naturally fall,\ngiving the cardiovascular system time to recover.\nPoor sleep prevents this recovery, keeping the heart under constant strain.\nStudies show that people sleeping less than six hours per night\nhave a significantly higher risk of heart attack and heart failure.\n</p>\n<h3>2. High Blood Pressure</h3>\n<p>\nSleep plays a vital role in regulating blood pressure.\nChronic sleep deprivation disrupts this balance,\nleading to persistent hypertension, which damages blood vessels\nand increases the risk of stroke and heart disease.\n</p>\n<h3>3. Increased Inflammation and Artery Damage</h3>\n<p>\nPoor sleep increases inflammatory markers in the body.\nChronic inflammation damages artery walls and accelerates plaque buildup,\na condition known as atherosclerosis, which can lead to heart attack.\n</p>\n<h3>4. Irregular Heart Rhythm</h3>\n<p>\nSleep deprivation is linked to abnormal heart rhythms such as atrial fibrillation.\nThese irregular rhythms increase the risk of blood clots, stroke,\nand sudden cardiac events.\n</p>\n<h2>How Poor Sleep Affects Brain Health</h2>\n<h3>1. Impaired Memory and Learning</h3>\n<p>\nDuring sleep, especially REM sleep, the brain processes and stores information.\nPoor sleep interferes with memory consolidation,\nresulting in forgetfulness and difficulty learning new things.\n</p>\n<h3>2. Reduced Cognitive Performance</h3>\n<p>\nLack of sleep affects attention, decision-making, reaction time,\nand problem-solving abilities.\nDriving or working while sleep-deprived significantly increases accident risk.\n</p>\n<h3>3. Increased Risk of Stroke</h3>\n<p>\nPoor sleep contributes to high blood pressure, inflammation,\nand irregular heart rhythms—all major risk factors for stroke.\nLong-term sleep deprivation increases both ischemic and hemorrhagic stroke risk.\n</p>\n<h3>4. Mental Health Disorders</h3>\n<p>\nSleep and mental health are deeply interconnected.\nChronic sleep problems increase the risk of depression,\nanxiety disorders, mood swings, and emotional instability.\n</p>\n<h3>5. Long-Term Brain Degeneration</h3>\n<p>\nDeep sleep helps the brain clear toxic waste proteins.\nPoor sleep allows these toxins to accumulate,\nwhich may increase the risk of neurodegenerative diseases\nsuch as Alzheimer’s disease.\n</p>\n<h2>How Poor Sleep Weakens the Immune System</h2>\n<h3>1. Reduced Immune Defense</h3>\n<p>\nSleep strengthens immune memory and enhances infection-fighting cells.\nPoor sleep weakens this defense, making the body more vulnerable to infections.\n</p>\n<h3>2. Slower Recovery from Illness</h3>\n<p>\nSleep deprivation reduces cytokine production,\nslowing healing and prolonging recovery from illness or injury.\n</p>\n<h3>3. Increased Risk of Chronic Diseases</h3>\n<p>\nChronic inflammation caused by poor sleep contributes to diabetes,\nobesity, autoimmune diseases, and certain cancers.\n</p>\n<h3>4. Reduced Vaccine Effectiveness</h3>\n<p>\nResearch shows that poor sleep around vaccination time\ncan reduce antibody production,\nmaking vaccines less effective.\n</p>\n<div class=\"warning\">\n<strong>Important:</strong>\nChronic poor sleep creates a dangerous cycle—\nit worsens existing diseases and increases the risk of new ones.\n</div>\n<h2>Common Causes of Poor Sleep</h2>\n<ul>\n<li>Excessive screen time before bed</li>\n<li>Stress, anxiety, and depression</li>\n<li>Irregular sleep schedules</li>\n<li>Caffeine and alcohol consumption</li>\n<li>Sleep apnea and breathing disorders</li>\n</ul>\n<h2>Signs You Are Not Getting Quality Sleep</h2>\n<ul>\n<li>Daytime fatigue and sleepiness</li>\n<li>Difficulty concentrating</li>\n<li>Mood changes and irritability</li>\n<li>Frequent infections</li>\n<li>Dependence on caffeine</li>\n</ul>\n<h2>How to Improve Sleep Quality</h2>\n<ul>\n<li>Maintain a regular sleep schedule</li>\n<li>Create a dark, quiet, and cool sleeping environment</li>\n<li>Avoid screens at least one hour before bedtime</li>\n<li>Practice relaxation techniques</li>\n<li>Engage in regular physical activity</li>\n</ul>\n<div class=\"highlight\">\n<strong>Healthy sleep is one of the most powerful natural tools\nfor protecting your heart, brain, and immune system.</strong>\n</div>\n<h2>When to See a Doctor</h2>\n<p>\nConsult a healthcare professional if sleep problems persist for more than\ntwo to three weeks, if loud snoring or breathing pauses occur during sleep,\nor if daytime sleepiness interferes with daily activities.\n</p>\n<h2>Conclusion</h2>\n<p>\nPoor sleep is far more than just feeling tired.\nIt is a serious health risk that affects nearly every system in the body.\nBy prioritizing quality sleep, managing stress,\nand seeking medical help when needed,\nyou can protect your heart, sharpen your mind,\nand strengthen your immune system for the long term.\n</p>\n<div class=\"faq\">\n<h2>Frequently Asked Questions (FAQs)</h2>\n<h3>Q1. How many hours of sleep are necessary for good health?</h3>\n<p>Most adults need 7–9 hours of quality sleep every night.</p>\n<h3>Q2. Can poor sleep really cause heart disease?</h3>\n<p>Yes. Chronic sleep deprivation increases blood pressure,\ninflammation, and heart disease risk.</p>\n<h3>Q3. Does poor sleep affect mental health?</h3>\n<p>Yes. Poor sleep increases the risk of depression,\nanxiety, and emotional instability.</p>\n<h3>Q4. Can improving sleep reverse health risks?</h3>\n<p>Improving sleep significantly lowers the risk of heart disease,\nstroke, and weakened immunity.</p>\n<h3>Q5. When should I seek medical help for sleep problems?</h3>\n<p>If sleep issues persist for weeks or affect daily life,\nmedical evaluation is recommended.</p>\n</div>\n<div class=\"cta\">\n<strong>Hospital Message:</strong><br>\nDo not ignore sleep problems.\nEarly diagnosis and treatment can prevent serious\nheart, brain, and immune-related diseases.\n</div>",
+      "tags": [
+        "Heart Health",
+        "Health Tips",
+        "Lifeline Hospital Jhansi"
+      ],
+      "meta_title": "How Poor Sleep Affects Your Heart, Brain, and Immune System",
+      "meta_description": "Poor sleep can damage your heart, brain, and immune system. Learn causes, health risks, symptoms, and expert tips to improve sleep quality.",
+      "wp_url": "https://lifelinesuperspecialityhospital.com/how-poor-sleep-affects-your-heart-brain-and-immune-system/"
+    },
+    {
+      "slug": "mental-health-stress-management",
+      "title": "मानसिक स्वास्थ्य का महत्व और तनाव से निपटने के उपाय",
+      "category": "Mental Health",
+      "excerpt": "मानसिक स्वास्थ्य का महत्व और तनाव से निपटने के उपाय आज की तेज़, प्रतिस्पर्धात्मक और डिजिटल दुनिया में मानसिक स्वास्थ्य एक गंभीर लेकिन अक्सर अनदेखा किया जाने वाला विषय बन गया है। तनाव, चिंता और डिप्रेशन धीरे-धीरे व्यक्ति के जीवन की गुणवत्ता, रिश्तों और शारीरिक स्वास्थ्य को प्रभावित करते हैं। मानसिक स",
+      "cover_image": "/assets/images/blog/mental-health-stress-management.jpg",
+      "cover_alt": "मानसिक स्वास्थ्य का महत्व और तनाव से निपटने के उपाय",
+      "published": "2 Feb 2026",
+      "published_at": "2026-02-02 07:31:46",
+      "updated_at": "2026-02-02 07:42:35",
+      "read_time": 3,
+      "language": "Hindi",
+      "content": "<div class=\"intro-box\">\nआज की तेज़, प्रतिस्पर्धात्मक और डिजिटल दुनिया में मानसिक स्वास्थ्य एक गंभीर लेकिन\nअक्सर अनदेखा किया जाने वाला विषय बन गया है। तनाव, चिंता और डिप्रेशन धीरे-धीरे\nव्यक्ति के जीवन की गुणवत्ता, रिश्तों और शारीरिक स्वास्थ्य को प्रभावित करते हैं।\n</div>\n<h2>मानसिक स्वास्थ्य क्या है?</h2>\n<p>\nमानसिक स्वास्थ्य का अर्थ केवल मानसिक बीमारी की अनुपस्थिति नहीं है, बल्कि यह वह स्थिति\nहै जिसमें व्यक्ति भावनात्मक, मानसिक और सामाजिक रूप से संतुलित महसूस करता है।\nस्वस्थ मानसिक स्वास्थ्य व्यक्ति को सोचने, निर्णय लेने, समस्याओं से निपटने और\nजीवन में सकारात्मक दृष्टिकोण बनाए रखने में मदद करता है।\n</p>\n<h2>भारत में मानसिक स्वास्थ्य की वर्तमान स्थिति</h2>\n<p>\nभारत में मानसिक स्वास्थ्य समस्याएं तेजी से बढ़ रही हैं। शहरीकरण, बेरोज़गारी,\nपढ़ाई का दबाव, आर्थिक असुरक्षा, सोशल मीडिया और पारिवारिक समस्याएं इसके प्रमुख कारण हैं।\nइसके बावजूद मानसिक बीमारी को आज भी कमजोरी या शर्म से जोड़ा जाता है, जिससे लोग\nइलाज लेने से बचते हैं।\n</p>\n<h2>तनाव (Stress): सबसे आम मानसिक समस्या</h2>\n<p>\nतनाव किसी भी दबावपूर्ण परिस्थिति के प्रति शरीर और मन की स्वाभाविक प्रतिक्रिया है।\nसीमित तनाव व्यक्ति को बेहतर प्रदर्शन के लिए प्रेरित कर सकता है, लेकिन जब तनाव\nलगातार बना रहता है तो यह गंभीर मानसिक और शारीरिक बीमारियों का कारण बन जाता है।\n</p>\n<h3>तनाव के मुख्य कारण</h3>\n<ul>\n<li>काम और करियर का दबाव</li>\n<li>आर्थिक समस्याएं</li>\n<li>पारिवारिक कलह</li>\n<li>बीमारी या स्वास्थ्य संबंधी चिंता</li>\n<li>समय प्रबंधन की कमी</li>\n</ul>\n<h3>तनाव के लक्षण</h3>\n<ul>\n<li>सिरदर्द और थकान</li>\n<li>नींद न आना</li>\n<li>चिड़चिड़ापन</li>\n<li>ध्यान केंद्रित करने में कठिनाई</li>\n</ul>\n<h2>चिंता (Anxiety): जब डर नियंत्रण से बाहर हो जाए</h2>\n<p>\nचिंता भविष्य को लेकर अत्यधिक डर, घबराहट और नकारात्मक सोच की स्थिति है।\nयह कई बार बिना किसी वास्तविक खतरे के भी बनी रहती है और व्यक्ति के दैनिक\nजीवन को प्रभावित करती है।\n</p>\n<h2>डिप्रेशन (Depression): एक गंभीर लेकिन इलाज योग्य बीमारी</h2>\n<p>\nडिप्रेशन केवल कुछ दिनों की उदासी नहीं है, बल्कि यह एक गंभीर मानसिक रोग है।\nइसमें व्यक्ति लंबे समय तक निराश, खाली और बेकार महसूस करता है।\nसमय पर इलाज न होने पर यह आत्महत्या जैसे जोखिम भी पैदा कर सकता है।\n</p>\n<h3>डिप्रेशन के लक्षण</h3>\n<ul>\n<li>लगातार उदासी और निराशा</li>\n<li>किसी भी काम में रुचि न रहना</li>\n<li>अत्यधिक थकान</li>\n<li>खुद को बेकार समझना</li>\n<li>आत्महत्या के विचार</li>\n</ul>\n<h2>मानसिक और शारीरिक स्वास्थ्य का संबंध</h2>\n<p>\nमानसिक स्वास्थ्य सीधे शारीरिक स्वास्थ्य को प्रभावित करता है।\nलंबे समय तक तनाव और चिंता हाई ब्लड प्रेशर, हृदय रोग, डायबिटीज और\nइम्यून सिस्टम की कमजोरी का कारण बन सकती है।\n</p>\n<h2>तनाव से निपटने के घरेलू उपाय</h2>\n<ul>\n<li>रोज़ाना योग और ध्यान</li>\n<li>30–45 मिनट वॉक या व्यायाम</li>\n<li>संतुलित और पौष्टिक आहार</li>\n<li>7–8 घंटे की नियमित नींद</li>\n<li>परिवार और दोस्तों से खुलकर बातचीत</li>\n</ul>\n<h2>जीवनशैली में बदलाव क्यों ज़रूरी है?</h2>\n<p>\nस्वस्थ जीवनशैली मानसिक स्वास्थ्य की नींव होती है।\nअनियमित दिनचर्या, जंक फूड और नींद की कमी मानसिक समस्याओं को बढ़ाती है।\nछोटे-छोटे बदलाव मानसिक संतुलन बनाए रखने में बड़ी भूमिका निभाते हैं।\n</p>\n<div class=\"highlight\">\n<strong>महत्वपूर्ण:</strong> मानसिक बीमारी कमजोरी नहीं है।\nसमय पर इलाज और सहयोग से पूर्ण स्वस्थ जीवन संभव है।\n</div>\n<h2>कब पेशेवर मदद लेना ज़रूरी है?</h2>\n<ul>\n<li>यदि लक्षण 2–3 सप्ताह से अधिक रहें</li>\n<li>नींद, भूख और कामकाज प्रभावित होने लगे</li>\n<li>आत्महत्या या खुद को नुकसान पहुंचाने के विचार आएं</li>\n<li>नशे या दवाओं पर निर्भरता बढ़ने लगे</li>\n</ul>\n<h2>इलाज के विकल्प</h2>\n<p>\nमानसिक स्वास्थ्य समस्याओं का इलाज संभव है। इसमें काउंसलिंग,\nथेरेपी, दवाइयाँ (डॉक्टर की सलाह से) और परिवार का सहयोग शामिल होता है।\n</p>\n<div class=\"faq\">\n<h2>अक्सर पूछे जाने वाले सवाल (FAQs)</h2>\n<h3>Q1. क्या तनाव सामान्य है?</h3>\n<p>हाँ, सीमित तनाव सामान्य है लेकिन लंबे समय तक बना रहना हानिकारक होता है।</p>\n<h3>Q2. क्या डिप्रेशन पूरी तरह ठीक हो सकता है?</h3>\n<p>हाँ, सही इलाज और समय पर मदद से डिप्रेशन पूरी तरह नियंत्रित किया जा सकता है।</p>\n<h3>Q3. क्या मानसिक दवाइयों की लत लग जाती है?</h3>\n<p>नहीं, डॉक्टर की सलाह से ली गई दवाइयाँ सुरक्षित होती हैं।</p>\n<h3>Q4. क्या योग से मानसिक स्वास्थ्य बेहतर होता है?</h3>\n<p>हाँ, योग और ध्यान तनाव हार्मोन को कम करने में मदद करते हैं।</p>\n</div>\n<div class=\"cta\">\n<strong>संदेश:</strong> मानसिक स्वास्थ्य को नज़रअंदाज़ न करें।\nसमय पर पहचान और सही इलाज से बेहतर और संतुलित जीवन संभव है।\n</div>",
+      "tags": [
+        "Mental Health",
+        "Health Tips",
+        "Lifeline Hospital Jhansi"
+      ],
+      "meta_title": "मानसिक स्वास्थ्य का महत्व और तनाव से निपटने के उपाय",
+      "meta_description": "मानसिक स्वास्थ्य क्या है? जानिए तनाव, चिंता और डिप्रेशन के कारण, लक्षण, घरेलू उपाय और कब डॉक्टर से मिलना ज़रूरी है – पूरी जानकारी हिंदी में।",
+      "wp_url": "https://lifelinesuperspecialityhospital.com/मानसिक-स्वास्थ्य-का-महत्/"
+    },
+    {
+      "slug": "fatty-liver-diabetes-heart-disease",
+      "title": "How Does Fatty Liver Lead to Diabetes and Heart Disease?",
+      "category": "Liver Health",
+      "excerpt": "फैटी लिवर कैसे डायबिटीज और हृदय रोग का कारण बनता है? आज की बदलती जीवनशैली, गलत खान-पान, शारीरिक निष्क्रियता और बढ़ता तनाव कई गंभीर बीमारियों की जड़ बन चुके हैं। इन्हीं में से एक है फैटी लिवर। पहले इसे हल्की समस्या माना जाता था, लेकिन आधुनिक चिकित्सा शोधों ने साबित किया है कि फैटी लिवर केवल लिवर तक स",
+      "cover_image": "/assets/images/blog/fatty-liver-diabetes-heart-disease.jpg",
+      "cover_alt": "How Does Fatty Liver Lead to Diabetes and Heart Disease?",
+      "published": "2 Feb 2026",
+      "published_at": "2026-02-02 07:27:25",
+      "updated_at": "2026-02-02 07:37:19",
+      "read_time": 4,
+      "language": "Hindi",
+      "content": "<h2>फैटी लिवर कैसे डायबिटीज और हृदय रोग का कारण बनता है?</h2>\n<div class=\"intro-box\">\nआज की बदलती जीवनशैली, गलत खान-पान, शारीरिक निष्क्रियता और बढ़ता तनाव कई गंभीर\nबीमारियों की जड़ बन चुके हैं। इन्हीं में से एक है फैटी लिवर।\nपहले इसे हल्की समस्या माना जाता था, लेकिन आधुनिक चिकित्सा शोधों ने साबित किया है\nकि फैटी लिवर केवल लिवर तक सीमित नहीं रहता, बल्कि यह डायबिटीज और हृदय रोग\nजैसी जानलेवा बीमारियों का बड़ा कारण बन सकता है।\n</div>\n<h2>फैटी लिवर क्या है?</h2>\n<p>\nजब लिवर की कोशिकाओं में सामान्य से अधिक वसा (चर्बी) जमा हो जाती है,\nतो इस स्थिति को फैटी लिवर कहा जाता है।\nसामान्यतः लिवर में थोड़ी मात्रा में वसा होती है,\nलेकिन जब यह 5–10% से अधिक हो जाती है, तब समस्या शुरू होती है।\n</p>\n<h2>फैटी लिवर के प्रकार</h2>\n<ul>\n<li><strong>नॉन-एल्कोहॉलिक फैटी लिवर (NAFLD):</strong> शराब न पीने वालों में</li>\n<li><strong>एल्कोहॉलिक फैटी लिवर:</strong> अधिक शराब सेवन से</li>\n</ul>\n<p>\nयह ब्लॉग मुख्य रूप से नॉन-एल्कोहॉलिक फैटी लिवर पर केंद्रित है,\nक्योंकि यही डायबिटीज और हृदय रोग से सबसे अधिक जुड़ा पाया गया है।\n</p>\n<h2>फैटी लिवर होने के मुख्य कारण</h2>\n<ul>\n<li>मोटापा और पेट की चर्बी</li>\n<li>ज्यादा मीठा, तला-भुना और प्रोसेस्ड फूड</li>\n<li>शारीरिक गतिविधि की कमी</li>\n<li>हाई ट्राइग्लिसराइड और कोलेस्ट्रॉल</li>\n<li>इंसुलिन रेजिस्टेंस</li>\n<li>तनाव और नींद की कमी</li>\n</ul>\n<h2>फैटी लिवर और इंसुलिन रेजिस्टेंस का संबंध</h2>\n<p>\nफैटी लिवर की असली जड़ इंसुलिन रेजिस्टेंस है।\nइंसुलिन एक हार्मोन है जो रक्त में मौजूद शुगर को\nकोशिकाओं तक पहुंचाकर ऊर्जा में बदलता है।\nजब शरीर की कोशिकाएं इंसुलिन की बात मानना बंद कर देती हैं,\nतो इस स्थिति को इंसुलिन रेजिस्टेंस कहा जाता है।\n</p>\n<h3>फैटी लिवर इसमें कैसे भूमिका निभाता है?</h3>\n<ul>\n<li>लिवर में जमा वसा सूजन पैदा करती है</li>\n<li>सूजन के कारण लिवर इंसुलिन का सही जवाब नहीं देता</li>\n<li>लिवर जरूरत से ज्यादा ग्लूकोज बनाकर खून में छोड़ देता है</li>\n<li>रक्त में शुगर लगातार बढ़ती जाती है</li>\n</ul>\n<h2>फैटी लिवर कैसे डायबिटीज की ओर ले जाता है?</h2>\n<h3>1. लिवर का ग्लूकोज कंट्रोल बिगड़ना</h3>\n<p>\nसामान्य स्थिति में लिवर जरूरत के अनुसार ही शुगर बनाता है,\nलेकिन फैटी लिवर में लिवर बिना जरूरत ज्यादा शुगर बनाने लगता है,\nजिससे फास्टिंग ब्लड शुगर बढ़ जाती है।\n</p>\n<h3>2. पैंक्रियास पर अतिरिक्त दबाव</h3>\n<p>\nजब रक्त में शुगर बढ़ती है, तो पैंक्रियास ज्यादा इंसुलिन बनाने लगता है।\nसमय के साथ पैंक्रियास थक जाता है, इंसुलिन उत्पादन घटता है\nऔर डायबिटीज स्थायी हो जाती है।\n</p>\n<h3>3. हार्मोनल असंतुलन</h3>\n<p>\nफैटी लिवर कई ऐसे हार्मोन और केमिकल छोड़ता है\nजो इंसुलिन की क्रिया को और कमजोर कर देते हैं।\n</p>\n<h2>फैटी लिवर और हृदय रोग का गहरा संबंध</h2>\n<h3>1. खराब कोलेस्ट्रॉल प्रोफाइल</h3>\n<ul>\n<li>LDL (खराब कोलेस्ट्रॉल) बढ़ता है</li>\n<li>ट्राइग्लिसराइड बढ़ते हैं</li>\n<li>HDL (अच्छा कोलेस्ट्रॉल) घटता है</li>\n</ul>\n<p>\nयह स्थिति सीधे धमनियों में ब्लॉकेज का कारण बनती है।\n</p>\n<h3>2. धमनियों में सूजन (Atherosclerosis)</h3>\n<ul>\n<li>रक्त वाहिकाओं को नुकसान</li>\n<li>धमनियों का सख्त और संकरा होना</li>\n<li>हार्ट अटैक और स्ट्रोक का बढ़ता खतरा</li>\n</ul>\n<h3>3. हाई ब्लड प्रेशर</h3>\n<p>\nफैटी लिवर शरीर के नमक और पानी के संतुलन को बिगाड़ देता है,\nजिससे ब्लड प्रेशर बढ़ता है और हृदय पर अतिरिक्त दबाव पड़ता है।\n</p>\n<div class=\"warning\">\n<strong>फैटी लिवर → डायबिटीज → हृदय रोग</strong><br>\nयह एक खतरनाक चक्र है, जो बिना इलाज के लगातार बिगड़ता जाता है।\n</div>\n<h2>लक्षण जो खतरे की घंटी हैं</h2>\n<ul>\n<li>पेट के दाहिने ऊपरी हिस्से में भारीपन</li>\n<li>थकान और सुस्ती</li>\n<li>वजन बढ़ना</li>\n<li>ब्लड शुगर का बढ़ना</li>\n<li>सांस फूलना</li>\n<li>सीने में दर्द (अंतिम चरणों में)</li>\n</ul>\n<h2>जांच और डायग्नोसिस</h2>\n<ul>\n<li>लिवर फंक्शन टेस्ट (LFT)</li>\n<li>अल्ट्रासाउंड एब्डॉमेन</li>\n<li>फाइब्रोस्कैन</li>\n<li>ब्लड शुगर और HbA1c</li>\n<li>लिपिड प्रोफाइल</li>\n</ul>\n<h2>फैटी लिवर से बचाव और इलाज</h2>\n<h3>1. वजन कम करना</h3>\n<p>7–10% वजन घटाने से फैटी लिवर काफी हद तक रिवर्स हो सकता है।</p>\n<h3>2. संतुलित आहार</h3>\n<ul>\n<li>हरी सब्जियां</li>\n<li>फल (सीमित मात्रा में)</li>\n<li>साबुत अनाज</li>\n<li>ओमेगा-3 फैटी एसिड</li>\n<li>मीठा और जंक फूड कम करें</li>\n</ul>\n<h3>3. नियमित व्यायाम</h3>\n<ul>\n<li>रोज 30–45 मिनट वॉक</li>\n<li>योग और प्राणायाम</li>\n<li>स्ट्रेंथ ट्रेनिंग</li>\n</ul>\n<h3>4. शराब से दूरी</h3>\n<p>शराब फैटी लिवर को तेजी से बिगाड़ती है।</p>\n<h3>5. नियमित मेडिकल फॉलो-अप</h3>\n<ul>\n<li>ब्लड शुगर</li>\n<li>कोलेस्ट्रॉल</li>\n<li>लिवर जांच</li>\n</ul>\n<h2>निष्कर्ष</h2>\n<p>\nफैटी लिवर कोई मामूली बीमारी नहीं है।\nयह एक साइलेंट खतरा है, जो धीरे-धीरे डायबिटीज और\nहृदय रोग की नींव रख देता है।\nसमय रहते सही जीवनशैली, नियमित जांच और डॉक्टर की सलाह\nसे फैटी लिवर को नियंत्रित और कई मामलों में पूरी तरह रिवर्स किया जा सकता है।\n</p>\n<div class=\"faq\">\n<h2>अक्सर पूछे जाने वाले सवाल (FAQs)</h2>\n<h3>Q1. क्या फैटी लिवर से डायबिटीज हो सकती है?</h3>\n<p>हाँ। फैटी लिवर इंसुलिन रेजिस्टेंस बढ़ाता है, जिससे टाइप-2 डायबिटीज का खतरा बढ़ता है।</p>\n<h3>Q2. क्या फैटी लिवर हार्ट अटैक का कारण बन सकता है?</h3>\n<p>हाँ। फैटी लिवर से कोलेस्ट्रॉल, सूजन और ब्लड प्रेशर बढ़ता है।</p>\n<h3>Q3. फैटी लिवर के शुरुआती लक्षण क्या हैं?</h3>\n<p>अधिकतर मामलों में लक्षण नहीं होते। थकान और पेट में भारीपन संकेत हो सकते हैं।</p>\n<h3>Q4. क्या फैटी लिवर पूरी तरह ठीक हो सकता है?</h3>\n<p>हाँ। सही डाइट, व्यायाम और वजन कम करने से फैटी लिवर रिवर्स हो सकता है।</p>\n<h3>Q5. फैटी लिवर की सबसे सही जांच कौन-सी है?</h3>\n<p>अल्ट्रासाउंड, फाइब्रोस्कैन, LFT, HbA1c और लिपिड प्रोफाइल।</p>\n</div>\n<div class=\"cta\">\n<strong>महत्वपूर्ण संदेश:</strong>  \nफैटी लिवर को नजरअंदाज़ न करें।  \nसमय पर जांच और इलाज से डायबिटीज और हृदय रोग से बचाव संभव है।\n</div>",
+      "tags": [
+        "Liver Health",
+        "Health Tips",
+        "Lifeline Hospital Jhansi"
+      ],
+      "meta_title": "How Does Fatty Liver Lead to Diabetes and Heart Disease?",
+      "meta_description": "जानिए फैटी लिवर क्या है, यह डायबिटीज और हार्ट डिजीज कैसे बढ़ाता है, लक्षण, जांच, इलाज और बचाव के वैज्ञानिक तरीके हिंदी में।",
+      "wp_url": "https://lifelinesuperspecialityhospital.com/fatty-liver-diabetes-heart-disease-hindi/"
+    },
+    {
+      "slug": "healthy-liver-tips",
+      "title": "लिवर को स्वस्थ कैसे रखें: मजबूत लिवर के लिए सरल उपाय : Lifeline Super-speciality Hospita Jhansi",
+      "category": "Liver Health",
+      "excerpt": "Liver ko healthy kaise rakhe, fatty liver ka ilaj, liver strong kaise kare, liver detox, liver health tips in Hindi, hepatitis prevention, liver diet, Dr. Lovkesh Anand, liver function test, liver ki bimari ke lakshan.",
+      "cover_image": "/assets/images/blog/healthy-liver-tips.jpg",
+      "cover_alt": "लिवर को स्वस्थ कैसे रखें: मजबूत लिवर के लिए सरल उपाय : Lifeline Super-speciality Hospita Jhansi",
+      "published": "27 Sept 2025",
+      "published_at": "2025-09-27 18:13:59",
+      "updated_at": "2025-09-27 18:24:09",
+      "read_time": 4,
+      "language": "Hindi",
+      "content": "<h2>लिवर को स्वस्थ कैसे रखें: मजबूत लिवर के लिए सरल उपाय</h2>\n<p>आपका लिवर (Liver) आपके body का एक silent hero है। ये बिना रुके काम करता रहता है – खाना पचाने, energy बनाने, और खून से toxins निकालने में। इसकी सेहत का सीधा असर आपके पूरे स्वास्थ्य पर पड़ता है। अच्छी बात यह है कि अपने लिवर को healthy रखना कोई rocket science नहीं है। कुछ आसान daily habits अपनाकर आप Fatty Liver, Hepatitis जैसी बीमारियों से बच सकते हैं।</p>\n<p>चलिए, जानते हैं लिवर को मजबूत बनाने के 10 आसान तरीके।</p>\n<h2>1. Diet पर दें ध्यान (Healthy Diet for Liver)\n</h2>\n<p>लिवर की सेहत का सबसे बड़ा राज है आपका खान-पान।</p>\n<ul>\n<li>\n<p><strong>हरी सब्जियां और फल खाएं:</strong>&nbsp;पालक, ब्रोकली, फूलगोभी और berries जैसे antioxidant-rich foods लिवर को damage से बचाते हैं।</p>\n</li>\n<li>\n<p><strong>Whole Grains को दोस्त बनाएं:</strong>&nbsp;Brown rice, oats, quinoa जैसे साबुत अनाज में fiber होता है जो लिवर के लिए अच्छा रहता है।</p>\n</li>\n<li>\n<p><strong>Healthy Fats लें:</strong>&nbsp;मछली (जैसे salmon), nuts और olive oil में पाए जाने वाले ओमेगा-3 फैटी एसिड सूजन कम करते हैं।</p>\n</li>\n<li>\n<p><strong>Junk Food और मीठे से तौबा करें:</strong>&nbsp;Packaged snacks, cold drinks, और ज्यादा मीठा लिवर में fat जमा कर देते हैं। इनसे दूरी बनाएं।</p>\n</li>\n<li>\n<p><strong>खूब पानी पिएं:</strong>&nbsp;दिनभर में 8-10 गिलास पानी पीने से लिवर toxins को आसानी से बाहर निकाल पाता है।</p>\n</li>\n</ul>\n<h2>2. वजन को कंट्रोल में रखें (Maintain a Healthy Weight)\n</h2>\n<p>ज्यादा weight, खासकर पेट की चर्बी, Fatty Liver disease का एक बड़ा कारण है।</p>\n<ul>\n<li>\n<p><strong>रोजाना Exercise करें:</strong>&nbsp;रोज सिर्फ 30 मिनट की walking, cycling, या swimming भी बहुत फायदेमंद है।</p>\n</li>\n<li>\n<p><strong>धीरे-धीरे वजन घटाएं:</strong>&nbsp;एकदम से crash dieting करके तेजी से वजन घटाना लिवर पर बुरा असर डाल सकता है।</p>\n</li>\n</ul>\n<h2>3. Alcohol का सेवन सीमित करें (Limit Alcohol Intake)\n</h2>\n<p>ज्यादा शराब पीना लिवर को नुकसान पहुंचाने का सबसे आसान तरीका है। ये Liver Cirrhosis जैसी गंभीर बीमारी का कारण बन सकती है।</p>\n<ul>\n<li>\n<p><strong>Moderation है key:</strong>&nbsp;अगर पीना ही है, तो कम मात्रा में पिएं। मेन्स के लिए दिन में 2 drinks और महिलाओं के लिए 1 drink से ज्यादा नहीं।</p>\n</li>\n<li>\n<p><strong>Alcohol-free days रखें:</strong>&nbsp;हफ्ते में कुछ दिन बिल्कुल न पीने से लिवर को आराम मिलता है।</p>\n</li>\n</ul>\n<h2>4. Hepatitis से बचाव करें (Get Vaccinated)\n</h2>\n<p>Hepatitis B और C वायरस लिवर के लिए बहुत खतरनाक हैं।</p>\n<ul>\n<li>\n<p><strong>Vaccination है जरूरी:</strong>&nbsp;Hepatitis B का टीका लगवाना इससे बचाव का सबसे अच्छा तरीका है।</p>\n</li>\n<li>\n<p><strong>Safe Habits अपनाएं:</strong>&nbsp;किसी और की रेजर, toothbrush, या injection शेयर न करें। Safe sex का अभ्यास करें।</p>\n</li>\n</ul>\n<h2>5. Medicines को लेकर सतर्क रहें (Be Careful with Medicines)\n</h2>\n<p>कुछ दवाएं, जैसे Paracetamol (Acetaminophen), अगर जरूरत से ज्यादा ली जाएं, तो लिवर को नुकसान पहुंचा सकती हैं।</p>\n<ul>\n<li>\n<p><strong>Doctor की सलाह लें:</strong>&nbsp;बिना डॉक्टर की सलाह के कोई भी दवा न लें।</p>\n</li>\n<li>\n<p><strong>Natural Alternatives के बारे में पूछें:</strong>&nbsp;अगर आपको लगता है कि कोई दवा लिवर पर भारी पड़ रही है, तो डॉक्टर से सुरक्षित विकल्पों के बारे में बात करें।</p>\n</li>\n</ul>\n<h2>6. तनाव से दूर रहें (Manage Your Stress)\n</h2>\n<p>लंबे समय तक तनाव में रहना भी लिवर की सेहत पर बुरा असर डालता है।</p>\n<ul>\n<li>\n<p><strong>Relax करने का समय निकालें:</strong>&nbsp;Yoga, meditation, या deep breathing exercises करें।</p>\n</li>\n<li>\n<p><strong>अच्छी नींद लें:</strong>&nbsp;रोज 7-8 घंटे की अच्छी नींद लिवर को repair होने का मौका देती है।</p>\n</li>\n</ul>\n<h2>7. नियमित Check-up करवाएं (Go for Regular Check-ups)\n</h2>\n<p>Liver की बीमारियां अक्सर शुरुआत में पता नहीं चलतीं। इसलिए नियमित जांच बहुत जरूरी है।</p>\n<ul>\n<li>\n<p><strong>Liver Function Test (LFT) करवाएं:</strong>&nbsp;यह एक simple blood test है जो लिवर की सेहत का पता लगाता है।</p>\n</li>\n<li>\n<p><strong>अल्ट्रासाउंड कराएं:</strong>&nbsp;अगर आपको Fatty Liver का risk है, तो डॉक्टर से अल्ट्रासाउंड करवाने की सलाह लें।</p>\n</li>\n</ul>\n<h2>निष्कर्ष (Conclusion)\n</h2>\n<p>अपने लिवर की देखभाल करना अपने पूरे शरीर की देखभाल करने जैसा है। थोड़ी सी सावधानी और अच्छी आदतें आपके लिवर को लंबे समय तक healthy और strong रख सकती हैं। एक balanced diet, regular exercise, limited alcohol, और stress-free lifestyle – यही है लिवर को स्वस्थ रखने की सबसे बड़ी मंत्र।</p>\n<h2>अक्सर पूछे जाने वाले सवाल (FAQs)\n</h2>\n<p><strong>1. Liver के लिए सबसे अच्छा खाना क्या है?</strong><br>हरी पत्तेदार सब्जियां, ताजे फल, मछली, और साबुत अनाज लिवर के लिए बहुत अच्छे माने जाते हैं।</p>\n<p><strong>2. क्या Alcohol पीने से Liver खराब हो सकता है?</strong><br>हां, जरूरत से ज्यादा शराब पीना Fatty Liver और Cirrhosis जैसी बीमारियों का कारण बन सकता है।</p>\n<p><strong>3. क्या Exercise करना जरूरी है?</strong><br>बिल्कुल। नियमित व्यायाम वजन कंट्रोल में रखता है और लिवर पर fat नहीं जमने देता।</p>\n<p><strong>4. क्या दवाइयों से Liver damage हो सकता है?</strong><br>हां, इसलिए हमेशा डॉक्टर की सलाह पर ही दवाएं लें। बिना सोचे-समझे painkillers न लें।</p>\n<p><strong>5. Hepatitis से कैसे बचा जा सकता है?</strong><br>Hepatitis B का टीका लगवाकर और safe habits अपनाकर (जैसे नई सुई का इस्तेमाल) आप खुद को सुरक्षित रख सकते हैं।</p>\n<p><strong>6. Liver को healthy रखने की सबसे अच्छी Tip क्या है?</strong><br>सबसे अच्छी tip है healthy lifestyle अपनाना: संतुलित खाना, नियमित एक्सरसाइज, कम शराब, और हेपेटाइटिस का बचाव।</p>",
+      "tags": [
+        "fatty liver ka ilaj",
+        "hepatitis prevention",
+        "liver detox",
+        "liver diet",
+        "liver function test",
+        "liver health tips in Hindi",
+        "liver ki bimari ke lakshan.",
+        "Liver ko healthy kaise rakhe",
+        "liver strong kaise kare"
+      ],
+      "meta_title": "लिवर को स्वस्थ कैसे रखें: मजबूत लिवर के लिए सरल उपाय : Lifeline  Super-speciality Hospita Jhansi",
+      "meta_description": "आपका लिवर आपके शरीर का silent hero है। कुछ आसान daily habits अपनाकर आप Fatty Liver और Hepatitis जैसी बीमारियों से बच सकते हैं।",
+      "wp_url": "https://lifelinesuperspecialityhospital.com/लिवर-को-स्वस्थ-कैसे-रखें-म/"
+    },
+    {
+      "slug": "ayushman-card-lifeline-hospital-jhansi",
+      "title": "Ayushman Card at Lifeline Hospital Jhansi – Cashless Healthcare for Families",
+      "category": "Ayushman & Insurance",
+      "excerpt": "Get cashless treatment at Lifeline Hospital, Jhansi using Ayushman Card. Check eligibility, services covered, and step-by-step registration process under Ayushman Bharat PM-JAY scheme.",
+      "cover_image": "/assets/images/blog/ayushman-card-lifeline-hospital-jhansi.jpg",
+      "cover_alt": "Ayushman Card at Lifeline Hospital Jhansi – Cashless Healthcare for Families",
+      "published": "27 Sept 2025",
+      "published_at": "2025-09-27 17:58:26",
+      "updated_at": "2025-09-27 18:11:21",
+      "read_time": 3,
+      "language": "Hindi",
+      "content": "<h2>Ayushman Card – Lifeline Hospital, Jhansi में पूरी जानकारी</h2>\n<p><strong>स्वास्थ्य ही जीवन है</strong>, और भारत सरकार ने इसे ध्यान में रखते हुए <strong>Ayushman Bharat Yojana</strong> की शुरुआत की। यह योजना गरीब और मध्यम वर्गीय परिवारों के लिए <strong>free and cashless medical treatment</strong> प्रदान करती है। <strong>Lifeline Hospital, Jhansi</strong> में अब आप अपने <strong>Ayushman Card</strong> के माध्यम से अपने और अपने परिवार के लिए आसानी से treatment करवा सकते हैं।</p>\n<h2>1. Ayushman Bharat Yojana – Overview</h2>\n<p><strong>Ayushman Bharat</strong>, जिसे <strong>Pradhan Mantri Jan Arogya Yojana (PM-JAY)</strong> भी कहते हैं, <strong>National Health Protection Scheme</strong> है।</p>\n<p><strong>मुख्य विशेषताएँ:</strong></p>\n<ul>\n<li>\n<p><strong>Cashless Treatment:</strong> Up to ₹5 lakh per family per year।</p>\n</li>\n<li>\n<p><strong>Hospitalization Coverage:</strong> Surgery, ICU, maternity, diagnostics, chronic disease treatment।</p>\n</li>\n<li>\n<p><strong>Target Group:</strong> Below Poverty Line (BPL) और Socio-Economic Caste Census (SECC) में शामिल परिवार।</p>\n</li>\n<li>\n<p><strong>National Reach:</strong> पूरे भारत में eligible hospitals में उपयोग किया जा सकता है।</p>\n</li>\n</ul>\n<h2>2. Lifeline Hospital, Jhansi – Ayushman Card Benefits</h2>\n<p><strong>Lifeline Hospital</strong> शहर का <strong>trusted healthcare center</strong> है। Card holders को यहाँ विशेष लाभ मिलते हैं:</p>\n<ol>\n<li>\n<p><strong>Cashless Hospitalization:</strong> Treatment की पूरी लागत सीधे government द्वारा cover की जाती है।</p>\n</li>\n<li>\n<p><strong>Advanced Facilities:</strong> Surgery, ICU, maternity, diagnostics और emergency care।</p>\n</li>\n<li>\n<p><strong>Expert Medical Staff:</strong> Experienced doctors और trained nurses।</p>\n</li>\n<li>\n<p><strong>Wide Coverage:</strong> Card का उपयोग chronic disease, cardiac treatment, cancer treatment, maternity care, और emergency treatment के लिए किया जा सकता है।</p>\n</li>\n<li>\n<p><strong>Pre &amp; Post Treatment Care:</strong> Card holders को pre-authorization और follow-up care दोनों मिलते हैं।</p>\n</li>\n</ol>\n<h2>3. Eligibility Criteria</h2>\n<p><strong>Ayushman Card पाने के लिए:</strong></p>\n<ul>\n<li>\n<p>आपका नाम <strong>SECC database</strong> में होना चाहिए।</p>\n</li>\n<li>\n<p>परिवार के सभी सदस्य <strong>eligible list</strong> में होने चाहिए।</p>\n</li>\n<li>\n<p>Government health center या online portal से <strong>registration</strong> करना होगा।</p>\n</li>\n</ul>\n<p><strong>Documents Required:</strong></p>\n<ul>\n<li>\n<p>Aadhar Card</p>\n</li>\n<li>\n<p>SECC ID / Eligibility certificate</p>\n</li>\n<li>\n<p>Address proof (optional for verification)</p>\n</li>\n</ul>\n<h2>4. Registration &amp; Card Process</h2>\n<p><strong>Step-by-Step:</strong></p>\n<ol>\n<li>\n<p><strong>Eligibility Check:</strong> Visit Ayushman Bharat official website और SECC list में अपना नाम check करें।</p>\n</li>\n<li>\n<p><strong>Generate Card:</strong> Eligible होने पर card generate करें। Digital card download या physical card hospital में दिखाने के लिए।</p>\n</li>\n<li>\n<p><strong>Hospital Registration:</strong> Lifeline Hospital reception पर card दिखाएँ। Pre-authorization process hospital staff handle करेंगे।</p>\n</li>\n<li>\n<p><strong>Cashless Treatment:</strong> Surgery, diagnostics और medicines का cost government claim करेगी।</p>\n</li>\n</ol>\n<h2>5. Lifeline Hospital Jhansi Treatment Process</h2>\n<ul>\n<li>\n<p><strong>Card Verification:</strong> Reception staff आपके card और identity verify करेंगे।</p>\n</li>\n<li>\n<p><strong>Pre-Authorization:</strong> Hospital government portal से treatment approval लेंगे।</p>\n</li>\n<li>\n<p><strong>Treatment:</strong> Surgery, ICU, maternity, diagnostic tests, medications – सभी cashless।</p>\n</li>\n<li>\n<p><strong>Follow-Up Care:</strong> Discharge के बाद follow-up appointments और check-ups hospital provide करेगा।</p>\n</li>\n</ul>\n<h2>6. Services Covered Under Ayushman Card at Lifeline Hospital</h2>\n<table>\n<thead>\n<tr>\n<th>Service Type</th>\n<th>Details</th>\n<th>Coverage</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Hospitalization</td>\n<td>Medical &amp; surgical admission</td>\n<td>Cashless</td>\n</tr>\n<tr>\n<td>Surgery</td>\n<td>Major &amp; minor surgeries</td>\n<td>Cashless</td>\n</tr>\n<tr>\n<td>ICU</td>\n<td>ICU stay for critical patients</td>\n<td>Cashless</td>\n</tr>\n<tr>\n<td>Diagnostics</td>\n<td>Lab tests, X-rays, MRI, CT scan</td>\n<td>Cashless</td>\n</tr>\n<tr>\n<td>Maternity Care</td>\n<td>Normal &amp; C-section delivery</td>\n<td>Cashless</td>\n</tr>\n<tr>\n<td>Chronic Disease</td>\n<td>Diabetes, cardiac, cancer treatment</td>\n<td>Covered</td>\n</tr>\n<tr>\n<td>Emergency Services</td>\n<td>Accident, trauma, sudden illness</td>\n<td>Covered</td>\n</tr>\n</tbody>\n</table>\n<h2>7. Why Choose Lifeline Hospital, Jhansi</h2>\n<ul>\n<li>\n<p><strong>Trusted Care:</strong> Experienced doctors और hospital staff।</p>\n</li>\n<li>\n<p><strong>Ayushman Friendly:</strong> Card holders को <strong>stress-free treatment</strong>।</p>\n</li>\n<li>\n<p><strong>Advanced Infrastructure:</strong> Modern equipment, 24×7 emergency care।</p>\n</li>\n<li>\n<p><strong>Affordable Healthcare:</strong> Government-backed, zero financial burden।</p>\n</li>\n<li>\n<p><strong>Patient Support:</strong> Counselling, guidance, follow-up care।</p>\n</li>\n</ul>\n<h2>8. Tips for Ayushman Card Holders</h2>\n<ul>\n<li>\n<p>हमेशा <strong>card ready रखें</strong> before visiting hospital।</p>\n</li>\n<li>\n<p><strong>Family members का eligibility check</strong> करें।</p>\n</li>\n<li>\n<p><strong>Emergency contact number</strong> hospital के पास अपडेट रखें।</p>\n</li>\n<li>\n<p>Treatment से पहले hospital staff से <strong>services coverage</strong> confirm करें।</p>\n</li>\n<li>\n<p>Post-treatment <strong>follow-up appointments</strong> schedule करें।</p>\n</li>\n</ul>\n<h2>9. FAQs</h2>\n<p><strong>Q1: क्या Ayushman Card सिर्फ सरकारी hospitals में काम करता है?</strong><br><strong>A:</strong> नहीं, अब <strong>private empanelled hospitals</strong> जैसे Lifeline Hospital में भी card valid है।</p>\n<p><strong>Q2: क्या treatment पूरी तरह cashless है?</strong><br><strong>A:</strong> हाँ, authorized treatment के लिए full cashless सुविधा।</p>\n<p><strong>Q3: क्या card सिर्फ hospitalization के लिए है?</strong><br><strong>A:</strong> Card का use major surgeries, ICU, diagnostics, maternity और emergency treatment के लिए किया जा सकता है।</p>\n<p><strong>Q4: Card renewal कब करना होगा?</strong><br><strong>A:</strong> Card generally lifetime valid है, लेकिन अगर family structure change होता है तो update करें</p>\n<h2>10. Conclusion</h2>\n<ol>\n<li>\n<p><strong>Ayushman Card</strong> गरीब और मध्यम वर्गीय परिवारों के लिए <strong>health security का सबसे बड़ा माध्यम</strong> है। <strong>Lifeline Hospital, Jhansi</strong> में यह सुविधा आपके और आपके परिवार के लिए <strong>high-quality, cashless, और stress-free treatment</strong> प्रदान करती है।</p>\n<p><strong>Health emergencies कभी भी आ सकती हैं</strong>, इसलिए <strong>Ayushman Card ready रखें</strong>, और timely treatment से जीवन सुरक्षित बनाएं।</p>\n<p><strong>Lifeline Hospital, Jhansi</strong> – आपका स्वास्थ्य, हमारी प्राथमिकता!</p>\n</li>\n</ol>",
+      "tags": [
+        "Ayushman Bharat Jhansi",
+        "Ayushman Card cashless",
+        "Ayushman Card hospital Jhansi",
+        "Lifeline Hospital",
+        "Lifeline Hospital cashless treatment",
+        "Lifeline Hospital Jhansi services",
+        "PM-JAY treatment Jhansi"
+      ],
+      "meta_title": "Ayushman Card at Lifeline Hospital Jhansi – Cashless Healthcare for Families",
+      "meta_description": "Get cashless treatment at Lifeline Hospital, Jhansi using Ayushman Card. Check eligibility, services covered, and step-by-step registration process under Ayushman Bharat PM-JAY scheme.",
+      "wp_url": "https://lifelinesuperspecialityhospital.com/ayushman-card-at-lifeline-hospital-jhansi-cashless-healthcare-for-families/"
+    },
+    {
+      "slug": "living-with-heart-disease",
+      "title": "Living with Heart Disease: A Guide to a Healthier Heart",
+      "category": "Heart Health",
+      "excerpt": "Discover why Lifeline Super-speciality Hospital is the best neurology hospital in Jhansi, offering expert care from the best neurologist in Jhansi for strokes, seizures, and more.",
+      "cover_image": "/assets/images/blog/living-with-heart-disease.jpg",
+      "cover_alt": "Living with Heart Disease: A Guide to a Healthier Heart",
+      "published": "2 Sept 2025",
+      "published_at": "2025-09-02 12:21:55",
+      "updated_at": "2025-09-05 08:24:12",
+      "read_time": 5,
+      "language": "English",
+      "content": "<h2>Summary</h2>\n<p>Heart disease is a serious condition that affects the heart and blood vessels, leading to various health problems. The most common type is coronary artery disease, caused by plaque buildup that blocks blood flow to the heart muscles.</p><div class=\"highlight\">As an experienced cardiologist at Lifeline Super-Speciality Hospital in Jhansi, I understand that living with heart disease can feel overwhelming, but it’s absolutely manageable with the right approach.</div><p>According to the World Health Organization, heart disease accounts for about 27% of deaths in India—a staggering number that highlights the need for awareness and action.</p><p>At Lifeline, we’re committed to helping you live a full, healthy life despite heart disease. Ignoring even small changes in your heart’s condition can be risky, so it’s crucial to consult an experienced cardiologist right away.</p>\n<h2>What is Heart Disease?\n</h2>\n<p>Heart disease covers a range of conditions that affect your heart and blood vessels, potentially causing serious complications. The most common type is coronary artery disease, where plaque—a mix of fat, cholesterol, and other substances—builds up in the arteries, blocking blood flow to the heart. This can lead to chest pain, heart attacks, or even heart failure if not addressed.</p><p>Common signs include:</p><ul><li><strong>Chest pain (angina):</strong>&nbsp;A tight or heavy feeling in your chest.</li><li><strong>Shortness of breath:</strong>&nbsp;Feeling like you can’t catch your breath.</li><li><strong>Fatigue:</strong>&nbsp;Feeling unusually tired.</li><li><strong>Heart attack:</strong>&nbsp;A severe, life-threatening event.</li></ul><p>At Lifeline Super-Speciality Hospital, we use advanced diagnostics like stress echocardiography and CT angiography to detect issues early. Visit us on Kanpur Road, Jhansi, for expert care.</p>\n<h2>Heart Recovery: A Step Toward a New Beginning\n</h2>\n<p>A heart disease diagnosis is a chance to take control of your health. Our cardiac recovery programs at Lifeline help improve your heart’s function and quality of life. We focus on:</p><ul><li><strong>Heart-Healthy Exercise:</strong>&nbsp;Safe activities like walking or aerobics.</li><li><strong>Lifestyle Changes:</strong>&nbsp;Better eating and stress management.</li><li><strong>Personalized Plans:</strong>&nbsp;Tailored to reduce risks like heart attacks.</li></ul><p>With procedures like angioplasty and bypass surgery, led by Dr. Praveen Kumar Jain and Dr. Shailesh Kumar Yadava, Lifeline ensures faster, safer recovery with our 24/7 ICCU and robotic-assisted surgery.</p>\n<h2>The Importance of Taking Medications Properly\n</h2>\n<p>Medications are key to managing heart disease. At Lifeline, we prescribe drugs like statins, beta-blockers, and blood thinners to control cholesterol, blood pressure, and clot risks. Taking them as directed is vital to avoid complications.</p><p>Our cardiologists explain each medication’s purpose and encourage you to ask questions, ensuring you feel confident in your treatment.</p>\n<h2>Strengthening Your Heart with a Healthy Lifestyle\n</h2>\n<p>A healthy lifestyle fuels your heart. Lifeline’s preventive cardiology programs guide you with:</p><ul><li><strong>Heart-Healthy Foods:</strong>&nbsp;Eat green veggies, fruits, whole grains, fish, beans, nuts, and seeds. Avoid saturated fats, trans fats, salt, and sugars.</li><li><strong>Stay Active:</strong>&nbsp;Aim for 150 minutes of light exercise weekly, like walking or cycling.</li><li><strong>Quit Smoking &amp; Limit Alcohol:</strong>&nbsp;Both harm your heart and blood vessels.</li></ul><p>Our nutritionists and physiotherapists create personalized plans to keep your heart strong.</p>\n<h2>Why Mental Health Matters for Your Heart\n</h2>\n<p>Stress and depression can worsen heart disease. At Lifeline, we recommend:</p><ul><li><strong>Relaxation Techniques:</strong>&nbsp;Yoga, meditation, or deep breathing.</li><li><strong>Support Systems:</strong>&nbsp;Connect with friends or support groups.</li><li><strong>Counseling:</strong>&nbsp;Professional help to manage emotions.</li></ul><p>Our holistic approach includes mental health support to boost your overall well-being.</p>\n<h2>Conclusion</h2>\n<p>Living with heart disease is challenging, but with Lifeline Super-Speciality Hospital in Jhansi, you’re not alone. Our advanced treatments, medications, lifestyle guidance, and mental health support help you live a full life.</p><div class=\"highlight\">Don’t ignore symptoms—call us at +91 7309055947 or visit our website to book a check-up today.</div>\n<h2>Why Jhansi Chooses Lifeline</h2>\n<h2>Take Control of Your Heart Health Today</h2><p>Schedule a consultation with our expert cardiologists for personalized care and treatment.</p><p><strong><a href=\"/contact\">Book an Appointment</a></strong></p>\n<h2>Frequently Asked Questions</h2>\n<ol><li><p><strong>What are the early signs of heart disease?</strong><br>Early signs can include chest pain or discomfort, shortness of breath, pain in the jaw, neck, throat, upper abdomen, or back, and numbness or coldness in your extremities.</p></li><li><p><strong>How much sleep does a heart disease patient need?</strong><br>Most adults need 7-9 hours of quality sleep per night. For heart disease patients, adequate sleep is crucial for recovery and overall heart health.</p></li><li><p><strong>Can children have heart disease?</strong><br>Yes, children can have heart disease. Conditions like congenital heart defects or Kawasaki disease can affect kids. Lifeline’s pediatric cardiology team can help.</p></li><li><p><strong>Is high blood pressure a sign of heart disease?</strong><br>High blood pressure is a risk factor for heart disease, not necessarily a direct symptom. However, uncontrolled high blood pressure can lead to heart disease over time.</p></li><li><p><strong>What should you eat if you have heart disease?</strong><br>Focus on a heart-healthy diet: fruits, vegetables, whole grains, lean proteins (like fish and poultry), nuts, and seeds. Limit saturated fats, trans fats, sodium, and added sugars.</p></li><li><p><strong>Can heart disease be reversed?</strong><br>While some damage may be permanent, lifestyle changes, medications, and procedures can significantly improve heart health and reduce the risk of further complications.</p></li><li><p><strong>How often should I exercise if I have heart disease?</strong><br>Aim for at least 150 minutes of moderate-intensity exercise per week, as recommended by your doctor. Always consult with your healthcare provider before starting any exercise program.</p></li><li><p><strong>What is the difference between a heart attack and cardiac arrest?</strong><br>A heart attack is a circulation problem caused by a blockage in the blood flow to the heart. Cardiac arrest is an electrical problem where the heart stops beating unexpectedly.</p></li><li><p><strong>Are heart disease and cardiovascular disease the same?</strong><br>Heart disease refers specifically to conditions affecting the heart, while cardiovascular disease is a broader term that includes all diseases of the heart and blood vessels.</p></li><li><p><strong>How can I manage stress to improve my heart health?</strong><br>Practice relaxation techniques such as deep breathing, meditation, or yoga. Stay connected with friends and family, and consider professional counseling if needed.</p></li></ol>&nbsp;",
+      "tags": [
+        "Heart Health",
+        "Heart disease",
+        "Cardiologist in Jhansi",
+        "Heart recovery",
+        "Lifeline Hospital Jhansi"
+      ],
+      "meta_title": "Living with Heart Disease: A Guide to a Healthier Heart",
+      "meta_description": "A practical guide to living with heart disease: medicines, heart-healthy diet, exercise, stress control and warning signs, from the cardiology team at Lifeline Hospital, Jhansi.",
+      "wp_url": "https://lifelinesuperspecialityhospital.com/living-with-heart-disease-a-guide-to-a-healthier-heart/"
+    },
+    {
+      "slug": "best-neurologist-in-jhansi",
+      "title": "Best Neurologist in Jhansi: Lifeline Hospital Expert Brain and Nerve Care | Neurology Treatment in Jhansi",
+      "category": "Neurology",
+      "excerpt": "Discover why Lifeline Super-speciality Hospital is the best neurology hospital in Jhansi, offering expert care from the best neurologist in Jhansi for strokes, seizures, and more.",
+      "cover_image": "/assets/images/blog/best-neurologist-in-jhansi.jpg",
+      "cover_alt": "Best Neurologist in Jhansi: Lifeline Hospital Expert Brain and Nerve Care | Neurology Treatment in Jhansi",
+      "published": "1 Sept 2025",
+      "published_at": "2025-09-01 14:17:21",
+      "updated_at": "2025-09-02 07:05:16",
+      "read_time": 9,
+      "language": "English",
+      "content": "<h2>Best Neurologist in Jhansi: Lifeline Hospital’s Expert Brain and Nerve Care</h2>\n<p>In Jhansi, finding the best neurologist in Jhansi or the best neurology hospital in Jhansi is easier than ever, thanks to Lifeline Super-speciality Hospital and Heart Center. This hospital is a trusted name for advanced brain and nerve care, offering hope to patients with headaches, seizures, strokes, and more. Lifeline’s neurology team, backed by modern technology and a caring approach, works closely with heart specialists, therapists, and other experts to provide complete care under one roof. Whether you’re dealing with a simple headache or a complex condition like Parkinson’s disease, Lifeline’s neurologists listen, diagnose, and create plans that fit your needs. In this blog, we’ll explore why Lifeline is Jhansi’s top choice for brain health, what makes their neurologists special, and how they help patients live better lives. Let’s dive into why Lifeline is the best neurology hospital in Jhansi.</p>\n<h2>Why You Need the Best Neurologist in Jhansi</h2>\n<p>Your brain and nerves control everything you do—walking, talking, thinking, and even feeling. When something goes wrong, like a headache, dizziness, or a serious condition like a stroke, you need the <strong>best neurologist in Jhansi</strong> to help. Neurologists are doctors trained to find and treat problems with your brain, spinal cord, and nerves. They use their knowledge to figure out what’s wrong and create a plan to make you feel better.</p>\n<p>At Lifeline Super-speciality Hospital, the neurologists are not just skilled—they care about you. They listen to your story, ask about your symptoms, and use tests to get answers fast. They also work with other doctors, like heart specialists and therapists, to give you complete care. This teamwork makes Lifeline the <strong>best neurology hospital in Jhansi</strong>, where patients get expert help for all kinds of brain and nerve problems, from simple to serious.</p>\n<h2>What Makes Lifeline the Best Neurology Hospital in Jhansi </h2>\n<p>Lifeline Super-speciality Hospital and Heart Center stands out as the <strong>best neurology hospital in Jhansi</strong> because it combines brain and heart care. Many brain problems, like strokes, are linked to heart issues, so Lifeline’s doctors work together to treat both. This teamwork helps patients recover faster and stay healthy.</p>\n<p>The hospital has modern tools like MRI scans, CT scans, EEG (for brain activity), and EMG (for nerve testing). These help doctors find problems quickly and accurately. Lifeline also offers 24/7 emergency care, which is critical for serious conditions like strokes. Their team includes neurologists, brain surgeons, heart doctors, and therapists who work together to create a plan just for you.</p>\n<p>What makes Lifeline special is its focus on you, the patient. The doctors explain things in simple words, answer your questions, and make sure you feel supported. Whether you need medicine, therapy, or surgery, Lifeline provides everything in one place, making it the <strong>best neurology hospital in Jhansi</strong> for families in Jhansi and nearby areas.</p>\n<h2>Meet the Best Neurologist in Jhansi</h2>\n<p>The <strong>best neurologist in Jhansi</strong> works at Lifeline, bringing years of training and care to every patient. These doctors are experts in treating brain and nerve problems like migraines, epilepsy, and strokes. They stay updated with the latest medical knowledge to give you the best care possible.</p>\n<p>At Lifeline, neurologists don’t just treat symptoms—they look for the cause. They ask about your health, do exams, and use tests like MRI or EEG to understand your condition. Then, they create a plan that fits your life, whether it’s medicine, lifestyle changes, or therapy. They also take time to explain everything clearly, so you and your family know what to expect.</p>\n<p>Lifeline’s neurologists work with a strong team, including brain surgeons, therapists, and heart doctors, to give you complete care. This teamwork, along with their kindness and skill, makes them the <strong>best neurologist in Jhansi</strong> for patients seeking trusted, high-quality care.</p>\n<h2>Common Brain and Nerve Problems Treated at Lifeline</h2>\n<p>Lifeline Super-speciality Hospital, the <strong>best neurology hospital in Jhansi</strong>, treats many brain and nerve conditions. Here are some common ones:</p>\n<ul>\n<li><strong>Headaches</strong>: Whether it’s a migraine, tension headache, or cluster headache, Lifeline’s neurologists find the cause using your history and tests. They offer medicines and tips to prevent headaches.</li>\n<li><strong>Seizures and Epilepsy</strong>: If you have seizures, Lifeline uses EEG tests to check brain activity and prescribes medicines to control them. For tough cases, they explore surgery or other options.</li>\n<li><strong>Stroke</strong>: A stroke is an emergency, and Lifeline’s 24/7 team acts fast with scans and treatments like clot-dissolving medicines. They also help with recovery through therapy.</li>\n<li><strong>Parkinson’s Disease</strong>: This condition causes shaking and movement problems. Lifeline’s neurologists use medicines and therapy to improve your quality of life.</li>\n<li><strong>Multiple Sclerosis</strong>: This affects the brain and spinal cord, causing weakness or vision issues. Lifeline offers treatments to manage symptoms and slow the disease.</li>\n<li><strong>Nerve Problems</strong>: Conditions like carpal tunnel syndrome or nerve pain are treated with medicines, injections, or surgery if needed.</li>\n</ul>\n<p>With the <strong>best neurologist in Jhansi</strong>, Lifeline creates plans that fit your needs, helping you feel better and stay active.</p>\n<h2>Your Journey at Lifeline Hospital</h2>\n<p>When you visit Lifeline, the <strong>best neurology hospital in Jhansi</strong>, your care starts with a warm welcome. Here’s what to expect:</p>\n<ol>\n<li><strong>First Visit</strong>: The <strong>best neurologist in Jhansi</strong> listens to your symptoms, asks about your health, and does a physical exam to check your nerves and reflexes.</li>\n<li><strong>Tests</strong>: You might need an MRI, CT scan, EEG, or blood tests to find the problem. Lifeline’s modern tools make this quick and accurate.</li>\n<li><strong>Treatment Plan</strong>: Your neurologist explains the problem and suggests treatments like medicines, lifestyle changes, or therapy. If surgery is needed, they connect you with experts.</li>\n<li><strong>Recovery</strong>: Lifeline offers therapy to help you regain strength, speech, or movement. Physical, occupational, and speech therapists work together to support you.</li>\n<li><strong>Follow-Ups</strong>: Regular check-ups ensure you’re improving. The team adjusts your plan if needed, so you always get the best care.</li>\n</ol>\n<p>Lifeline’s caring approach makes every step easy, helping you feel confident and supported at the <strong>best neurology hospital in Jhansi</strong>.</p>\n<h2>Technology That Helps You Heal</h2>\n<p>Lifeline, the <strong>best neurology hospital in Jhansi</strong>, uses advanced tools to diagnose and treat brain problems. They have:</p>\n<ul>\n<li><strong>MRI and CT Scans</strong>: These show detailed pictures of your brain to spot issues like strokes or tumors.</li>\n<li><strong>EEG and EMG Tests</strong>: These check brain and nerve activity to diagnose epilepsy or nerve damage.</li>\n<li><strong>Telemedicine</strong>: If you live far from Jhansi, you can talk to the <strong>best neurologist in Jhansi</strong> through video calls for follow-ups or advice.</li>\n<li><strong>Digital Records</strong>: Lifeline tracks your health data to make sure your care is personalized and effective.</li>\n</ul>\n<p>These tools help doctors find problems fast and plan the right treatment, making Lifeline the <strong>best neurology hospital in Jhansi</strong> for modern, high-quality care.</p>\n<h2>Words from Lifeline’s Neurology Team</h2>\n<p>The <strong>best neurologist in Jhansi</strong> at Lifeline shares this advice: “If you have sudden weakness, trouble speaking, or a severe headache, get help right away. For strokes, every minute counts—time is brain.”</p>\n<p>They also encourage staying proactive about brain health. Managing blood pressure, diabetes, and cholesterol, and quitting smoking can lower your risk of brain problems. Regular check-ups with the <strong>best neurologist in Jhansi</strong> can catch issues early.</p>\n<p>Patients at Lifeline share their stories (anonymized for privacy). One patient had seizures but now lives confidently with the right medicines. Another recovered from a stroke with Lifeline’s fast care and therapy. These stories show why Lifeline is the <strong>best neurology hospital in Jhansi</strong>, trusted for life-changing care.</p>\n<h2>Why Jhansi Chooses Lifeline</h2>\n<p>People in Jhansi and nearby areas pick Lifeline, the <strong>best neurology hospital in Jhansi</strong>, for many reasons:</p><ul><li><strong>Close and Easy to Reach</strong>: Located in Jhansi, it’s convenient for local and regional patients.</li><li><strong>Trusted Name</strong>: Lifeline has a strong reputation for helping patients with brain and nerve problems.</li><li><strong>All-in-One Care</strong>: From tests to therapy, everything happens in one place, saving you time and stress.</li><li><strong>Clear Costs</strong>: The hospital explains treatment costs and offers help with insurance or payment plans.</li></ul><p>With the <strong>best neurologist in Jhansi</strong>, Lifeline makes brain care simple, reliable, and caring, earning trust across the region.</p>\n<h2>How to Prepare for Your Visit</h2>\n<p>Visiting the <strong>best neurologist in Jhansi</strong> at Lifeline is easy if you’re prepared. Here’s how:</p>\n<ul>\n<li><strong>Bring Records</strong>: Take your medical history, past test results, and a list of medicines you use.</li>\n<li><strong>Note Symptoms</strong>: Write down your symptoms, like when they started or what makes them worse.</li>\n<li><strong>Expect a Check-Up</strong>: The neurologist will test your reflexes, strength, and coordination. They’ll explain each step.</li>\n<li><strong>Bring Support</strong>: A family member or friend can help you remember details and feel comfortable.</li>\n<li><strong>Think About Lifestyle</strong>: Be ready to talk about sleep, diet, or stress, as these affect brain health.</li>\n</ul>\n<p>Lifeline, the <strong>best neurology hospital in Jhansi</strong>, makes your visit smooth and stress-free, so you can focus on getting better.</p>\n<h2>FAQs About Neurology Care at Lifeline</h2>\n<ol><li><strong>How fast can Lifeline treat a stroke?</strong>\n<br>Lifeline’s 24/7 emergency team acts quickly with scans and treatments to save brain function.</li><li><strong>Do I need a referral to see a neurologist?</strong>\n<br>No, you can book directly with the <strong>best neurologist in Jhansi </strong>at Lifeline.</li><li><strong>What insurance or payment options are available?</strong>\n<br>Lifeline accepts many insurance plans and offers payment support. Contact them for details.</li><li><strong>How soon can I get an MRI or EEG?</strong>\n<br>Lifeline’s advanced labs provide quick access to tests, often on the same day.</li><li><strong>How does therapy fit into my care?</strong> Lifeline’s therapists work with your neurologist to help you recover strength, speech, or mobility.</li></ol>\n<h2>Learning More About Brain Health</h2>\n<p>Lifeline, the <strong>best aneurology hospital in Jhansi</strong>, helps you understand brain health. They offer:</p>\n<ul>\n<li><strong>Workshops</strong>: Learn about stroke prevention, seizure safety, or memory care at on-site events.</li>\n<li><strong>Online Guides</strong>: Find tips and resources on Lifeline’s website to manage brain health.</li>\n<li><strong>Support Groups</strong>: Join groups for patients and caregivers to share experiences and advice.</li>\n</ul>\n<p>These resources, led by the <strong>best neurologist in Jhansi</strong>, empower you to take charge of your health.</p>\n<h2>Conclusion</h2>\n<p>Lifeline Super-speciality Hospital and Heart Center is the best neurology hospital in Jhansi, offering expert care for brain and nerve problems. With the best neurologist in Jhansi, advanced tools, and a caring team, Lifeline helps patients with headaches, strokes, epilepsy, and more. Their all-in-one approach means you get tests, treatments, and therapy in one place, saving time and worry. Whether you need urgent care or ongoing support, Lifeline’s focus on you makes all the difference. If you or a loved one have brain or nerve concerns, trust Lifeline to listen, diagnose, and guide you to better health.</p>",
+      "tags": [
+        "Best neurologist in Jhansi",
+        "best neurology hospital in Jhansi",
+        "brain health Jhansi",
+        "Lifeline Hospital Jhansi",
+        "neurology care Jhansi",
+        "stroke care Jhansi"
+      ],
+      "meta_title": "Best Neurologist in Jhansi: Lifeline Hospital Expert Brain and Nerve Care | Neurology Treatment in Jhansi",
+      "meta_description": "Discover why Lifeline Super-speciality Hospital is the best neurology hospital in Jhansi, offering expert care from the best neurologist in Jhansi for strokes, seizures, and more.",
+      "wp_url": "https://lifelinesuperspecialityhospital.com/best-neurologist-in-jhansi-lifeline-hospital-expert-brain-and-nerve-care-neurology-treatment-in-jhansi/"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Azra Noori",
+      "role_label": "Patient family, Google review",
+      "content": "My mother-in-law underwent bypass surgery by Dr. Shailesh Yadav and was well taken care of by Dr. Praveen Jain. The staff was very friendly and took 100% care of her day and night. Cleanliness is well maintained.",
+      "rating": 5
+    },
+    {
+      "name": "Harbans Prajapati",
+      "role_label": "Patient family, Google review",
+      "content": "My father's A.V.R. surgery was done by Dr. Shailesh Kumar Yadav and team under Dr. Praveen Jain's supervision. With the caring attention of the nursing staff, he was discharged successfully. I recommend this hospital for heart treatment.",
+      "rating": 5
+    },
+    {
+      "name": "Pushpendra Verma",
+      "role_label": "Patient family, Google review",
+      "content": "My mother, aged 71, had bypass surgery at Lifeline Hospital. All the doctors and staff are very qualified and the surgery was successful with no complications. Facilities are excellent.",
+      "rating": 5
+    },
+    {
+      "name": "Vishwa Bharti Mishra",
+      "role_label": "Patient family, Google review",
+      "content": "My wife was referred in a serious condition with platelets down to 20 thousand. The senior doctors treated her quickly and she recovered in a few days. The hospital is neat and clean. Fully satisfied.",
+      "rating": 5
+    },
+    {
+      "name": "Paran Sharma",
+      "role_label": "Patient family, Google review",
+      "content": "The staff is very attentive and caring. Particularly impressed by the cleanliness. All services under the same roof. 5/5 in all aspects.",
+      "rating": 5
+    },
+    {
+      "name": "David Cornelius",
+      "role_label": "Patient family, Google review",
+      "content": "Jhansi's best hospital for heart bypass surgery. My father is 74 and the operation was successful at this age. Best doctors and nice nursing care.",
+      "rating": 5
+    }
+  ],
+  "gallery": [
+    {
+      "image": "/assets/images/building.jpg",
+      "caption": "Hospital building"
+    },
+    {
+      "image": "/assets/images/operation-theatre.jpg",
+      "caption": "Operation theatre"
+    },
+    {
+      "image": "/assets/images/cath-lab-procedure.jpg",
+      "caption": "Cath lab"
+    },
+    {
+      "image": "/assets/images/icu-care.jpg",
+      "caption": "Intensive care"
+    },
+    {
+      "image": "/assets/images/icu-ward.jpg",
+      "caption": "ICU ward"
+    },
+    {
+      "image": "/assets/images/private-room-1.jpg",
+      "caption": "Private room"
+    },
+    {
+      "image": "/assets/images/general-ward.jpg",
+      "caption": "General ward"
+    },
+    {
+      "image": "/assets/images/xray-room.jpg",
+      "caption": "Digital X-Ray"
+    },
+    {
+      "image": "/assets/images/team.jpg",
+      "caption": "Our medical team"
+    },
+    {
+      "image": "/assets/images/patient-care.jpg",
+      "caption": "Patient care"
+    },
+    {
+      "image": "/assets/images/private-room-3.jpg",
+      "caption": "Deluxe room"
+    },
+    {
+      "image": "/assets/images/pacemaker.jpg",
+      "caption": "Cardiac procedures"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Where is Lifeline Superspeciality Hospital & Heart Centre located?",
+      "a": "We are located at Kanpur Road, near Bundelkhand University, Jhansi, Uttar Pradesh 284128."
+    },
+    {
+      "q": "What are the visiting hours?",
+      "a": "The hospital is open 24x7. Please check with the nursing station for ward-specific visiting guidelines."
+    },
+    {
+      "q": "How can I book an appointment?",
+      "a": "Tap any \"Book on WhatsApp\" button, use our chat assistant, or call the reception desk at +91 7309055947."
+    },
+    {
+      "q": "Do you accept Ayushman Bharat (PM-JAY) cards and insurance?",
+      "a": "Yes. We are empanelled under Ayushman Bharat and offer cashless treatment through TPA/insurance. Call our TPA desk at +91 7518910666 for details."
+    },
+    {
+      "q": "Is parking available at the hospital?",
+      "a": "Yes, we have ample parking space for patients and visitors."
+    },
+    {
+      "q": "What payment methods are accepted?",
+      "a": "We accept cash, credit/debit cards and various health insurance plans."
+    }
+  ],
+  "directory": [
+    {
+      "name": "Front Office / Reception",
+      "icon": "bi-headset",
+      "phone": "+91 7309055947"
+    },
+    {
+      "name": "Emergency",
+      "icon": "bi-heart-pulse",
+      "phone": "+91 7860026571"
+    },
+    {
+      "name": "Cardiac Surgery Emergency",
+      "icon": "bi-activity",
+      "phone": "+91 9151555179"
+    },
+    {
+      "name": "Ambulance Services",
+      "icon": "bi-truck-front",
+      "phone": "+91 8765301018"
+    },
+    {
+      "name": "TPA / Cashless Mediclaim",
+      "icon": "bi-shield-check",
+      "phone": "+91 7518910666"
+    },
+    {
+      "name": "Stores / Purchase",
+      "icon": "bi-box-seam",
+      "phone": "+91 7518913666"
+    },
+    {
+      "name": "HR",
+      "icon": "bi-people",
+      "phone": "+91 7991686801"
+    },
+    {
+      "name": "Housekeeping",
+      "icon": "bi-house-heart",
+      "phone": "+91 7518913444"
+    },
+    {
+      "name": "Maintenance",
+      "icon": "bi-tools",
+      "phone": "+91 9151555178"
+    }
+  ],
+  "contacts": {
+    "wa": "917309055947",
+    "phone": "+91 7309055947",
+    "emergency": "+91 7860026571",
+    "ambulance": "+91 8765301018",
+    "email": "lifeline_hospitaljhs@rediffmail.com",
+    "address": "Kanpur Road, Bundelkhand University, Jhansi, Uttar Pradesh 284128"
+  }
+}
