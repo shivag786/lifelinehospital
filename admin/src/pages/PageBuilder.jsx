@@ -8,9 +8,10 @@ import SortableList from '../components/Sortable.jsx';
 import { FormFields, Field } from '../components/fields.jsx';
 import { PageHead, Card, Drawer, Modal, Spinner, Empty, Switch, confirm, Forbidden, timeAgo } from '../components/ui.jsx';
 
-/** Where the public website runs (Vite dev server in development, same origin in production). */
+/** Where the public website runs (Vite dev server in development, same origin in production).
+ *  MODE (not DEV) is checked: DEV follows NODE_ENV, which a host may leave unset or "development" during the build. */
 // On the admin subdomain the server sets window.__SITE_URL__; at /admin on the main domain, links stay relative.
-export const SITE_ORIGIN = import.meta.env.VITE_SITE_URL || (import.meta.env.DEV ? 'http://localhost:5173'
+export const SITE_ORIGIN = import.meta.env.VITE_SITE_URL || (import.meta.env.MODE === 'development' ? 'http://localhost:5173'
   : (!window.location.pathname.startsWith('/admin') && window.__SITE_URL__) || '');
 export const pageUrl = (p) => (p.slug === 'home' ? '/' : `/${p.slug}`);
 

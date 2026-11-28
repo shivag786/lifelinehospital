@@ -26,7 +26,7 @@ function upsert(selector, create, attr, value) {
 }
 // The server marks 404 responses noindex; when the app was opened on a 404 URL, real pages must not inherit that.
 const serverRobots = document.head.querySelector('meta[name="robots"]')?.content || '';
-const INITIAL_ROBOTS = /noindex/.test(serverRobots) && document.head.querySelector('link[rel="canonical"]') === null && !import.meta.env.DEV
+const INITIAL_ROBOTS = /noindex/.test(serverRobots) && document.head.querySelector('link[rel="canonical"]') === null && import.meta.env.MODE !== 'development'
   ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
   : serverRobots;
 
