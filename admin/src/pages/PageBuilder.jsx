@@ -9,7 +9,9 @@ import { FormFields, Field } from '../components/fields.jsx';
 import { PageHead, Card, Drawer, Modal, Spinner, Empty, Switch, confirm, Forbidden, timeAgo } from '../components/ui.jsx';
 
 /** Where the public website runs (Vite dev server in development, same origin in production). */
-export const SITE_ORIGIN = import.meta.env.VITE_SITE_URL || (import.meta.env.DEV ? 'http://localhost:5173' : '');
+// On the admin subdomain the server sets window.__SITE_URL__; at /admin on the main domain, links stay relative.
+export const SITE_ORIGIN = import.meta.env.VITE_SITE_URL || (import.meta.env.DEV ? 'http://localhost:5173'
+  : (!window.location.pathname.startsWith('/admin') && window.__SITE_URL__) || '');
 export const pageUrl = (p) => (p.slug === 'home' ? '/' : `/${p.slug}`);
 
 // ---------------- Pages list ----------------

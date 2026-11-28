@@ -14,7 +14,7 @@ import resourceRoutes from './routes/admin/resources.js';
 import pageRoutes from './routes/admin/pages.js';
 import accessRoutes from './routes/admin/access.js';
 import siteRoutes from './routes/admin/site.js';
-import { seoRedirects, renderSpa, robots, sitemap, adsTxt } from './seo.js';
+import { seoRedirects, renderSpa, robots, sitemap, adsTxt, siteUrl } from './seo.js';
 import { publicChat, adminChat } from './routes/chat.js';
 
 const app = express();
@@ -23,8 +23,13 @@ app.disable('x-powered-by');
 app.use(helmet({
   // The site embeds Google Maps, YouTube, CDN fonts/scripts and wa.me links; a strict CSP is left to the hosting layer.
   contentSecurityPolicy: false,
-  crossOriginEmbedderPolicy: false
+  crossOriginEmbedderPolicy: false,
+  // With the admin on its own subdomain, its live page preview frames the main site, so framing is allowed for that host only (below).
+  frameguard: config.adminHost ? false : undefined
 }));
+if (config.adminHost) {
+  app.use((_req, res, next) => { res.set('Content-Security-Policy', `frame-ancestors 'self' https://${config.adminHost}`); next(); });
+}
 app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 
@@ -63,6 +68,30 @@ app.get(/^\/([a-z0-9-]+)\.html$/, (req, res, next) => {
   res.redirect(301, target + qs);
 });
 
+// ---------- Admin on its own subdomain (ADMIN_HOST) ----------
+// admin.example.com/login is served as /admin/login internally; example.com/admin/... redirects to the subdomain.
+// /api, /assets and /uploads work on both hosts (same server, database and uploads folder).
+if (config.adminHost) {
+  const shared = /^\/(api|assets|uploads|admin\/static)(\/|$)/;
+  app.use((req, res, next) => {
+    const onAdminHost = req.hostname?.toLowerCase() === config.adminHost;
+    const isAdminPath = /^\/admin(\/|$)/.test(req.path);
+    if (!onAdminHost) {
+      if (!isAdminPath || req.path.startsWith('/admin/static/')) return next();
+      const rest = req.originalUrl.slice('/admin'.length);
+      return res.redirect(301, `https://${config.adminHost}${rest.startsWith('/') ? rest : `/${rest}`}`);
+    }
+    if (shared.test(req.path)) return next();
+    if (req.path === '/robots.txt') return res.type('text/plain').send('User-agent: *\nDisallow: /\n');
+    if (isAdminPath) { // old bookmarks: admin.example.com/admin/x -> admin.example.com/x
+      const rest = req.originalUrl.slice('/admin'.length);
+      return res.redirect(301, rest.startsWith('/') ? rest : `/${rest}`);
+    }
+    req.url = `/admin${req.url}`;
+    next();
+  });
+}
+
 // ---------- SEO: old WordPress URLs, trailing slashes, robots.txt, sitemap.xml ----------
 app.use(seoRedirects);
 app.get('/robots.txt', robots);
@@ -82,7 +111,12 @@ function spa(prefix, dist) {
   app.use(prefix, (req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
     if (prefix === '/') return renderSpa(req, res, indexFile).catch(next);
-    res.set('X-Robots-Tag', 'noindex, nofollow').sendFile(indexFile);
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+    if (!config.adminHost) return res.sendFile(indexFile);
+    // On the admin subdomain, tell the admin where the public website lives (for "View website" links and the preview).
+    const html = fs.readFileSync(indexFile, 'utf8').replace('</head>',
+      `<script>window.__SITE_URL__=${JSON.stringify(siteUrl())};</script>\n</head>`);
+    res.set('Cache-Control', 'no-cache').type('html').send(html);
   });
 }
 spa('/admin', config.adminDist);

@@ -17,7 +17,10 @@ import { Roles, Users } from './pages/Access.jsx';
 import { Menus, Media, Settings, Activity, Profile } from './pages/Site.jsx';
 import './styles.css';
 
-const RESOURCE_ROUTES = ['doctors', 'departments', 'services', 'testimonials', 'faqs', 'gallery', 'directory', 'blog-categories'];
+// The admin runs at /admin on the main domain, or at the root of its own subdomain (server ADMIN_HOST).
+const ADMIN_BASE = /^\/admin(\/|$)/.test(window.location.pathname) ? '/admin' : '/';
+
+const RESOURCE_ROUTES =['doctors', 'departments', 'services', 'testimonials', 'faqs', 'gallery', 'directory', 'blog-categories'];
 
 /** Users without the dashboard permission land on the first screen they can use. */
 function Home() {
@@ -60,7 +63,7 @@ function App() {
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter basename="/admin">
+    <BrowserRouter basename={ADMIN_BASE}>
       <AuthProvider>
         <App />
         <ConfirmHost />

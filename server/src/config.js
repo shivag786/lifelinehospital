@@ -26,6 +26,9 @@ export const config = {
     email: env.ADMIN_EMAIL || 'admin@lifelinehospital.in',
     password: env.ADMIN_PASSWORD || 'Admin@12345'
   },
+  // Optional: serve the admin panel at the root of its own subdomain, e.g. admin.lifelinesuperspecialityhospital.com.
+  // Empty = admin stays at /admin on the main domain.
+  adminHost: String(env.ADMIN_HOST || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, ''),
   uploadDir: path.join(SERVER_ROOT, 'uploads'),
   legacyAssetsDir: path.join(PROJECT_ROOT, 'assets'),
   clientDist: path.join(PROJECT_ROOT, 'client', 'dist'),
