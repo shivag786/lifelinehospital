@@ -35,7 +35,7 @@ router.post('/', requirePermission('pages.create'), async (req, res) => {
     [title, slug, req.body.meta_title || title, req.body.meta_description || '', toBool(req.body.is_published ?? true), maxPos + 1]);
   // Every new page starts with a header so it never renders blank.
   await query('INSERT INTO page_sections (page_id, type, label, settings, position) VALUES (?,?,?,?,1)',
-    [r.insertId, 'page_header', 'Page header', JSON.stringify({ title, subtitle: '', image: '/assets/images/building.jpg' })]);
+    [r.insertId, 'page_header', 'Page header', JSON.stringify({ title, subtitle: '', image: '/assets/images/hospital-building.jpg' })]);
   await logActivity(req, 'create', 'pages', r.insertId, `Created page "${title}"`);
   res.status(201).json(await one('SELECT * FROM pages WHERE id = ?', [r.insertId]));
 });

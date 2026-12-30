@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react';
+import { t, dateLocale } from './i18n.js';
 
 export const SiteContext = createContext(null);
 export const useSite = () => useContext(SiteContext);
@@ -9,7 +10,7 @@ export function waNumber(site) {
 }
 
 export function waUrl(site, text) {
-  return `https://wa.me/${waNumber(site)}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${waNumber(site)}?text=${encodeURIComponent(t(text))}`;
 }
 
 export const telHref = (n) => `tel:${String(n || '').replace(/[^\d+]/g, '')}`;
@@ -34,4 +35,4 @@ export function pageTitle(site, title) {
   return title.includes('|') || title.includes('Lifeline') ? title : `${title}${seo.title_suffix || ''}`;
 }
 
-export const formatDate = (d) => (d ? new Date(String(d).replace(' ', 'T')).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+export const formatDate = (d) => (d ? new Date(String(d).replace(' ', 'T')).toLocaleDateString(dateLocale, { day: 'numeric', month: 'short', year: 'numeric' }) : '');

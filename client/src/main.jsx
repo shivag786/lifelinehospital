@@ -5,6 +5,7 @@ import { api } from './api.js';
 import { SiteContext } from './site.jsx';
 import Layout from './components/Layout.jsx';
 import { DynamicPage, ServicePage, BlogPostPage, Loading } from './pages/pages.jsx';
+import { loadLanguage } from './i18n.js';
 import './extra.css';
 
 function App() {
@@ -36,4 +37,5 @@ function App() {
   );
 }
 
-createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>);
+// The Hindi dictionary (when selected) must be ready before the first render.
+loadLanguage().then(() => createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>));

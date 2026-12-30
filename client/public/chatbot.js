@@ -12,6 +12,18 @@
   var D = window.LL;
   if (!D) return;
 
+  // Hindi website: texts are looked up in the dictionary passed by the site (client/src/hi.json). {0}, {1}… are filled in.
+  var HI = D.lang === 'hi';
+  function T(text) {
+    var args = arguments, out = (D.dict && D.dict[text]) || text;
+    return out.replace(/\{(\d)\}/g, function (m, n) { return args[+n + 1] == null ? '' : args[+n + 1]; });
+  }
+  // Appointment requests reach reception with the English department / service / doctor name.
+  var toEnglish = {};
+  [D.departments, D.services].forEach(function (list) { list.forEach(function (x) { if (x.en) toEnglish[x.name] = x.en; }); });
+  D.doctors.forEach(function (d) { toEnglish[d.name + ' (' + d.spec + ')'] = (d.en || d.name) + ' (' + (d.specEn || d.spec) + ')'; toEnglish[d.name] = d.en || d.name; });
+  function EN(name) { return toEnglish[name] || name; }
+
   var API = '/api/public/chat';
   var STORE = 'll_chat';
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -29,7 +41,7 @@
       body: body ? JSON.stringify(body) : undefined
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (data) {
-        if (!r.ok) { var e = new Error(data.error || 'Something went wrong'); e.status = r.status; throw e; }
+        if (!r.ok) { var e = new Error(T(data.error || 'Something went wrong')); e.status = r.status; throw e; }
         return data;
       });
     });
@@ -39,22 +51,22 @@
   var launcher = document.createElement('button');
   launcher.className = 'chat-launcher';
   launcher.type = 'button';
-  launcher.setAttribute('aria-label', 'Open chat');
+  launcher.setAttribute('aria-label', T('Open chat'));
   launcher.setAttribute('aria-expanded', 'false');
 
   var win = document.createElement('div');
   win.className = 'chat-window';
   win.setAttribute('role', 'dialog');
-  win.setAttribute('aria-label', 'Chat with Lifeline Hospital');
+  win.setAttribute('aria-label', T('Chat with Lifeline Hospital'));
   win.innerHTML =
     '<div class="chat-head"><div class="av"><i class="bi bi-heart-pulse-fill"></i><span class="pres-dot"></span></div>' +
-    '<div class="who"><strong>Lifeline Reception</strong><small class="presence">Connecting…</small></div>' +
-    '<a class="head-btn" href="' + telLink(D.phone) + '" aria-label="Call reception" title="Call reception"><i class="bi bi-telephone-fill"></i></a>' +
+    '<div class="who"><strong>' + T('Lifeline Reception') + '</strong><small class="presence">' + T('Connecting…') + '</small></div>' +
+    '<a class="head-btn" href="' + telLink(D.phone) + '" aria-label="' + T('Call reception') + '" title="' + T('Call reception') + '"><i class="bi bi-telephone-fill"></i></a>' +
     '<button type="button" class="head-btn chat-close" aria-label="Close chat" title="Close"><i class="bi bi-chevron-down"></i></button></div>' +
     '<div class="chat-body" aria-live="polite"></div>' +
-    '<form class="chat-input"><textarea rows="1" placeholder="Type your message…" aria-label="Type your message" maxlength="1000"></textarea>' +
+    '<form class="chat-input"><textarea rows="1" placeholder="' + T('Type your message…') + '" aria-label="' + T('Type your message…') + '" maxlength="1000"></textarea>' +
     '<button type="submit" aria-label="Send"><i class="bi bi-send-fill"></i></button></form>' +
-    '<div class="chat-foot"><span class="em-dot"></span>Emergency 24x7: <a href="' + telLink(D.emergency) + '">' + esc(D.emergency || '') + '</a></div>';
+    '<div class="chat-foot"><span class="em-dot"></span>' + T('Emergency 24x7:') + ' <a href="' + telLink(D.emergency) + '">' + esc(D.emergency || '') + '</a></div>';
 
   document.body.appendChild(launcher);
   document.body.appendChild(win);
@@ -79,15 +91,15 @@
     launcher.innerHTML = open
       ? '<span class="ico"><i class="bi bi-chevron-down"></i></span>'
       : '<span class="ico"><i class="bi bi-chat-heart-fill"></i>' + (unread ? '<span class="badge-count">' + unread + '</span>' : '') + '</span>' +
-        '<span class="lbl">' + (unread ? 'New reply' : (me.token ? 'Continue chat' : 'Chat with us')) +
-        '<small>' + (live.online ? 'Reception online' : 'We reply quickly') + '</small></span>';
+        '<span class="lbl">' + T(unread ? 'New reply' : (me.token ? 'Continue chat' : 'Chat with us')) +
+        '<small>' + T(live.online ? 'Reception online' : 'We reply quickly') + '</small></span>';
   }
   function setPresence() {
     win.classList.toggle('is-away', live.enabled && !live.online);
     if (!win.classList.contains('open')) setLauncher();
-    presence.textContent = !live.enabled ? 'Assistant · replies instantly'
+    presence.textContent = T(!live.enabled ? 'Assistant · replies instantly'
       : live.online ? 'Online now · replies in minutes'
-        : 'Away · we will reply soon';
+        : 'Away · we will reply soon');
   }
   function toggle(open) {
     win.classList.toggle('open', open);
@@ -137,7 +149,7 @@
   function scroll() { body.scrollTop = body.scrollHeight; }
   function time(at) {
     var d = at ? new Date(String(at).replace(' ', 'T')) : new Date();
-    return isNaN(d) ? '' : d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+    return isNaN(d) ? '' : d.toLocaleTimeString(HI ? 'hi-IN' : 'en-IN', { hour: 'numeric', minute: '2-digit' });
   }
   // Each message sits in a row; consecutive messages from the same sender are grouped (one avatar, tighter spacing).
   var lastKey = '';
@@ -167,11 +179,11 @@
     return m;
   }
   function userMsg(text, at) { return bubble('user', text, { at: at }); }
-  function agentMsg(text, name, at) { return bubble('agent', text, { who: (name || 'Reception') + ' · Reception', name: name, at: at }); }
+  function agentMsg(text, name, at) { return bubble('agent', text, { who: (name || T('Reception')) + ' · ' + T('Reception'), name: name, at: at }); }
   function systemMsg(text) {
     var m = document.createElement('div');
     m.className = 'msg-system';
-    m.textContent = text;
+    m.textContent = T(text);
     body.appendChild(m); lastKey = ''; scroll();
   }
   // Assistant HTML is built only from trusted strings or escaped user input.
@@ -220,7 +232,7 @@
   function liveChip(label, message, topic) {
     return { label: label, icon: 'bi-chat-heart', primary: true, silent: true, action: function () { connect(message, topic); } };
   }
-  var talkChip = function () { return liveChip('Talk to reception', '', ''); };
+  var talkChip = function () { return liveChip(T('Talk to reception'), '', ''); };
 
   function renderServerMessage(m) {
     if (live.rendered[m.id]) return;
@@ -236,7 +248,7 @@
     } else if (m.sender === 'system') {
       systemMsg(m.body);
     } else {
-      bubble('bot', m.body, { at: m.at });
+      bubble('bot', T(m.body), { at: m.at });
     }
   }
 
@@ -244,13 +256,13 @@
   function connect(message, topic, opts) {
     opts = opts || {};
     message = (message || '').trim();
-    if (!live.enabled) return whatsappFallback(message || (topic ? 'I would like to know about ' + topic : ''));
+    if (!live.enabled) return whatsappFallback(message || (topic ? T('I would like to know about {0}', topic) : ''));
     if (message && !opts.rendered) userMsg(message);
     if (message) live.pending.push(message);
     if (me.token) {
       if (opts.appointment) request('POST', '/' + me.token + '/appointment', opts.appointment).then(function () { schedule(0); }).catch(showError);
       if (message) sendLive(message);
-      else if (!opts.appointment) bot('You are connected with our reception team. Please type your message below.');
+      else if (!opts.appointment) bot(T('You are connected with our reception team. Please type your message below.'));
       return;
     }
     afterDetails = function () {
@@ -261,7 +273,7 @@
         me.token = r.token; saveStore();
         live.online = r.online; setPresence(); setLauncher();
         r.messages.forEach(renderServerMessage);
-        input.placeholder = 'Type your message…';
+        input.placeholder = T('Type your message…');
         schedule(2500);
       }).catch(function (e) { live.pending = []; showError(e); });
     };
@@ -272,20 +284,20 @@
     if (me.name && me.phone) { var go = afterDetails; afterDetails = null; return go(); }
     if (!me.name) {
       state = 'c-name';
-      return bot('Sure! Before I connect you to our reception team, may I know your <strong>name</strong>?');
+      return bot(T('Sure! Before I connect you to our reception team, may I know your <strong>name</strong>?'));
     }
     state = 'c-phone';
-    bot('Thank you, ' + esc(me.name.split(' ')[0]) + '. Your <strong>mobile number</strong>, please? Our team will call you if the chat gets disconnected.');
+    bot(T('Thank you, {0}. Your <strong>mobile number</strong>, please? Our team will call you if the chat gets disconnected.', esc(me.name.split(' ')[0])));
   }
   function detailsStep(text) {
     if (state === 'c-name') {
-      if (text.length < 2) return bot('Please enter your name.');
+      if (text.length < 2) return bot(T('Please enter your name.'));
       me.name = text; saveStore();
       return askDetails();
     }
     if (state === 'c-phone') {
       var digits = text.replace(/\D/g, '');
-      if (digits.length < 10 || digits.length > 13) return bot('That doesn\'t look like a valid mobile number. Please enter a 10-digit number.');
+      if (digits.length < 10 || digits.length > 13) return bot(T('That doesn\'t look like a valid mobile number. Please enter a 10-digit number.'));
       me.phone = text; saveStore(); state = null;
       return askDetails();
     }
@@ -298,12 +310,12 @@
       if (i > -1) live.pending.splice(i, 1);
       schedule(1200);
     }).catch(function (e) {
-      if (e.status === 404) { forget(); return bot('That chat has expired. Let\'s start a new one.', [liveChip('Send my message again', text, '')]); }
+      if (e.status === 404) { forget(); return bot(T('That chat has expired. Let\'s start a new one.'), [liveChip(T('Send my message again'), text, '')]); }
       showError(e);
     });
   }
   function showError(e) {
-    bot('Sorry, the message could not be sent (' + esc(e.message) + '). Please try again, or call us on <a href="' + telLink(D.phone) + '">' + esc(D.phone) + '</a>.');
+    bot(T('Sorry, the message could not be sent ({0}). Please try again, or call us on {1}.', esc(e.message), '<a href="' + telLink(D.phone) + '">' + esc(D.phone) + '</a>'));
   }
   function forget() {
     me.token = null; saveStore();
@@ -321,7 +333,7 @@
       live.online = r.online; setPresence();
       r.messages.forEach(renderServerMessage);
       if (r.status === 'closed' && live.status !== 'closed' && live.loaded) {
-        renderChips([{ label: 'Start a new chat', icon: 'bi-plus-circle', silent: true, action: function () { forget(); body.innerHTML = ''; greet(); } }, menuChip]);
+        renderChips([{ label: T('Start a new chat'), icon: 'bi-plus-circle', silent: true, action: function () { forget(); body.innerHTML = ''; greet(); } }, menuChip]);
       }
       live.status = r.status; live.loaded = true;
     }).catch(function (e) { if (e.status === 404) forget(); }).then(function () { schedule(); });
@@ -341,8 +353,8 @@
   }
 
   function whatsappFallback(text) {
-    bot('Our team will help you on WhatsApp.<br><a class="btn btn-wa btn-sm" href="' + waLink('Hello Lifeline Hospital, ' + (text || 'I need some help.')) +
-      '" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Open WhatsApp</a>', [menuChip]);
+    bot(T('Our team will help you on WhatsApp.') + '<br><a class="btn btn-wa btn-sm" href="' + waLink(T('Hello Lifeline Hospital') + ', ' + (text || T('I need some help.'))) +
+      '" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>' + T('Open WhatsApp') + '</a>', [menuChip]);
   }
 
   // ---------------------------------------------------------------- Start
@@ -355,7 +367,7 @@
         if (r.name && !me.name) { me.name = r.name; me.phone = r.phone; saveStore(); }
         r.messages.forEach(renderServerMessage);
         live.loaded = true;
-        if (r.status === 'closed') renderChips([{ label: 'Start a new chat', icon: 'bi-plus-circle', silent: true, action: function () { forget(); body.innerHTML = ''; greet(); } }, menuChip]);
+        if (r.status === 'closed') renderChips([{ label: T('Start a new chat'), icon: 'bi-plus-circle', silent: true, action: function () { forget(); body.innerHTML = ''; greet(); } }, menuChip]);
         schedule();
       }).catch(function () { forget(); greet(); });
       return;
@@ -365,16 +377,16 @@
   /** Welcome screen: greeting card with the four main actions as tiles, then the other topics as chips. */
   function greet() {
     clearChips(); lastKey = '';
-    var text = (live.welcome || 'Welcome to Lifeline Superspeciality Hospital & Heart Centre, Jhansi. How can we help you today?')
-      .replace(/^\s*namaste[!,.\s]*/i, '');
+    var text = T((live.welcome || 'Welcome to Lifeline Superspeciality Hospital & Heart Centre, Jhansi. How can we help you today?')
+      .replace(/^\s*namaste[!,.\s]*/i, ''));
     var hero = document.createElement('div');
     hero.className = 'chat-hero';
-    hero.innerHTML = '<div class="hello">Namaste &#128591;</div><p>' + esc(text) + ' Type your question below or pick an option.</p><div class="cw-grid"></div>';
+    hero.innerHTML = '<div class="hello">' + T('Namaste') + ' &#128591;</div><p>' + esc(text) + ' ' + T('Type your question below or pick an option.') + '</p><div class="cw-grid"></div>';
     var cards = [
-      { label: 'Talk to reception', sub: live.online ? 'Online now, chat live' : 'Leave us a message', icon: 'bi-chat-heart-fill', tone: 'primary', run: function () { connect('', ''); } },
-      { label: 'Book appointment', sub: 'Pick department & day', icon: 'bi-calendar2-heart-fill', echo: true, run: startBooking },
-      { label: 'Find a doctor', sub: D.doctors.length + ' specialists', icon: 'bi-person-badge-fill', echo: true, run: askDoctor },
-      { label: 'Emergency', sub: '24x7 numbers & ambulance', icon: 'bi-telephone-plus-fill', tone: 'danger', echo: true, run: emergency }
+      { label: T('Talk to reception'), sub: T(live.online ? 'Online now, chat live' : 'Leave us a message'), icon: 'bi-chat-heart-fill', tone: 'primary', run: function () { connect('', ''); } },
+      { label: T('Book appointment'), sub: T('Pick department & day'), icon: 'bi-calendar2-heart-fill', echo: true, run: startBooking },
+      { label: T('Find a doctor'), sub: T('{0} specialists', D.doctors.length), icon: 'bi-person-badge-fill', echo: true, run: askDoctor },
+      { label: T('Emergency'), sub: T('24x7 numbers & ambulance'), icon: 'bi-telephone-plus-fill', tone: 'danger', echo: true, run: emergency }
     ];
     var grid = hero.querySelector('.cw-grid');
     cards.forEach(function (c) {
@@ -387,88 +399,88 @@
     });
     body.appendChild(hero);
     renderChips([
-      { label: 'Our services', icon: 'bi-clipboard2-pulse', action: showServices },
-      { label: 'Departments', icon: 'bi-diagram-3', action: showDepartments },
-      { label: 'Ayushman & insurance', icon: 'bi-shield-check', action: ayushman },
-      { label: 'Location & timings', icon: 'bi-geo-alt', action: location_ }
+      { label: T('Our services'), icon: 'bi-clipboard2-pulse', action: showServices },
+      { label: T('Departments'), icon: 'bi-diagram-3', action: showDepartments },
+      { label: T('Ayushman & insurance'), icon: 'bi-shield-check', action: ayushman },
+      { label: T('Location & timings'), icon: 'bi-geo-alt', action: location_ }
     ]);
     body.scrollTop = 0;
   }
 
   // ---------------------------------------------------------------- Assistant flows
-  var menuChip = { label: 'Main menu', icon: 'bi-grid', action: function () { state = null; mainMenu(); } };
-  function mainMenu() { bot('What would you like help with?', mainChips()); }
+  var menuChip = { label: T('Main menu'), icon: 'bi-grid', action: function () { state = null; mainMenu(); } };
+  function mainMenu() { bot(T('What would you like help with?'), mainChips()); }
   function mainChips() {
     return [
       talkChip(),
-      { label: 'Book appointment', icon: 'bi-calendar2-heart', action: startBooking },
-      { label: 'Our services', icon: 'bi-clipboard2-pulse', action: showServices },
-      { label: 'Departments', icon: 'bi-diagram-3', action: showDepartments },
-      { label: 'Find a doctor', icon: 'bi-person-badge', action: askDoctor },
-      { label: 'Emergency / Ambulance', icon: 'bi-telephone-plus', action: emergency },
-      { label: 'Ayushman & insurance', icon: 'bi-shield-check', action: ayushman },
-      { label: 'Location & timings', icon: 'bi-geo-alt', action: location_ }
+      { label: T('Book appointment'), icon: 'bi-calendar2-heart', action: startBooking },
+      { label: T('Our services'), icon: 'bi-clipboard2-pulse', action: showServices },
+      { label: T('Departments'), icon: 'bi-diagram-3', action: showDepartments },
+      { label: T('Find a doctor'), icon: 'bi-person-badge', action: askDoctor },
+      { label: T('Emergency / Ambulance'), icon: 'bi-telephone-plus', action: emergency },
+      { label: T('Ayushman & insurance'), icon: 'bi-shield-check', action: ayushman },
+      { label: T('Location & timings'), icon: 'bi-geo-alt', action: location_ }
     ];
   }
 
   function emergency() {
     state = null;
-    bot('&#128680; <strong>For a medical emergency, please call immediately:</strong><br>' +
-      '<a href="' + telLink(D.emergency) + '">Emergency: ' + esc(D.emergency) + '</a><br>' +
-      '<a href="tel:+919151555179">Cardiac surgery emergency: +91 9151555179</a><br>' +
-      '<a href="' + telLink(D.ambulance) + '">Ambulance: ' + esc(D.ambulance) + '</a><br><br>Our emergency department and ICU are open 24x7.',
-      [{ label: 'Call emergency', href: telLink(D.emergency) }, { label: 'Call ambulance', href: telLink(D.ambulance) }, talkChip(), menuChip]);
+    bot('&#128680; <strong>' + T('For a medical emergency, please call immediately:') + '</strong><br>' +
+      '<a href="' + telLink(D.emergency) + '">' + T('Emergency') + ': ' + esc(D.emergency) + '</a><br>' +
+      '<a href="tel:+919151555179">' + T('Cardiac surgery emergency') + ': +91 9151555179</a><br>' +
+      '<a href="' + telLink(D.ambulance) + '">' + T('Ambulance') + ': ' + esc(D.ambulance) + '</a><br><br>' + T('Our emergency department and ICU are open 24x7.'),
+      [{ label: T('Call emergency'), href: telLink(D.emergency) }, { label: T('Call ambulance'), href: telLink(D.ambulance) }, talkChip(), menuChip]);
   }
 
   function ayushman() {
     state = null;
-    bot('Yes, we accept the <strong>Ayushman Bharat (PM-JAY) card</strong> for cashless treatment, as well as major health insurance and TPA cashless claims.<br><br>TPA / cashless desk: <a href="tel:+917518910666">+91 7518910666</a>',
-      [liveChip('Check my eligibility', 'I would like to check if my treatment is covered under Ayushman Card / insurance.', 'Ayushman / insurance'), menuChip]);
+    bot(T('Yes, we accept the <strong>Ayushman Bharat (PM-JAY) card</strong> for cashless treatment, as well as major health insurance and TPA cashless claims.') + '<br><br>' + T('TPA / cashless desk:') + ' <a href="tel:+917518910666">+91 7518910666</a>',
+      [liveChip(T('Check my eligibility'), T('I would like to check if my treatment is covered under Ayushman Card / insurance.'), 'Ayushman / insurance'), menuChip]);
   }
 
   function location_() {
     state = null;
-    bot('&#128205; ' + esc(D.address) + '<br>&#128336; Open <strong>24 hours, 7 days a week</strong>.<br>Ample parking is available.<br>' +
-      '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Lifeline Superspeciality Hospital Jhansi') + '" target="_blank" rel="noopener">Open in Google Maps</a>',
-      [{ label: 'Call reception', href: telLink(D.phone) }, talkChip(), menuChip]);
+    bot('&#128205; ' + esc(D.address) + '<br>&#128336; ' + T('Open <strong>24 hours, 7 days a week</strong>.') + '<br>' + T('Ample parking is available.') + '<br>' +
+      '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Lifeline Superspeciality Hospital Jhansi') + '" target="_blank" rel="noopener">' + T('Open in Google Maps') + '</a>',
+      [{ label: T('Call reception'), href: telLink(D.phone) }, talkChip(), menuChip]);
   }
 
   function showServices() {
     state = null;
     var chips = D.services.map(function (s) { return { label: s.name, action: function () { serviceInfo(s); } }; });
     chips.push(menuChip);
-    bot('We offer these services. Tap one to learn more:', chips);
+    bot(T('We offer these services. Tap one to learn more:'), chips);
   }
   function serviceInfo(s) {
     state = null;
     bot('<strong>' + esc(s.name) + '</strong><br>' + esc(s.desc),
-      [liveChip('Ask reception about this', 'I would like to know more about ' + s.name + ' (cost, timing, preparation).', s.name),
-        { label: 'Book appointment for this', action: function () { startBooking(s.name); } },
-        { label: 'Read more', href: s.url }, { label: 'Other services', action: showServices }, menuChip]);
+      [liveChip(T('Ask reception about this'), T('I would like to know more about {0} (cost, timing, preparation).', s.name), EN(s.name)),
+        { label: T('Book appointment for this'), action: function () { startBooking(s.name); } },
+        { label: T('Read more'), href: s.url }, { label: T('Other services'), action: showServices }, menuChip]);
   }
 
   function showDepartments() {
     state = null;
     var chips = D.departments.map(function (d) { return { label: d.name, action: function () { deptInfo(d); } }; });
     chips.push(menuChip);
-    bot('Our specialities. Tap one to know more:', chips);
+    bot(T('Our specialities. Tap one to know more:'), chips);
   }
   function deptInfo(d) {
     state = null;
     bot('<strong>' + esc(d.name) + '</strong><br>' + esc(d.desc),
-      [liveChip('Ask reception', 'I have a question about the ' + d.name + ' department.', d.name),
-        { label: 'Book appointment', action: function () { startBooking(d.name); } }, { label: 'Find a doctor', action: askDoctor }, menuChip]);
+      [liveChip(T('Ask reception'), T('I have a question about the {0} department.', d.name), EN(d.name)),
+        { label: T('Book appointment'), action: function () { startBooking(d.name); } }, { label: T('Find a doctor'), action: askDoctor }, menuChip]);
   }
 
   function askDoctor() {
     state = 'doctor';
-    bot('Please type the <strong>doctor\'s name</strong> or a <strong>speciality</strong> (e.g. "cardiology", "Praveen Jain", "ENT").', [{ label: 'See all doctors', href: '/doctors' }, menuChip]);
+    bot(T('Please type the <strong>doctor\'s name</strong> or a <strong>speciality</strong> (e.g. "cardiology", "Praveen Jain", "ENT").'), [{ label: T('See all doctors'), href: '/doctors' }, menuChip]);
   }
   function findDoctors(q) {
-    q = q.toLowerCase().replace(/^dr\.?\s*/, '').trim();
+    q = q.toLowerCase().replace(/^(dr|डॉ)\.?\s*/, '').trim();
     var aliases = expand(q);
     return D.doctors.filter(function (d) {
-      var hay = (d.name + ' ' + d.spec).toLowerCase().replace(/\./g, '');
+      var hay = (d.name + ' ' + d.spec + ' ' + (d.en || '') + ' ' + (d.specEn || '')).toLowerCase().replace(/\./g, '');
       var qq = q.replace(/\./g, '');
       return hay.indexOf(qq) > -1 || aliases.some(function (a) { return hay.indexOf(a) > -1; }) ||
         qq.split(/\s+/).filter(function (w) { return w.length > 3; }).some(function (w) { return hay.indexOf(w) > -1; });
@@ -476,41 +488,44 @@
   }
   function showDoctors(list) {
     state = null;
-    var html = 'I found ' + list.length + ' doctor' + (list.length > 1 ? 's' : '') + ':';
+    var html = list.length > 1 ? T('I found {0} doctors:', list.length) : T('I found 1 doctor:');
     list.slice(0, 5).forEach(function (d) {
       html += '<div class="mt-2"><strong>' + esc(d.name) + '</strong><br><small class="text-muted">' + esc(d.spec) + ' &middot; ' + esc(d.qual) + '</small></div>';
     });
-    if (list.length > 5) html += '<div class="mt-2"><a href="/doctors">See all ' + list.length + ' results</a></div>';
+    if (list.length > 5) html += '<div class="mt-2"><a href="/doctors">' + T('See all {0} results', list.length) + '</a></div>';
     var chips = list.slice(0, 3).map(function (d) {
-      return { label: 'Book with ' + d.name, action: function () { startBooking(d.name + ' (' + d.spec + ')'); } };
+      return { label: T('Book with {0}', d.name), action: function () { startBooking(d.name + ' (' + d.spec + ')'); } };
     });
-    bot(html, chips.concat([liveChip('Ask about timings', 'What are the OPD timings of ' + list[0].name + '?', list[0].name), { label: 'Search again', action: askDoctor }, menuChip]));
+    bot(html, chips.concat([liveChip(T('Ask about timings'), T('What are the OPD timings of {0}?', list[0].name), EN(list[0].name)), { label: T('Search again'), action: askDoctor }, menuChip]));
   }
 
   // Appointment: name -> phone -> department -> day -> sent to reception (appears in Admin -> Live chat + Appointments)
+  function bookIntro() {
+    return (booking.topic ? T('Sure, let\'s book your appointment for <strong>{0}</strong>.', esc(booking.topic)) : T('Sure, let\'s book your appointment.')) + ' &#128203;';
+  }
   function startBooking(topic) {
     booking = { topic: typeof topic === 'string' ? topic : '' };
     if (me.name && me.phone) {
       booking.name = me.name; booking.phone = me.phone;
-      bot('Sure, let\'s book your appointment' + (booking.topic ? ' for <strong>' + esc(booking.topic) + '</strong>' : '') + '. &#128203;<br>Is it for <strong>' + esc(me.name) + '</strong>?',
-        [{ label: 'Yes', action: function () { booking.topic ? askDay() : askDept(); } },
-          { label: 'Someone else', action: function () { state = 'b-name'; bot('What is the <strong>patient\'s name</strong>?'); } }]);
+      bot(bookIntro() + '<br>' + T('Is it for <strong>{0}</strong>?', esc(me.name)),
+        [{ label: T('Yes'), action: function () { booking.topic ? askDay() : askDept(); } },
+          { label: T('Someone else'), action: function () { state = 'b-name'; bot(T('What is the <strong>patient\'s name</strong>?')); } }]);
       return;
     }
     state = 'b-name';
-    bot('Sure, let\'s book your appointment' + (booking.topic ? ' for <strong>' + esc(booking.topic) + '</strong>' : '') + '. &#128203;<br>What is the <strong>patient\'s name</strong>?', [menuChip]);
+    bot(bookIntro() + '<br>' + T('What is the <strong>patient\'s name</strong>?'), [menuChip]);
   }
   function bookingStep(text) {
     if (state === 'b-name') {
-      if (text.length < 2) return bot('Please enter the patient\'s full name.');
+      if (text.length < 2) return bot(T('Please enter the patient\'s full name.'));
       booking.name = text;
       if (me.phone) { booking.phone = me.phone; return booking.topic ? askDay() : askDept(); }
       state = 'b-phone';
-      return bot('Thank you. What is your <strong>mobile number</strong>?');
+      return bot(T('Thank you. What is your <strong>mobile number</strong>?'));
     }
     if (state === 'b-phone') {
       var digits = text.replace(/\D/g, '');
-      if (digits.length < 10 || digits.length > 13) return bot('That doesn\'t look like a valid mobile number. Please enter a 10-digit number.');
+      if (digits.length < 10 || digits.length > 13) return bot(T('That doesn\'t look like a valid mobile number. Please enter a 10-digit number.'));
       booking.phone = text;
       return booking.topic ? askDay() : askDept();
     }
@@ -520,19 +535,19 @@
   function askDept() {
     state = 'b-dept';
     var chips = D.departments.map(function (d) { return { label: d.name, action: function () { booking.topic = d.name; askDay(); } }; });
-    chips.unshift({ label: 'Not sure / General', action: function () { booking.topic = 'General consultation'; askDay(); } });
-    bot('Which <strong>department</strong> do you need? Tap one or type it.', chips);
+    chips.unshift({ label: T('Not sure / General'), action: function () { booking.topic = T('General consultation'); askDay(); } });
+    bot(T('Which <strong>department</strong> do you need? Tap one or type it.'), chips);
   }
   function askDay() {
     state = 'b-day';
     var fmt = function (offset) {
       var d = new Date(); d.setDate(d.getDate() + offset);
-      return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+      return d.toLocaleDateString(HI ? 'hi-IN' : 'en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
     };
-    bot('When would you like to visit? Tap an option or type a date.', [
-      { label: 'Today (' + fmt(0) + ')', action: function () { booking.day = 'Today, ' + fmt(0); confirmBooking(); } },
-      { label: 'Tomorrow (' + fmt(1) + ')', action: function () { booking.day = 'Tomorrow, ' + fmt(1); confirmBooking(); } },
-      { label: 'Earliest available', action: function () { booking.day = 'Earliest available'; confirmBooking(); } }
+    bot(T('When would you like to visit? Tap an option or type a date.'), [
+      { label: T('Today ({0})', fmt(0)), action: function () { booking.day = T('Today, {0}', fmt(0)); confirmBooking(); } },
+      { label: T('Tomorrow ({0})', fmt(1)), action: function () { booking.day = T('Tomorrow, {0}', fmt(1)); confirmBooking(); } },
+      { label: T('Earliest available'), action: function () { booking.day = T('Earliest available'); confirmBooking(); } }
     ]);
   }
   function confirmBooking() {
@@ -540,16 +555,16 @@
     if (!me.name) me.name = booking.name;
     if (!me.phone) me.phone = booking.phone;
     saveStore();
-    bot('&#9989; Thank you! Your appointment request has been sent to our reception:<br><strong>Patient:</strong> ' + esc(booking.name) +
-      '<br><strong>Phone:</strong> ' + esc(booking.phone) + '<br><strong>For:</strong> ' + esc(booking.topic) + '<br><strong>When:</strong> ' + esc(booking.day) +
-      '<br><br>They will confirm your slot here in this chat or call you.');
-    var appt = { department: booking.topic, day: booking.day, patient: booking.name, phone: booking.phone };
+    bot('&#9989; ' + T('Thank you! Your appointment request has been sent to our reception:') + '<br><strong>' + T('Patient') + ':</strong> ' + esc(booking.name) +
+      '<br><strong>' + T('Phone') + ':</strong> ' + esc(booking.phone) + '<br><strong>' + T('For') + ':</strong> ' + esc(booking.topic) + '<br><strong>' + T('When') + ':</strong> ' + esc(booking.day) +
+      '<br><br>' + T('They will confirm your slot here in this chat or call you.'));
+    var appt = { department: EN(booking.topic), day: booking.day, patient: booking.name, phone: booking.phone };
     if (!live.enabled) {
-      return whatsappFallback(['I would like to book an appointment.', 'Name: ' + booking.name, 'Phone: ' + booking.phone,
-        'Department / Service: ' + booking.topic, 'Preferred day: ' + booking.day].join('\n'));
+      return whatsappFallback([T('I would like to book an appointment.'), T('Name') + ': ' + booking.name, T('Phone') + ': ' + booking.phone,
+        T('Department / Service') + ': ' + booking.topic, T('Preferred day') + ': ' + booking.day].join('\n'));
     }
-    var note = booking.name !== me.name ? 'Appointment for ' + booking.name + ' (' + booking.phone + ')' : '';
-    connect(note, booking.topic, { appointment: appt });
+    var note = booking.name !== me.name ? T('Appointment for {0} ({1})', booking.name, booking.phone) : '';
+    connect(note, EN(booking.topic), { appointment: appt });
   }
 
   // ---------------------------------------------------------------- Free-text understanding (only before a chat starts)
@@ -567,14 +582,24 @@
     [/spine|neurosurg/, 'Neurosurgery'], [/bone|joint|fracture|knee|ortho|back pain/, 'Orthopaedics'],
     [/hernia|gall|appendix|laparo|piles|surgery/, 'General & Laparoscopic Surgery'], [/fever|diabetes|sugar|thyroid|physician/, 'General Medicine'],
     [/pregnan|gyn|women|delivery|period/, 'Gynaecology & Obstetrics'], [/physio|rehab/, 'Physiotherapy'],
-    [/mental|stress|anxiety|depress|psych/, 'Psychology & Psychiatry'], [/icu|critical|anaesth|anesth/, 'Anaesthesia & Critical Care']
+    [/mental|stress|anxiety|depress|psych/, 'Psychology & Psychiatry'], [/icu|critical|anaesth|anesth/, 'Anaesthesia & Critical Care'],
+    // Hindi
+    [/बाईपास|बायपास|वाल्व/, 'Open Heart Bypass Surgery'], [/एंजियोप्लास्टी|स्टेंट|ब्लॉकेज/, 'Angioplasty'], [/एंजियोग्राफी/, 'Angiography'],
+    [/पेसमेकर/, 'Pacemaker'], [/ईको|इको/, '2D Echo Color Doppler'], [/सीटी/, 'CT Scan'], [/एमआरआई/, 'MRI'], [/एक्स-?\s?रे/, 'X-Ray'],
+    [/अल्ट्रासाउंड|सोनोग्राफी/, 'Ultrasound'], [/एंडोस्कोपी/, 'Endoscopy'], [/कोलोनोस्कोपी/, 'Colonoscopy'], [/डायलिसिस/, 'Dialysis'],
+    [/फेफड़|साँस|सांस|दमा|अस्थमा/, 'Pulmonary Function Test'], [/दिल|हृदय|हार्ट|ब्लड प्रेशर|बीपी/, 'Cardiology'], [/बच्च|शिशु/, 'Child Disease (Paediatrics)'],
+    [/पेशाब|पथरी|प्रोस्टेट/, 'Urology'], [/किडनी|गुर्द/, 'Nephrology'], [/पेट|लिवर|गैस|एसिडिटी/, 'Gastroenterology'], [/कान|नाक|गला|गले/, 'E.N.T.'],
+    [/दिमाग|मस्तिष्क|लकवा|मिर्गी|सिर ?दर्द|माइग्रेन/, 'Neurology'], [/हड्डी|जोड़|घुटन|फ्रैक्चर|कमर/, 'Orthopaedics'], [/हर्निया|अपेंडिक्स|बवासीर/, 'General & Laparoscopic Surgery'],
+    [/बुखार|शुगर|डायबिटीज|मधुमेह|थायरॉ?इड/, 'General Medicine'], [/गर्भ|महिला|डिलीवरी|प्रसव|माहवारी/, 'Gynaecology & Obstetrics'], [/तनाव|अवसाद|डिप्रेशन|मानसिक/, 'Psychology & Psychiatry']
   ];
   var SPEC_WORDS = { cardio: ['cardio'], heart: ['cardio'], ent: ['e.n.t'], child: ['paediatric'], kid: ['paediatric'], bone: ['orthopaed'], ortho: ['orthopaed'],
-    skin: ['dermatolog'], eye: ['ophthalm'], women: ['gynaec'], gyn: ['gynaec'], brain: ['neuro'], kidney: ['urolog'], stomach: ['gastro'], mental: ['psych'] };
+    skin: ['dermatolog'], eye: ['ophthalm'], women: ['gynaec'], gyn: ['gynaec'], brain: ['neuro'], kidney: ['urolog'], stomach: ['gastro'], mental: ['psych'],
+    'हृदय': ['cardio'], 'दिल': ['cardio'], 'हार्ट': ['cardio'], 'बच्च': ['paediatric'], 'हड्डी': ['orthopaed'], 'त्वचा': ['dermatolog'], 'आँख': ['ophthalm'], 'आंख': ['ophthalm'],
+    'महिला': ['gynaec'], 'दिमाग': ['neuro'], 'किडनी': ['urolog'], 'पेट': ['gastro'], 'कान': ['e.n.t'], 'नाक': ['e.n.t'] };
   function expand(q) {
     var out = [];
     Object.keys(SPEC_WORDS).forEach(function (k) {
-      if (new RegExp('\\b' + k + (k === 'ent' ? '\\b' : '')).test(q)) out = out.concat(SPEC_WORDS[k]);
+      if (/^[a-z]/.test(k) ? new RegExp('\\b' + k + (k === 'ent' ? '\\b' : '')).test(q) : q.indexOf(k) > -1) out = out.concat(SPEC_WORDS[k]);
     });
     return out;
   }
@@ -582,9 +607,9 @@
     for (var i = 0; i < ALIASES.length; i++) {
       if (ALIASES[i][0].test(t)) {
         var name = ALIASES[i][1];
-        var s = D.services.filter(function (x) { return x.name === name; })[0];
+        var s = D.services.filter(function (x) { return (x.en || x.name) === name; })[0];
         if (s) return s.name;
-        var d = D.departments.filter(function (x) { return x.name === name; })[0];
+        var d = D.departments.filter(function (x) { return (x.en || x.name) === name; })[0];
         if (d) return d.name;
       }
     }
@@ -594,16 +619,17 @@
   /** Before a chat exists: instant answers for clear intents, everything else goes to reception. */
   function understand(raw) {
     var t = raw.toLowerCase();
-    if (/chest pain|heart attack|unconscious|accident|bleeding|emergency|ambulance|serious|urgent/.test(t)) {
+    if (/chest pain|heart attack|unconscious|accident|bleeding|emergency|ambulance|serious|urgent/.test(t) ||
+      /(सीने|छाती|सीना).{0,12}दर्द|हार्ट ?अटैक|दिल का दौरा|बेहोश|दुर्घटना|एक्सी?डेंट|खून (बह|निकल)|रक्तस्राव|इमरजेंसी|इमर्जेंसी|आपात|एम्बुलेंस|एंबुलेंस|गंभीर/.test(t)) {
       emergency();
       return;
     }
-    if (/^(hi|hello|hey|namaste|namaskar|hii+|good (morning|evening|afternoon))\W*$/.test(t)) {
-      return bot('Hello! &#128075; How can we help you? Type your question and our reception team will reply, or choose an option.', mainChips());
+    if (/^(hi|hello|hey|namaste|namaskar|hii+|good (morning|evening|afternoon)|नमस्ते|नमस्कार|हेलो|हैलो|हाय)[\s!.,।]*$/.test(t)) {
+      return bot(T('Hello! &#128075; How can we help you? Type your question and our reception team will reply, or choose an option.'), mainChips());
     }
-    if (/^(thank|thanks|dhanyavad|shukriya)/.test(t)) return bot('You\'re welcome! Wishing you good health. &#128154;', [menuChip]);
-    if (/appoint|book|opd|checkup|check-up/.test(t) && t.length < 60) return startBooking(findTopic(t));
-    if (/^(address|location|where|map|directions?|timings?)\b/.test(t) && t.length < 40) return location_();
+    if (/^(thank|thanks|dhanyavad|shukriya|धन्यवाद|शुक्रिया)/.test(t)) return bot(T('You\'re welcome! Wishing you good health. &#128154;'), [menuChip]);
+    if (/appoint|book|opd|checkup|check-up|अपॉइंटमेंट|अपॉइन्टमेंट|अपाइंटमेंट|बुक|ओपीडी/.test(t) && t.length < 60) return startBooking(findTopic(t));
+    if ((/^(address|location|where|map|directions?|timings?)\b/.test(t) || /^(पता|लोकेशन|कहाँ|कहां)(\s|\?|$)/.test(t)) && t.length < 40) return location_();
     connect(raw, findTopic(t), { rendered: true });
   }
 
@@ -621,7 +647,7 @@
       var list = findDoctors(text);
       if (list.length) return showDoctors(list);
       state = null;
-      return bot('Sorry, I couldn\'t find that doctor. Our reception can help you find the right specialist.', [liveChip('Ask reception', 'I am looking for a doctor: ' + text, ''), { label: 'Search again', action: askDoctor }, menuChip]);
+      return bot(T('Sorry, I couldn\'t find that doctor. Our reception can help you find the right specialist.'), [liveChip(T('Ask reception'), T('I am looking for a doctor: {0}', text), ''), { label: T('Search again'), action: askDoctor }, menuChip]);
     }
     userMsg(text);
     if (me.token) { live.pending.push(text); return sendLive(text); }

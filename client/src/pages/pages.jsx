@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { Sections } from '../sections/index.jsx';
 import { useSite, pageTitle } from '../site.jsx';
+import { t, lang } from '../i18n.js';
 
 function useLoad(path) {
   const [state, setState] = useState({ loading: true, data: null, error: null });
@@ -65,9 +66,9 @@ export function NotFound() {
     <section className="section"><div className="container text-center py-5">
       <Meta title="Page not found | Lifeline Hospital" noindex />
       <div className="display-1 fw-bold text-primary-ll">404</div>
-      <h1 className="h3 mb-3">We couldn't find that page</h1>
-      <p className="text-muted-ll mb-4">It may have moved. Try the home page or contact us, we're open 24x7.</p>
-      <div className="d-flex gap-2 justify-content-center"><Link to="/" className="btn btn-primary">Go home</Link><Link to="/contact" className="btn btn-outline-primary">Contact us</Link></div>
+      <h1 className="h3 mb-3">{t("We couldn't find that page")}</h1>
+      <p className="text-muted-ll mb-4">{t("It may have moved. Try the home page or contact us, we're open 24x7.")}</p>
+      <div className="d-flex gap-2 justify-content-center"><Link to="/" className="btn btn-primary">{t('Go home')}</Link><Link to="/contact" className="btn btn-outline-primary">{t('Contact Us')}</Link></div>
     </div></section>
   );
 }
@@ -76,8 +77,8 @@ function Failed({ error }) {
   if (error?.status === 404) return <NotFound />;
   return (
     <section className="section"><div className="container text-center py-5">
-      <h1 className="h4">Something went wrong</h1><p className="text-muted-ll">{error?.message}</p>
-      <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>Try again</button>
+      <h1 className="h4">{t('Something went wrong')}</h1><p className="text-muted-ll">{t(error?.message)}</p>
+      <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>{t('Try again')}</button>
     </div></section>
   );
 }
@@ -105,7 +106,7 @@ export function ServicePage() {
   const sv = data.service;
   return (
     <>
-      <Meta title={sv.meta_title || `${sv.name} in Jhansi`} description={sv.meta_description || sv.short_desc} image={sv.image} />
+      <Meta title={lang === 'hi' ? t('{name} in Jhansi', { name: sv.name }) : sv.meta_title || `${sv.name} in Jhansi`} description={sv.meta_description || sv.short_desc} image={sv.image} />
       <Sections sections={data.sections} ctx={{ service: sv }} />
     </>
   );

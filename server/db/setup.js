@@ -14,6 +14,7 @@ import { slugify } from '../src/utils.js';
 import { PAGES, SETTINGS, MENUS, HOME_DEPT_SPEC_MAP, SOCIAL_FEED } from './seed-content.js';
 import { applyLiveMeta } from './seo-live.js';
 import { loadBlogs } from './load-blogs.js';
+import { applyDecember2026, applyNabhBanner, applyMicsBanner } from './update-2026-12.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const reset = process.argv.includes('--reset');
@@ -72,8 +73,21 @@ if (!(await q('SELECT id FROM users LIMIT 1')).length) {
 const MIGRATIONS = [
   ['2026-11-wp-blog', 'Original WordPress blog articles', () => loadBlogs(q, () => {})],
   ['2026-11-seo-live', 'SEO titles/descriptions from the live site', () => applyLiveMeta(q)],
-  ['2026-11-social-feed', 'Facebook & Instagram feed on the home page', addSocialFeed]
+  ['2026-11-social-feed', 'Facebook & Instagram feed on the home page', addSocialFeed],
+  ['2026-12-doctors-logos-map', 'New doctor photos, building photo, insurance logos and home page map', () => applyDecember2026(q)],
+  ['2026-12-nabh-banner', 'NABH accreditation banner as the first home page slide', () => applyNabhBanner(q)],
+  ['2026-12-mics-banner', 'First MICS surgery banner as the third home page slide', () => applyMicsBanner(q)],
+  ['2026-12-site-icon', 'Readable website icon (favicon) for browsers and Google', updateSiteIcon]
 ];
+
+/** Switches the old shrunken-logo favicon to the new icon; an icon chosen in the admin is kept. */
+async function updateSiteIcon() {
+  const row = (await q("SELECT `value` FROM settings WHERE `key` = 'site'"))[0];
+  if (!row) return;
+  const site = typeof row.value === 'string' ? JSON.parse(row.value) : row.value;
+  if (site.favicon && site.favicon !== '/assets/images/favicon.png') return;
+  await q("UPDATE settings SET `value` = ? WHERE `key` = 'site'", [JSON.stringify({ ...site, favicon: '/assets/images/icon-192.png' })]);
+}
 
 /** Puts the social feed on the home page right after the FAQ (or before the logos/CTA if the FAQ was removed). */
 async function addSocialFeed() {
@@ -182,6 +196,9 @@ for (const [i, p] of PAGES.entries()) {
 }
 
 await applyLiveMeta(q);
+await applyDecember2026(q);
+await applyNabhBanner(q);
+await applyMicsBanner(q);
 for (const [id] of MIGRATIONS) applied.add(id);
 await saveMigrations();
 

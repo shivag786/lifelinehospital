@@ -1,3 +1,5 @@
+import { localize } from './i18n.js';
+
 export async function api(path, { method = 'GET', body } = {}) {
   const res = await fetch(`/api/public${path}`, {
     method,
@@ -10,7 +12,8 @@ export async function api(path, { method = 'GET', body } = {}) {
     err.status = res.status;
     throw err;
   }
-  return data;
+  // In Hindi mode the English text from the database is swapped for its translation (see i18n.js).
+  return localize(data);
 }
 
 export const track = (path) => api('/track', { method: 'POST', body: { path } }).catch(() => {});

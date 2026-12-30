@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Section, SectionHead } from '../components/common.jsx';
 import { useSite } from '../site.jsx';
+import { t } from '../i18n.js';
 
 /** "@handle" from a profile URL such as https://www.instagram.com/lifeline_hospital_/ */
 const handleFrom = (url) => {
@@ -36,8 +37,8 @@ function FacebookFeed({ url, height, name }) {
     <div className="social-card">
       <div className="social-card-head">
         <span className="social-ic fb"><i className="bi bi-facebook" /></span>
-        <div className="me-auto"><strong>Facebook</strong><div className="small text-muted-ll">Latest updates from {name}</div></div>
-        <a className="btn btn-sm btn-outline-primary" href={url} target="_blank" rel="noopener">Follow</a>
+        <div className="me-auto"><strong>Facebook</strong><div className="small text-muted-ll">{t('Latest updates from {name}', { name })}</div></div>
+        <a className="btn btn-sm btn-outline-primary" href={url} target="_blank" rel="noopener">{t('Follow')}</a>
       </div>
       <div ref={ref} className="fb-frame" style={{ minHeight: height }}>
         {w > 0 && (
@@ -61,12 +62,12 @@ function InstagramFeed({ url, feed, columns }) {
           <strong>{handle ? `@${handle}` : 'Instagram'}</strong>
           {p && (p.posts != null || p.followers != null) && (
             <div className="small text-muted-ll">
-              {p.posts != null && <>{compact(p.posts)} posts</>}{p.posts != null && p.followers != null && ' · '}{p.followers != null && <>{compact(p.followers)} followers</>}
+              {p.posts != null && <>{compact(p.posts)} {t('posts')}</>}{p.posts != null && p.followers != null && ' · '}{p.followers != null && <>{compact(p.followers)} {t('followers')}</>}
             </div>
           )}
-          {!p && <div className="small text-muted-ll">Photos & reels from our hospital</div>}
+          {!p && <div className="small text-muted-ll">{t('Photos & reels from our hospital')}</div>}
         </div>
-        <a className="btn btn-sm btn-ig" href={url} target="_blank" rel="noopener"><i className="bi bi-instagram" />Follow</a>
+        <a className="btn btn-sm btn-ig" href={url} target="_blank" rel="noopener"><i className="bi bi-instagram" />{t('Follow')}</a>
       </div>
       {posts.length ? (
         <div className={`ig-grid cols-${columns}`}>
@@ -83,8 +84,8 @@ function InstagramFeed({ url, feed, columns }) {
       ) : (
         <a className="ig-empty" href={url} target="_blank" rel="noopener">
           <i className="bi bi-instagram" />
-          <strong>See our latest posts on Instagram</strong>
-          <span className="small text-muted-ll">Health tips, hospital news and patient stories</span>
+          <strong>{t('See our latest posts on Instagram')}</strong>
+          <span className="small text-muted-ll">{t('Health tips, hospital news and patient stories')}</span>
         </a>
       )}
     </div>

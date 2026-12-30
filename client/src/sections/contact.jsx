@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Section } from '../components/common.jsx';
 import { useSite, telHref, waUrl } from '../site.jsx';
 import { api } from '../api.js';
+import { t, dateLocale } from '../i18n.js';
 
 export function ContactCards({ s }) {
   const site = useSite();
@@ -10,13 +11,13 @@ export function ContactCards({ s }) {
   return (
     <Section s={s} className="section pb-0">
       <div className="row g-4">
-        <div className="col-sm-6 col-lg-3"><div className="contact-card"><div className="ci"><i className="bi bi-geo-alt" /></div><h3 className="h6">Address</h3><p className="text-muted-ll mb-0">{c.address}</p></div></div>
-        <div className="col-sm-6 col-lg-3"><div className="contact-card"><div className="ci"><i className="bi bi-telephone" /></div><h3 className="h6">Reception</h3>
+        <div className="col-sm-6 col-lg-3"><div className="contact-card"><div className="ci"><i className="bi bi-geo-alt" /></div><h3 className="h6">{t('Address')}</h3><p className="text-muted-ll mb-0">{c.address}</p></div></div>
+        <div className="col-sm-6 col-lg-3"><div className="contact-card"><div className="ci"><i className="bi bi-telephone" /></div><h3 className="h6">{t('Reception')}</h3>
           <a href={telHref(c.phone)}>{c.phone}</a>
-          {c.emergency && <div className="small text-muted-ll mt-1">Emergency: <a href={telHref(c.emergency)}>{c.emergency}</a></div>}</div></div>
+          {c.emergency && <div className="small text-muted-ll mt-1">{t('Emergency')}: <a href={telHref(c.emergency)}>{c.emergency}</a></div>}</div></div>
         <div className="col-sm-6 col-lg-3"><div className="contact-card"><div className="ci" style={{ background: '#e6f9ee', color: 'var(--ll-wa-dark)' }}><i className="bi bi-whatsapp" /></div><h3 className="h6">WhatsApp</h3>
-          <a href={waUrl(site, 'Hello Lifeline Hospital')} target="_blank" rel="noopener">+{c.whatsapp?.replace(/^91/, '91 ')}</a><div className="small text-muted-ll mt-1">Appointments &amp; enquiries</div></div></div>
-        <div className="col-sm-6 col-lg-3"><div className="contact-card"><div className="ci"><i className="bi bi-envelope" /></div><h3 className="h6">Email</h3>
+          <a href={waUrl(site, 'Hello Lifeline Hospital')} target="_blank" rel="noopener">+{c.whatsapp?.replace(/^91/, '91 ')}</a><div className="small text-muted-ll mt-1">{t('Appointments & enquiries')}</div></div></div>
+        <div className="col-sm-6 col-lg-3"><div className="contact-card"><div className="ci"><i className="bi bi-envelope" /></div><h3 className="h6">{t('Email')}</h3>
           <a href={`mailto:${c.email}`} className="text-break">{c.email}</a><div className="small text-muted-ll mt-1">{c.hours}</div></div></div>
       </div>
     </Section>
@@ -45,11 +46,11 @@ export function AppointmentForm({ s, data }) {
     e.preventDefault();
     setError('');
     if (!formRef.current.checkValidity()) { setValidated(true); return; }
-    const lines = [site.settings.booking?.greeting || 'Hello Lifeline Hospital, I would like to book an appointment.', '', `*Name:* ${f.name}`, `*Phone:* ${f.phone}`];
-    if (f.department) lines.push(`*Department:* ${f.department}`);
-    if (f.date) lines.push(`*Preferred date:* ${new Date(`${f.date}T00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`);
-    if (f.time) lines.push(`*Preferred time:* ${f.time}`);
-    if (f.message) lines.push(`*Message:* ${f.message}`);
+    const lines = [site.settings.booking?.greeting || t('Hello Lifeline Hospital, I would like to book an appointment.'), '', `*${t('Name')}:* ${f.name}`, `*${t('Phone')}:* ${f.phone}`];
+    if (f.department) lines.push(`*${t('Department')}:* ${t(f.department)}`);
+    if (f.date) lines.push(`*${t('Preferred date')}:* ${new Date(`${f.date}T00:00`).toLocaleDateString(dateLocale, { day: 'numeric', month: 'short', year: 'numeric' })}`);
+    if (f.time) lines.push(`*${t('Preferred time')}:* ${t(f.time)}`);
+    if (f.message) lines.push(`*${t('Message')}:* ${f.message}`);
     // Open the WhatsApp window synchronously so pop-up blockers allow it.
     const viaWhatsApp = s.open_whatsapp !== false;
     if (viaWhatsApp) window.open(waUrl(site, lines.join('\n')), '_blank', 'noopener');
@@ -79,34 +80,34 @@ export function AppointmentForm({ s, data }) {
             {done && (
               <div className="alert alert-success d-flex gap-2 align-items-start" role="status">
                 <i className="bi bi-check-circle-fill fs-5" />
-                <div><strong>Thank you, {done}!</strong> Your request has been received. Our team will call you to confirm the slot.
-                  <button type="button" className="btn btn-link btn-sm p-0 ms-1 align-baseline" onClick={() => setDone(null)}>Book another</button></div>
+                <div><strong>{t('Thank you, {name}!', { name: done })}</strong> {t('Your request has been received. Our team will call you to confirm the slot.')}
+                  <button type="button" className="btn btn-link btn-sm p-0 ms-1 align-baseline" onClick={() => setDone(null)}>{t('Book another')}</button></div>
               </div>
             )}
-            {error && <div className="alert alert-danger">{error}</div>}
+            {error && <div className="alert alert-danger">{t(error)}</div>}
             <form ref={formRef} noValidate className={validated ? 'was-validated' : ''} onSubmit={submit}>
               <div className="row g-3">
-                <div className="col-md-6"><label className="form-label" htmlFor="fName">Patient name *</label>
+                <div className="col-md-6"><label className="form-label" htmlFor="fName">{t('Patient name')} *</label>
                   <input className="form-control" id="fName" required autoComplete="name" value={f.name} onChange={set('name')} maxLength={120} />
-                  <div className="invalid-feedback">Please enter the patient's name.</div></div>
-                <div className="col-md-6"><label className="form-label" htmlFor="fPhone">Phone number *</label>
+                  <div className="invalid-feedback">{t("Please enter the patient's name")}</div></div>
+                <div className="col-md-6"><label className="form-label" htmlFor="fPhone">{t('Phone number')} *</label>
                   <input className="form-control" id="fPhone" type="tel" required pattern="[0-9+\s\-]{10,15}" autoComplete="tel" value={f.phone} onChange={set('phone')} />
-                  <div className="invalid-feedback">Please enter a valid phone number.</div></div>
-                <div className="col-md-6"><label className="form-label" htmlFor="fDept">Department</label>
+                  <div className="invalid-feedback">{t('Please enter a valid phone number')}</div></div>
+                <div className="col-md-6"><label className="form-label" htmlFor="fDept">{t('Department')}</label>
                   <select className="form-select" id="fDept" value={f.department} onChange={set('department')}>
-                    <option value="">Not sure / General enquiry</option>
-                    {(data?.departments || []).map((d) => <option key={d}>{d}</option>)}
+                    <option value="">{t('Not sure / General enquiry')}</option>
+                    {(data?.departments || []).map((d) => <option key={d} value={d}>{t(d)}</option>)}
                   </select></div>
-                <div className="col-md-3 col-6"><label className="form-label" htmlFor="fDate">Preferred date</label>
+                <div className="col-md-3 col-6"><label className="form-label" htmlFor="fDate">{t('Preferred date')}</label>
                   <input className="form-control" id="fDate" type="date" min={new Date().toLocaleDateString('en-CA')} value={f.date} onChange={set('date')} /></div>
-                <div className="col-md-3 col-6"><label className="form-label" htmlFor="fTime">Time</label>
+                <div className="col-md-3 col-6"><label className="form-label" htmlFor="fTime">{t('Time')}</label>
                   <select className="form-select" id="fTime" value={f.time} onChange={set('time')}>
-                    <option value="">Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option>
+                    <option value="">{t('Any time')}</option>{['Morning', 'Afternoon', 'Evening'].map((x) => <option key={x} value={x}>{t(x)}</option>)}
                   </select></div>
-                <div className="col-12"><label className="form-label" htmlFor="fMsg">Symptoms / message</label>
-                  <textarea className="form-control" id="fMsg" rows={3} placeholder="Briefly describe the problem (optional)" value={f.message} onChange={set('message')} maxLength={2000} /></div>
+                <div className="col-12"><label className="form-label" htmlFor="fMsg">{t('Symptoms / message')}</label>
+                  <textarea className="form-control" id="fMsg" rows={3} placeholder={t('Briefly describe the problem (optional)')} value={f.message} onChange={set('message')} maxLength={2000} /></div>
                 <div className="col-12"><button className="btn btn-wa btn-lg w-100" type="submit" disabled={busy}>
-                  <i className={`bi ${busy ? 'bi-hourglass-split' : 'bi-whatsapp'}`} />{s.button_label || 'Send on WhatsApp'}
+                  <i className={`bi ${busy ? 'bi-hourglass-split' : 'bi-whatsapp'}`} />{s.button_label || t('Send on WhatsApp')}
                 </button></div>
               </div>
             </form>
@@ -114,7 +115,7 @@ export function AppointmentForm({ s, data }) {
         </div>
         {data?.directory?.length > 0 && (
           <div className="col-lg-5">
-            <h2 className="h4 mb-3">{s.directory_title || 'Department contacts'}</h2>
+            <h2 className="h4 mb-3">{s.directory_title || t('Department contacts')}</h2>
             <ul className="list-group directory">
               {data.directory.map((d) => (
                 <li key={d.name} className="list-group-item"><span><i className={`bi ${d.icon} text-primary-ll me-2`} />{d.name}</span><a href={telHref(d.phone)}>{d.phone}</a></li>

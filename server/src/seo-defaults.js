@@ -3,7 +3,7 @@ export const SEO_DEFAULTS = {
   default_title: 'Top Heart & Multi-Speciality Hospital in Jhansi | Best Hospital in UP',
   title_suffix: ' | Lifeline Hospital Jhansi',
   default_description: 'LifeLine Hospital is one of the best heart and multi-speciality hospitals in Jhansi, U.P., with expert care. Your health is our priority.',
-  og_image: '/assets/images/building.jpg',
+  og_image: '/assets/images/hospital-building.jpg',
   google_verification: [
     '3UAfE7cHIvt3MDlSaDB4dftPt29pV2LJ-jmNnd9K3xc',
     'JQMd-5d_bUX3WVgV2O_fBd2VyuSF37gtAUIRTR1H_9Y',

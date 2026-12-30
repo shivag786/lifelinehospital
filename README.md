@@ -48,7 +48,7 @@ are redirected (301) to their new URLs.
   WebSite, WebPage, BreadcrumbList, BlogPosting / MedicalProcedure), the 3 Search Console verification tags and
   Google Tag Manager `GTM-KMMBTJV4` + Google tag `GT-K8FZ6RZ9` (editable in *Admin → Site settings → SEO*).
 * `/robots.txt` and `/sitemap.xml` are generated from the database. Unknown URLs return a real 404 with `noindex`.
-* Outside `NODE_ENV=production` every page is `noindex` so a staging copy never gets indexed.
+* Pages are indexable on the `SITE_URL` domain (or with `NODE_ENV=production`); on any other address every page is `noindex`, so a staging copy never gets indexed. `SEO_ALLOW_INDEX=true/false` overrides this.
 * `server/db/seo-live.js` holds the old site's custom titles/descriptions. Run `npm run db:seo` once on an existing
   database to apply them (a fresh `db:setup` applies them automatically).
 * **Blog**: the 7 articles were imported word-for-word from the WordPress site by `server/db/import-wp-blog.js`

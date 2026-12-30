@@ -9,7 +9,7 @@ export const SETTINGS = {
     name: 'Lifeline Superspeciality Hospital & Heart Centre',
     short_name: 'Lifeline Hospital',
     logo: '/assets/images/logo.png',
-    favicon: '/assets/images/favicon.png',
+    favicon: '/assets/images/icon-192.png',
     footer_about: "Your heart's home for advanced care. Compassionate experts, cutting-edge treatments. Serving Bundelkhand since 2001.",
     copyright: 'Lifeline Superspeciality Hospital & Heart Centre. All rights reserved.',
     credit: 'Developed & Marketing by Shammtech IT Solution',

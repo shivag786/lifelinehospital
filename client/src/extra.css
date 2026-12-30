@@ -34,3 +34,76 @@
   padding: 2rem; color: var(--ll-ink); text-decoration: none; background: var(--ll-bg-soft); }
 .ig-empty .bi { font-size: 3rem; color: #d6249f; }
 .ig-empty:hover strong { color: var(--ll-primary); }
+
+/* Wide gutters are larger than the page padding on phones and would make the page scroll sideways */
+@media (max-width: 991.98px) { .row.g-5 { --bs-gutter-x: 1.5rem; } }
+
+/* Accreditation logo above the hero text */
+.hero .carousel-item img.hero-logo { display: block; width: 104px; height: 104px; object-fit: contain; margin-bottom: 1rem; padding: 5px; background: #fff; border-radius: 50%; box-shadow: 0 6px 22px rgba(0, 0, 0, .25); }
+@media (max-width: 575.98px) { .hero .carousel-item img.hero-logo { width: 76px; height: 76px; margin-bottom: .75rem; } }
+
+/* Slides with a logo or a long description: slightly smaller type, clear of the cards below, on a darker left side */
+.hero .carousel-item.long-text::after { background: linear-gradient(90deg, rgba(6, 40, 35, .97) 0%, rgba(6, 40, 35, .93) 38%, rgba(6, 40, 35, .45) 62%, rgba(6, 40, 35, .05) 100%); }
+.hero .long-text .hero-content { padding-bottom: 70px; }
+.hero .long-text h1, .hero .long-text .h1, html[lang="hi"] .hero .long-text h1 { font-size: clamp(1.6rem, 3.5vw, 2.75rem); }
+.hero .long-text p.lead { font-size: 1.1rem; }
+.hero .carousel-item .h1 { font-weight: 700; }
+@media (max-width: 767.98px) {
+  .hero .carousel-item.long-text::after { background: linear-gradient(180deg, rgba(6, 40, 35, .82), rgba(6, 40, 35, .9)); }
+  .hero .long-text p.lead { font-size: 1rem; margin-bottom: 1rem !important; }
+}
+
+/* Key facts under the hero text */
+.hero-points { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: .35rem; font-weight: 500; }
+.hero-points li { display: flex; gap: .55rem; }
+.hero-points i { color: #5fe0a5; }
+@media (max-width: 575.98px) { .hero-points { font-size: .9rem; gap: .2rem; margin-bottom: 1rem; } }
+
+/* Play button on a hero slide: over the photo on large screens, under the buttons on small ones */
+.hero-play { display: inline-flex; align-items: center; gap: .7rem; margin-top: .9rem; padding: 0; background: none; border: 0; color: #fff; font-weight: 600; }
+.hero-play .ring { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: #d64545; color: #fff; font-size: 1.6rem; box-shadow: 0 0 0 0 rgba(255, 255, 255, .55); animation: hero-play 2s infinite; }
+.hero-play .ring i { line-height: 1; margin-left: 3px; display: block; }
+.hero-play .ring i::before { display: block; line-height: 1; }
+.hero-play:focus-visible { outline: 3px solid #fff; outline-offset: 6px; border-radius: 12px; }
+@keyframes hero-play { 70%, 100% { box-shadow: 0 0 0 16px rgba(255, 255, 255, 0); } }
+@media (min-width: 992px) {
+  .hero-play { position: absolute; right: 18%; bottom: 120px; margin: 0; flex-direction: column; text-shadow: 0 1px 8px rgba(0, 0, 0, .9); }
+  .hero-play .ring { width: 84px; height: 84px; font-size: 3rem; transition: transform .2s; }
+  .hero-play:hover .ring { transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-play .ring { animation: none; } }
+@media (max-width: 767.98px) { .hero .carousel-item { min-height: 650px; } .hero-play { display: flex; margin-inline: auto; } }
+.video-popup { background: #000; border-radius: 12px; overflow: hidden; }
+.video-popup video { object-fit: contain; }
+
+/* Language switch */
+.lang-switch { display: inline-flex; align-items: center; gap: .35rem; border: 1.5px solid var(--ll-primary); background: #fff; color: var(--ll-primary-dark); border-radius: 50px;
+  padding: .3rem .75rem; font-family: "Poppins", "Noto Sans Devanagari", sans-serif; font-weight: 600; font-size: .82rem; line-height: 1.4; white-space: nowrap; }
+.lang-switch:hover, .lang-switch:focus-visible { background: var(--ll-primary); color: #fff; }
+@media (max-width: 1199.98px) { .navbar-ll .lang-switch { margin-left: auto; margin-right: .6rem; } }
+@media (min-width: 1200px) { .navbar-ll .lang-switch { order: 3; margin-left: .6rem; } .navbar-ll .navbar-collapse { order: 2; } }
+@media (min-width: 1200px) and (max-width: 1399.98px) { .navbar-ll .nav-link { padding-left: .45rem !important; padding-right: .45rem !important; font-size: .95rem; }
+  .navbar-ll .nav-link.active::after { left: .45rem; right: .45rem; } }
+@media (max-width: 359.98px) { .navbar-ll .navbar-brand img { height: 32px; } }
+
+/* Hindi text: a Devanagari font, no letter-spacing (it breaks joined letters) and more room for the marks above and below */
+html[lang="hi"] { --bs-body-font-family: "Inter", "Noto Sans Devanagari", system-ui, sans-serif; }
+html[lang="hi"] .eyebrow, html[lang="hi"] h1, html[lang="hi"] h2, html[lang="hi"] h3 { letter-spacing: 0; }
+html[lang="hi"] .hero h1, html[lang="hi"] .hero .h1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.35; }
+html[lang="hi"] .section-title, html[lang="hi"] .page-header h1 { line-height: 1.4; }
+
+/* Cashless insurance partners */
+.insurance-logos { background: #4e0a2e; color: #fff; padding: 64px 0; text-align: center; }
+.insurance-logos h2 { font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.4; max-width: 760px; margin: 0 auto 1.75rem; }
+.insurance-logos .lead-text { max-width: 680px; margin: -1rem auto 1.75rem; color: #ecd3df; }
+.insurance-logos ul { list-style: none; margin: 0 auto; padding: 0; max-width: 1040px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.insurance-logos li { flex: 0 0 calc((100% - 56px) / 5); background: #fff; border: 2px solid #fff; border-radius: 10px; overflow: hidden; }
+.insurance-logos li img { display: block; width: 100%; height: auto; aspect-ratio: 400 / 213; object-fit: contain; }
+.insurance-logos .contact-line { font-size: 1.15rem; font-weight: 600; margin: 1.75rem 0 0; }
+.insurance-logos .contact-line a { color: #ffe600; text-decoration: none; white-space: nowrap; font-size: 1.3rem; }
+.insurance-logos .contact-line a:hover { text-decoration: underline; }
+@media (max-width: 767.98px) {
+  .insurance-logos { padding: 48px 0; }
+  .insurance-logos ul { gap: 10px; }
+  .insurance-logos li { flex-basis: calc((100% - 20px) / 3); }
+}

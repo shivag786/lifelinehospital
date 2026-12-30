@@ -35,12 +35,15 @@ export const SECTION_TYPES = {
   hero_carousel: {
     name: 'Hero slider', icon: 'bi-collection-play', tone: 'tone-teal', category: 'hero',
     description: 'Full-width image slider with headline and buttons.',
-    defaults: { interval: 6500, slides: [{ image: '/assets/images/building.jpg', badge: 'Since 2001', title: 'Your headline here', highlight: '', subtitle: '', primary_label: 'Book on WhatsApp', primary_url: 'whatsapp:Hello Lifeline Hospital, I would like to book an appointment.' }] },
+    defaults: { interval: 6500, slides: [{ image: '/assets/images/hospital-building.jpg', badge: 'Since 2001', title: 'Your headline here', highlight: '', subtitle: '', primary_label: 'Book on WhatsApp', primary_url: 'whatsapp:Hello Lifeline Hospital, I would like to book an appointment.' }] },
     fields: [
       { key: 'slides', label: 'Slides', type: 'repeater', itemName: 'slide', thumbKey: 'image', max: 8, fields: [
         { key: 'image', label: 'Background image', type: 'image', required: true },
+        { key: 'logo', label: 'Logo above the text (optional)', type: 'image' }, { key: 'logo_alt', label: 'Logo name', placeholder: 'e.g. NABH accredited' },
         { key: 'badge', label: 'Badge text', col: 'col-md-6' }, { key: 'highlight', label: 'Highlight word', col: 'col-md-6', help: 'Shown in red inside the title' },
         { key: 'title', label: 'Title' }, { key: 'subtitle', label: 'Subtitle', type: 'textarea', rows: 2 },
+        { key: 'points', label: 'Key facts (optional)', type: 'textarea', rows: 3, help: 'One per line, shown with a tick' },
+        { key: 'video_url', label: 'Video (optional)', col: 'col-md-6', help: 'YouTube link or .mp4 address. Adds a play button to the slide.' }, { key: 'video_label', label: 'Play button text', col: 'col-md-6', placeholder: 'Watch video' },
         ...TWO_BUTTONS.slice(1)
       ] },
       { key: 'interval', label: 'Slide duration (ms)', type: 'number', col: 'col-md-4', min: 2000, max: 20000 }
@@ -49,7 +52,7 @@ export const SECTION_TYPES = {
   page_header: {
     name: 'Page header', icon: 'bi-window-desktop', tone: 'tone-slate', category: 'hero',
     description: 'Title banner with background image and breadcrumbs.',
-    defaults: { title: '', subtitle: '', image: '/assets/images/building.jpg' },
+    defaults: { title: '', subtitle: '', image: '/assets/images/hospital-building.jpg' },
     fields: [{ key: 'title', label: 'Title', help: 'Leave empty to use the page title' }, { key: 'subtitle', label: 'Subtitle', type: 'textarea', rows: 2 }, { key: 'image', label: 'Background image', type: 'image' }]
   },
   quick_actions: {
@@ -66,7 +69,7 @@ export const SECTION_TYPES = {
   about_intro: {
     name: 'Image + text', icon: 'bi-layout-split', tone: 'tone-teal', category: 'content',
     description: 'Story block with image collage, checklist and buttons.',
-    defaults: { eyebrow: 'Who we are', title: 'Section title', body_html: '<p>Write something about the hospital.</p>', image: '/assets/images/building.jpg', image_side: 'left', checklist: [] },
+    defaults: { eyebrow: 'Who we are', title: 'Section title', body_html: '<p>Write something about the hospital.</p>', image: '/assets/images/hospital-building.jpg', image_side: 'left', checklist: [] },
     fields: [
       ...HEAD.slice(0, 2), { key: 'body_html', label: 'Text', type: 'html' },
       { key: 'checklist', label: 'Checklist', type: 'repeater', itemName: 'point', itemLabel: 'text', fields: [{ key: 'text', label: 'Point' }] },
@@ -122,6 +125,16 @@ export const SECTION_TYPES = {
       { key: 'image', label: 'Logo image', type: 'image', help: 'Or leave empty and choose an icon' }, { key: 'icon', label: 'Icon', type: 'icon' },
       { key: 'label', label: 'Label / alt text', type: 'textarea', rows: 2 }
     ] }]
+  },
+  insurance_logos: {
+    name: 'Insurance / TPA logos', icon: 'bi-shield-check', tone: 'tone-rose', category: 'content',
+    description: 'Cashless insurance and TPA partner logos on a maroon panel.',
+    defaults: { title: 'Cashless treatment available under health insurance', phone_label: 'For cashless facility, contact:', phone: '+91-75189-10666', items: [] },
+    fields: [{ key: 'title', label: 'Title' }, { key: 'lead', label: 'Intro text', type: 'textarea', rows: 2 },
+      { key: 'items', label: 'Logos', type: 'repeater', itemName: 'logo', itemLabel: 'label', thumbKey: 'image', fields: [
+        { key: 'image', label: 'Logo image', type: 'image', required: true }, { key: 'label', label: 'Company name' }
+      ] },
+      { key: 'phone_label', label: 'Text before the phone number', col: 'col-md-7' }, { key: 'phone', label: 'Phone number', col: 'col-md-5' }, ANCHOR]
   },
   departments_grid: {
     name: 'Departments', icon: 'bi-diagram-3', tone: 'tone-teal', category: 'hospital',
@@ -218,7 +231,7 @@ export const SECTION_TYPES = {
     name: 'Google map', icon: 'bi-geo-alt', tone: 'tone-rose', category: 'engage',
     description: 'Embedded map of the hospital.',
     defaults: { query: 'Lifeline Superspeciality Hospital, Kanpur Road, Jhansi', height: 420 },
-    fields: [{ key: 'query', label: 'Place to show', help: 'Name or address as you would type it in Google Maps' }, { key: 'height', label: 'Height (px)', type: 'number', col: 'col-md-4' }]
+    fields: [{ key: 'eyebrow', label: 'Small heading', col: 'col-md-5' }, { key: 'title', label: 'Title', col: 'col-md-7' }, { key: 'query', label: 'Place to show', help: 'Name or address as you would type it in Google Maps' }, { key: 'height', label: 'Height (px)', type: 'number', col: 'col-md-4' }]
   },
   social_feed: {
     name: 'Facebook & Instagram feed', icon: 'bi-instagram', tone: 'tone-rose', category: 'engage',

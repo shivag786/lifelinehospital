@@ -5,6 +5,7 @@ import {
   BlogCard, LikeButton, useBootstrapCarousel
 } from '../components/common.jsx';
 import { formatDate } from '../site.jsx';
+import { t } from '../i18n.js';
 
 function HeadButton({ s, count }) {
   if (!s.button_label) return null;
@@ -47,8 +48,8 @@ export function DoctorsGrid({ s, data }) {
   const [spec, setSpec] = useState('');
   const specs = useMemo(() => [...new Set(items.map((d) => d.specialization))].sort(), [items]);
   const shown = items.filter((d) => {
-    const term = q.trim().toLowerCase().replace(/^dr\.?\s*/, '');
-    return (!term || d.name.toLowerCase().includes(term)) && (!spec || d.specialization === spec);
+    const term = q.trim().toLowerCase().replace(/^(dr|डॉ)\.?\s*/, '');
+    return (!term || `${d.name} ${d.name_en || ''}`.toLowerCase().includes(term)) && (!spec || d.specialization === spec);
   });
   const col = Number(s.columns) === 3 ? 'col-sm-6 col-lg-4' : s.show_filters ? 'col-sm-6 col-lg-4 col-xl-3' : 'col-sm-6 col-lg-3';
   return (
@@ -58,19 +59,19 @@ export function DoctorsGrid({ s, data }) {
         <div className="row g-3 mb-4 align-items-center">
           <div className="col-md-6 col-lg-5"><div className="input-group">
             <span className="input-group-text bg-white"><i className="bi bi-search" /></span>
-            <input type="search" className="form-control" placeholder="Search doctor by name" aria-label="Search doctor by name" value={q} onChange={(e) => setQ(e.target.value)} />
+            <input type="search" className="form-control" placeholder={t('Search doctor by name')} aria-label={t('Search doctor by name')} value={q} onChange={(e) => setQ(e.target.value)} />
           </div></div>
           <div className="col-md-6 col-lg-4">
-            <select className="form-select" aria-label="Filter by speciality" value={spec} onChange={(e) => setSpec(e.target.value)}>
-              <option value="">All specialities</option>{specs.map((x) => <option key={x}>{x}</option>)}
+            <select className="form-select" aria-label={t('Filter by speciality')} value={spec} onChange={(e) => setSpec(e.target.value)}>
+              <option value="">{t('All specialities')}</option>{specs.map((x) => <option key={x}>{x}</option>)}
             </select>
           </div>
-          <div className="col-lg-3 text-lg-end small text-muted-ll" aria-live="polite">Showing {shown.length} of {items.length} doctors</div>
+          <div className="col-lg-3 text-lg-end small text-muted-ll" aria-live="polite">{t('Showing {n} of {total} doctors', { n: shown.length, total: items.length })}</div>
         </div>
       )}
       <div className="row g-4">{shown.map((d) => <div key={d.id} className={col}><DoctorCard d={d} /></div>)}</div>
       {s.show_filters && !shown.length && (
-        <div className="text-center py-5 text-muted-ll"><i className="bi bi-search fs-1 d-block mb-2" />No doctors match your search.</div>
+        <div className="text-center py-5 text-muted-ll"><i className="bi bi-search fs-1 d-block mb-2" />{t('No doctors match your search.')}</div>
       )}
     </Section>
   );
@@ -79,9 +80,9 @@ export function DoctorsGrid({ s, data }) {
 export function BlogList({ s, data }) {
   const posts = data?.posts || [];
   const location = useLocation();
-  const [cat, setCat] = useState(() => decodeURIComponent(location.hash.slice(1) || ''));
+  const [cat, setCat] = useState(() => t(decodeURIComponent(location.hash.slice(1) || '')));
   const [q, setQ] = useState('');
-  useEffect(() => { if (location.hash) setCat(decodeURIComponent(location.hash.slice(1))); }, [location.hash]);
+  useEffect(() => { if (location.hash) setCat(t(decodeURIComponent(location.hash.slice(1)))); }, [location.hash]);
   const filtering = !!(cat || q.trim());
   const match = (p) => (!cat || p.category === cat) && (!q.trim() || `${p.title} ${p.excerpt} ${p.category}`.toLowerCase().includes(q.trim().toLowerCase()));
   const featured = s.show_featured && !filtering ? posts[0] : null;
@@ -93,10 +94,10 @@ export function BlogList({ s, data }) {
         <div className="row g-3 align-items-center mb-4">
           <div className="col-lg-5"><div className="input-group">
             <span className="input-group-text bg-white"><i className="bi bi-search" /></span>
-            <input type="search" className="form-control" placeholder="Search articles" aria-label="Search articles" value={q} onChange={(e) => setQ(e.target.value)} />
+            <input type="search" className="form-control" placeholder={t('Search articles')} aria-label={t('Search articles')} value={q} onChange={(e) => setQ(e.target.value)} />
           </div></div>
           <div className="col-lg-7"><div className="filter-btns post-cats">
-            <button type="button" className={`btn btn-outline-primary btn-sm ${!cat ? 'active' : ''}`} onClick={() => setCat('')}>All</button>
+            <button type="button" className={`btn btn-outline-primary btn-sm ${!cat ? 'active' : ''}`} onClick={() => setCat('')}>{t('All')}</button>
             {(data?.categories || []).map((c) => (
               <button key={c.name} type="button" className={`btn btn-outline-primary btn-sm ${cat === c.name ? 'active' : ''}`} onClick={() => setCat(c.name)}>{c.name}</button>
             ))}
@@ -107,16 +108,16 @@ export function BlogList({ s, data }) {
         <div className="mb-5"><article className="blog-featured"><div className="row g-0 align-items-stretch">
           <div className="col-lg-7"><Link className="thumb img-fit" to={`/blog/${featured.slug}`} style={{ backgroundImage: `url(${featured.cover_image})` }}><img src={featured.cover_image} alt="" fetchpriority="high" /></Link></div>
           <div className="col-lg-5"><div className="body">
-            <span className="badge-latest">Latest article</span>
-            <div className="meta"><span><i className="bi bi-bookmark" />{featured.category}</span><span><i className="bi bi-calendar3" />{formatDate(featured.published_at)}</span><span><i className="bi bi-clock" />{featured.read_time} min read</span></div>
+            <span className="badge-latest">{t('Latest article')}</span>
+            <div className="meta"><span><i className="bi bi-bookmark" />{featured.category}</span><span><i className="bi bi-calendar3" />{formatDate(featured.published_at)}</span><span><i className="bi bi-clock" />{t('{n} min read', { n: featured.read_time })}</span></div>
             <h2><Link to={`/blog/${featured.slug}`}>{featured.title}</Link></h2>
             <p>{featured.excerpt}</p>
-            <div className="d-flex flex-wrap align-items-center gap-3"><Link className="btn btn-primary" to={`/blog/${featured.slug}`}>Read article</Link><LikeButton type="post" slug={featured.slug} base={featured.likes} /></div>
+            <div className="d-flex flex-wrap align-items-center gap-3"><Link className="btn btn-primary" to={`/blog/${featured.slug}`}>{t('Read article')}</Link><LikeButton type="post" slug={featured.slug} base={featured.likes} /></div>
           </div></div>
         </div></article></div>
       )}
       <div className="row g-4">{rest.map((p) => <div key={p.id} className="col-md-6 col-lg-4"><BlogCard p={p} /></div>)}</div>
-      {filtering && !rest.length && <div className="text-center py-5 text-muted-ll"><i className="bi bi-journal-x fs-1 d-block mb-2" />No articles found.</div>}
+      {filtering && !rest.length && <div className="text-center py-5 text-muted-ll"><i className="bi bi-journal-x fs-1 d-block mb-2" />{t('No articles found.')}</div>}
     </Section>
   );
 }

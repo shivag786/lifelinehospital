@@ -14,6 +14,7 @@ export const SECTION_COMPONENTS = {
   why_choose: M.WhyChoose,
   banner: M.Banner,
   accreditation: M.Accreditation,
+  insurance_logos: M.InsuranceLogos,
   cta_band: M.CtaBand,
   facilities: M.Facilities,
   action_cards: M.ActionCards,
@@ -37,7 +38,7 @@ export const SECTION_COMPONENTS = {
 };
 
 // Sections that are not plain white ".section" blocks; a boxed card after them needs top spacing.
-const NOT_PLAIN = new Set(['hero_carousel', 'page_header', 'stats', 'accreditation', 'quick_actions', 'map', 'post_detail']);
+const NOT_PLAIN = new Set(['hero_carousel', 'page_header', 'stats', 'accreditation', 'insurance_logos', 'quick_actions', 'map', 'post_detail']);
 
 /** Renders a page's sections in the order the admin arranged them. */
 export function Sections({ sections, page, ctx = {} }) {

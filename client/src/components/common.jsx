@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSite, resolveLink, waUrl, formatDate } from '../site.jsx';
 import { api } from '../api.js';
+import { t } from '../i18n.js';
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem(`ll-${k}`); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -63,29 +64,31 @@ export function Buttons({ s, primaryClass = 'btn btn-wa', secondaryClass = 'btn 
 }
 
 const initials = (name) => {
-  const w = name.replace(/^dr\.?\s*/i, '').trim().split(/\s+/);
+  const w = String(name || '').replace(/^dr\.?\s*/i, '').trim().split(/\s+/);
   return ((w[0]?.[0] || '') + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase();
 };
 
 export function DoctorCard({ d }) {
   const site = useSite();
+  // Transparent cut-outs (PNG/WebP) stand in front of the blue panel; ordinary JPG photos fill it.
+  const cutout = /\.(png|webp)$/i.test(d.photo || '');
   return (
     <div className="doc-card">
-      <div className="photo">{d.photo ? <img src={d.photo} alt={`${d.name}, ${d.specialization}`} loading="lazy" /> : <div className="avatar" aria-hidden="true">{initials(d.name)}</div>}</div>
+      <div className={`photo ${cutout ? 'cutout' : ''}`}>{d.photo ? <img src={d.photo} alt={`${d.name}, ${d.specialization}`} loading="lazy" /> : <div className="avatar" aria-hidden="true">{initials(d.name_en || d.name)}</div>}</div>
       <div className="body">
         <h3>{d.name}</h3>
         <div className="spec">{d.specialization}</div>
         <div className="qual">{d.qualification}</div>
         <a className="btn btn-wa btn-sm" target="_blank" rel="noopener"
-          href={waUrl(site, `Hello Lifeline Hospital, I would like to book an appointment with *${d.name}* (${d.specialization}).`)}>
-          <i className="bi bi-whatsapp" />Book on WhatsApp
+          href={waUrl(site, t('Hello Lifeline Hospital, I would like to book an appointment with *{name}* ({spec}).', { name: d.name, spec: d.specialization }))}>
+          <i className="bi bi-whatsapp" />{t('Book on WhatsApp')}
         </a>
       </div>
     </div>
   );
 }
 
-const enquiry = (name) => `Hello Lifeline Hospital, I would like to enquire about *${name}*. Please share the details.`;
+const enquiry = (name) => t('Hello Lifeline Hospital, I would like to enquire about *{name}*. Please share the details.', { name });
 
 export function DepartmentCard({ d }) {
   const site = useSite();
@@ -95,8 +98,8 @@ export function DepartmentCard({ d }) {
       <h3>{d.name}</h3>
       <p>{d.description}</p>
       <div className="card-actions">
-        <a className="btn btn-wa btn-sm" href={waUrl(site, enquiry(d.name))} target="_blank" rel="noopener"><i className="bi bi-whatsapp" />Enquire</a>
-        <Link className="btn btn-outline-primary btn-sm" to={`/contact?dept=${encodeURIComponent(d.name)}#appointment`}>Book visit</Link>
+        <a className="btn btn-wa btn-sm" href={waUrl(site, enquiry(d.name))} target="_blank" rel="noopener"><i className="bi bi-whatsapp" />{t('Enquire')}</a>
+        <Link className="btn btn-outline-primary btn-sm" to={`/contact?dept=${encodeURIComponent(d.name_en || d.name)}#appointment`}>{t('Book visit')}</Link>
       </div>
     </div>
   );
@@ -115,8 +118,8 @@ export function ServiceFeatureCard({ s }) {
         <h3><Link className="text-reset text-decoration-none" to={url}>{s.name}</Link></h3>
         <p>{s.short_desc}</p>
         <div className="card-actions">
-          <a className="btn btn-wa btn-sm" href={waUrl(site, enquiry(s.name))} target="_blank" rel="noopener"><i className="bi bi-whatsapp" />Enquire</a>
-          <Link className="btn btn-outline-primary btn-sm" to={url}>View details</Link>
+          <a className="btn btn-wa btn-sm" href={waUrl(site, enquiry(s.name))} target="_blank" rel="noopener"><i className="bi bi-whatsapp" />{t('Enquire')}</a>
+          <Link className="btn btn-outline-primary btn-sm" to={url}>{t('View details')}</Link>
         </div>
       </div>
     </div>
@@ -133,8 +136,8 @@ export function ServiceCompactCard({ s }) {
         <div><h3><Link className="text-reset text-decoration-none" to={url}>{s.name}</Link></h3><p className="mb-2">{s.short_desc}</p></div>
       </div>
       <div className="card-actions">
-        <a className="btn btn-wa btn-sm" href={waUrl(site, enquiry(s.name))} target="_blank" rel="noopener"><i className="bi bi-whatsapp" />Enquire</a>
-        <Link className="btn btn-outline-primary btn-sm" to={url}>View details</Link>
+        <a className="btn btn-wa btn-sm" href={waUrl(site, enquiry(s.name))} target="_blank" rel="noopener"><i className="bi bi-whatsapp" />{t('Enquire')}</a>
+        <Link className="btn btn-outline-primary btn-sm" to={url}>{t('View details')}</Link>
       </div>
     </div>
   );
@@ -149,13 +152,13 @@ export function BlogCard({ p }) {
         {p.category && <span className="cat-tag">{p.category}</span>}
         <div className="meta">
           <span><i className="bi bi-calendar3" />{formatDate(p.published_at)}</span>
-          <span><i className="bi bi-clock" />{p.read_time} min read</span>
-          <span><i className="bi bi-translate" />{p.language}</span>
+          <span><i className="bi bi-clock" />{t('{n} min read', { n: p.read_time })}</span>
+          <span><i className="bi bi-translate" />{t(p.language)}</span>
         </div>
         <h3><Link to={url}>{p.title}</Link></h3>
         <p>{p.excerpt}</p>
         <div className="foot">
-          <Link className="read-more" to={url}>Read article <i className="bi bi-arrow-right" /></Link>
+          <Link className="read-more" to={url}>{t('Read article')} <i className="bi bi-arrow-right" /></Link>
           <LikeButton type="post" slug={p.slug} base={p.likes} small />
         </div>
       </div>
@@ -173,12 +176,12 @@ export function LikeButton({ type, slug, base = 0, small }) {
     const now = !liked;
     setLiked(now); store.set(key, now);
     setCount((c) => Math.max(0, c + (now ? 1 : -1)));
-    if (now) toast('Thanks! Glad you found this helpful.');
+    if (now) toast(t('Thanks! Glad you found this helpful.'));
     try { const r = await api('/like', { method: 'POST', body: { type, slug, liked: now } }); setCount(r.likes); } catch { /* keep optimistic count */ }
   }
   return (
     <button type="button" className={`like-btn ${small ? 'like-sm' : ''} ${liked ? 'liked' : ''}`} aria-pressed={liked} onClick={toggle}>
-      <i className={`bi ${liked ? 'bi-heart-fill' : 'bi-heart'}`} /><span className="like-label">{liked ? 'Liked' : 'Like'}</span>
+      <i className={`bi ${liked ? 'bi-heart-fill' : 'bi-heart'}`} /><span className="like-label">{t(liked ? 'Liked' : 'Like')}</span>
       <span className="like-count">{count > 0 ? count : ''}</span>
     </button>
   );
@@ -195,11 +198,11 @@ const SHARES = [
 export function ShareBar({ title, label = true }) {
   const url = typeof window !== 'undefined' ? window.location.href.split('#')[0] : '';
   const copy = async () => {
-    try { await navigator.clipboard.writeText(url); toast('Link copied to clipboard'); } catch { toast('Could not copy the link'); }
+    try { await navigator.clipboard.writeText(url); toast(t('Link copied to clipboard')); } catch { toast(t('Could not copy the link')); }
   };
   return (
     <div className="share-bar">
-      {label && <span className="share-label">Share:</span>}
+      {label && <span className="share-label">{t('Share:')}</span>}
       {SHARES.map(([k, name, icon, fn]) => (
         <a key={k} className={`share-btn share-${k}`} href={fn(url, title)} target="_blank" rel="noopener" aria-label={`Share on ${name}`} title={name}><i className={`bi ${icon}`} /></a>
       ))}

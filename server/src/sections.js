@@ -73,7 +73,7 @@ const resolvers = {
 
 export const SECTION_TYPES = [
   'hero_carousel', 'page_header', 'quick_actions', 'about_intro', 'stats', 'departments_grid', 'services_grid',
-  'why_choose', 'doctors_grid', 'banner', 'blog_list', 'testimonials', 'faq', 'accreditation', 'cta_band',
+  'why_choose', 'doctors_grid', 'banner', 'blog_list', 'testimonials', 'faq', 'accreditation', 'insurance_logos', 'cta_band',
   'facilities', 'action_cards', 'gallery', 'contact_cards', 'appointment_form', 'map', 'rich_text', 'video', 'social_feed',
   // template-only sections (service detail / blog post pages)
   'service_detail', 'related_services', 'post_detail', 'related_posts'

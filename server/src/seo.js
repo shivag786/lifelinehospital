@@ -80,6 +80,13 @@ export function seoRedirects(req, res, next) {
 // ---------- Helpers ----------
 export const siteUrl = () => (process.env.SITE_URL || 'https://lifelinesuperspecialityhospital.com').replace(/\/+$/, '');
 const abs = (u) => (!u ? '' : /^https?:\/\//.test(u) ? u : `${siteUrl()}${u.startsWith('/') ? '' : '/'}${u}`);
+// Search engines are allowed on the real domain (SITE_URL, with or without www) whatever NODE_ENV is; copies on other
+// addresses stay hidden. SEO_ALLOW_INDEX=true / false in the environment overrides this.
+const bareHost = (h) => String(h || '').toLowerCase().replace(/^www\./, '');
+function indexable(req) {
+  if (process.env.SEO_ALLOW_INDEX) return process.env.SEO_ALLOW_INDEX === 'true';
+  return config.isProd || bareHost(req.hostname) === bareHost(new URL(siteUrl()).hostname);
+}
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = (s, max = 300) => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 const isoDate = (d) => { const t = d ? new Date(d) : null; return t && !isNaN(t) ? t.toISOString() : undefined; };
@@ -154,8 +161,9 @@ function organization(s) {
     name: 'Lifeline Super-speciality Hospital and Heart Center',
     alternateName: ['Lifeline Super-speciality Hospital Jhansi', 'Lifeline Hospital Jhansi'],
     url: `${siteUrl()}/`,
-    logo: abs(s.site?.logo || '/assets/images/logo.png'),
-    image: abs(s.seo.og_image || '/assets/images/building.jpg'),
+    // Google shows logos in a square, so the standard wide logo is replaced by its square version here.
+    logo: abs(!s.site?.logo || s.site.logo === '/assets/images/logo.png' ? '/assets/images/logo-square.png' : s.site.logo),
+    image: abs(s.seo.og_image || '/assets/images/hospital-building.jpg'),
     telephone: phones[0] || '+91 7309055947',
     email: c.email || 'lifeline_hospitaljhs@rediffmail.com',
     foundingDate: '2001',
@@ -170,13 +178,13 @@ function organization(s) {
   };
 }
 
-function headTags(page, s, pathname) {
+function headTags(page, s, pathname, allowIndex) {
   const seo = s.seo;
   const title = fullTitle(seo, page.title);
   const description = plain(page.description || seo.default_description, 300);
   const url = abs(pathname === '/' ? '/' : pathname);
   const image = abs(page.image || seo.og_image);
-  const noindex = page.status === 404 || (!config.isProd && process.env.SEO_ALLOW_INDEX !== 'true');
+  const noindex = page.status === 404 || !allowIndex;
 
   const graph = [
     organization(s),
@@ -200,7 +208,11 @@ function headTags(page, s, pathname) {
   const ga = /^(G|GT|AW)-[A-Z0-9]+$/.test(seo.ga_id || '') ? seo.ga_id : '';
   const adsense = adsenseClient(seo);
 
+  const icon = s.site?.favicon || '/assets/images/icon-192.png';
   const tags = [
+    '<link rel="icon" href="/favicon.ico" sizes="48x48">',
+    `<link rel="icon" href="${esc(icon)}"${icon === '/assets/images/icon-192.png' ? ' type="image/png" sizes="192x192"' : ''}>`,
+    '<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">',
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}">`,
     `<meta name="robots" content="${noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">`,
@@ -254,8 +266,8 @@ export async function renderSpa(req, res, indexFile) {
     const s = await loadSettings();
     let page = await resolvePage(pathname, s);
     if (!page) { status = 404; page = { status: 404, title: 'Page not found' }; }
-    const { head, body } = headTags(page, s, pathname);
-    html = html.replace(/<title>[\s\S]*?<\/title>/i, '').replace(/<meta\s+name="description"[^>]*>/i, '')
+    const { head, body } = headTags(page, s, pathname, indexable(req));
+    html = html.replace(/<title>[\s\S]*?<\/title>/i, '').replace(/<meta\s+name="description"[^>]*>/i, '').replace(/<link\s+rel="icon"[^>]*>\s*/i, '')
       .replace('</head>', `  ${head}\n</head>`).replace(/<body([^>]*)>/i, `<body$1>\n  ${body}`);
   } catch (err) {
     console.error('[seo] Could not build page meta:', err.message); // still serve the app
@@ -264,8 +276,8 @@ export async function renderSpa(req, res, indexFile) {
 }
 
 // ---------- robots.txt & sitemap.xml ----------
-export async function robots(_req, res) {
-  const allow = config.isProd || process.env.SEO_ALLOW_INDEX === 'true';
+export async function robots(req, res) {
+  const allow = indexable(req);
   res.type('text/plain').set('Cache-Control', 'public, max-age=3600').send(allow
     ? `User-agent: *\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${siteUrl()}/sitemap.xml\n`
     : 'User-agent: *\nDisallow: /\n');
